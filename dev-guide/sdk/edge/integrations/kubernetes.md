@@ -5,7 +5,7 @@ description: "Retrieve credentials from a Kubernetes pod using the Edge SDK and 
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/kubernetes/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK with a Kubernetes service account
@@ -79,9 +79,9 @@ Your application needs the Edge SDK Client ID from the [Kubernetes Service Accou
 
 The example collects every value you change into one `EXAMPLE_CONFIG` object at the top of the file. The two SDKs read the token in different ways.
 
-The TypeScript Trust Provider takes the token as `serviceAccountToken`, either as a string or as a function that returns it. The example passes a function that reads the token file, so the SDK reads the current token each time it collects the pod’s identity. When `AEMBIT_K8S_SERVICE_ACCOUNT_TOKEN` holds a value, the function returns that value instead, for testing outside a cluster.
+In TypeScript, the SDK’s Trust Provider object takes the token as `serviceAccountToken`, either as a string or as a function that returns it. The example passes a function that reads the token file, so the SDK reads the current token each time it collects the pod’s identity. When `AEMBIT_K8S_SERVICE_ACCOUNT_TOKEN` holds a value, the function returns that value instead, for testing outside a cluster.
 
-The Python Trust Provider reads the token file itself each time it collects the pod’s identity. Pass `token_path` to read a different file, or `token` to supply the token as a string or as a function that returns it. The example passes `AEMBIT_K8S_SERVICE_ACCOUNT_TOKEN` as `token` when it holds a value, for testing outside a cluster. It passes `K8S_TOKEN_PATH` as `token_path`, and the SDK reads the default token file when that variable is empty.
+In Python, the SDK’s Trust Provider object reads the token file itself each time it collects the pod’s identity. Pass `token_path` to read a different file, or `token` to supply the token as a string or as a function that returns it. The example passes `AEMBIT_K8S_SERVICE_ACCOUNT_TOKEN` as `token` when it holds a value, for testing outside a cluster. It passes `K8S_TOKEN_PATH` as `token_path`, and the SDK reads the default token file when that variable is empty.
 
 * TypeScript
 

@@ -5,7 +5,7 @@ description: "How to create and use an MCP User-Based Access Token Credential Pr
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-user-based-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-11-10T23:08:08-08:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure MCP User-Based Access Token Credential Provider
@@ -26,7 +26,7 @@ To create an MCP User-Based Access Token Credential Provider, follow these steps
 
 3. Click **+ New**, which displays the Credential Provider pop out menu.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **MCP User-Based Access Token**, revealing more fields.
 

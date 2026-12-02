@@ -5,7 +5,7 @@ description: "How to identify GCP workloads using the service account email from
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/gcp-identity-token/
 interface: web-ui
 tags: ["gcp", "identification", "client-workload", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # GCP Identity Token
@@ -34,7 +34,7 @@ To configure a Client Workload using the GCP Identity Token identifier, follow t
 
 3. Click **New**, revealing the **Client Workload** pop out menu.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **GCP Identity Token**.
 

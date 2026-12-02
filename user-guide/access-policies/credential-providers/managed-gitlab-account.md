@@ -5,7 +5,7 @@ description: "How to create and use a Managed GitLab Account Credential Provider
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/managed-gitlab-account/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure a Managed GitLab Account Credential Provider
@@ -28,7 +28,7 @@ To create a Managed GitLab Account Credential Provider, follow these steps:
 
 3. Click **+ New**, which displays the Credential Provider pop out menu.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **Managed GitLab Account**, revealing more fields.
 

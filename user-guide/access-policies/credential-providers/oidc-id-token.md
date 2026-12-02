@@ -5,7 +5,7 @@ description: "How to create an OIDC ID Token Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/oidc-id-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-10-13T14:46:03-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create an OIDC ID Token Credential Provider
@@ -28,7 +28,7 @@ To create an OIDC ID Token Credential Provider, follow these steps:
 
 3. Click **+ New**, which displays the Credential Provider pop out menu.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **OIDC ID Token**, revealing more fields.
 

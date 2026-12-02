@@ -5,7 +5,7 @@ description: "Configure a Claude Workload Identity Federation Credential Provide
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/claude-workload-identity-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-10-16T17:35:53-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure a Claude WIF Credential Provider
@@ -43,7 +43,7 @@ This section explains how to configure a Claude WIF Credential Provider in the A
 
 2. Click **+ New**, which reveals the **Credential Provider** page.
 
-3. Enter a **Name** and optional **Description**.
+3. Enter a **Name** and optional **Description (Optional)**.
 
 4. In the **Credential Type** dropdown, select **Claude Workload Identity Federation**, revealing new fields.
 

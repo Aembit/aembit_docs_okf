@@ -5,7 +5,7 @@ description: "How to create a GitLab Service Account Credential Provider Integra
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/integrations/gitlab-dedicated-self/
 interface: web-ui
 tags: ["integration", "credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create a GitLab Service Account Integration for a Dedicated/Self-Managed instance
@@ -41,7 +41,7 @@ To create a GitLab service account integration, follow these steps:
 
 3. Click **+ New**, which displays the **Integration** pop out menu.
 
-4. Select **GitLab Service Account**, and enter a **Display Name** and optional **Description**.
+4. Select **GitLab Service Account**, and enter a **Display Name** and optional **Description (Optional)**.
 
 5. Fill out the remaining fields:
 

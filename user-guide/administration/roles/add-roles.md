@@ -5,7 +5,7 @@ description: "How to create a new Role in your Aembit Tenant"
 resource: https://docs.aembit.io/user-guide/administration/roles/add-roles/
 interface: web-ui
 tags: ["role", "administration"]
-timestamp: 2026-09-22T13:47:38-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # How to add a new role
@@ -33,7 +33,7 @@ To add a role to your Aembit Tenant, perform the following steps. Before you add
 5. Fill out the following fields:
 
    * **Name** - The name of the Role. Role names must be unique in your Tenant.
-   * **Description** - An optional text description of the Role.
+   * **Description (Optional)** - A text description of the Role.
    * **Resource Set Assignments** - A drop-down menu that assigns existing Resource Sets to the Role. This field appears when your Tenant uses Resource Sets. A user whose Roles have no Resource Set may not be able to sign in to Aembit.
    * **Permissions** - For each resource type, select **No Access**, **Read Only**, or **Read/Write**. To start from an existing Role’s permissions, select that Role in **Copy from existing Role…**. Aembit fills the radio buttons with that Role’s permissions, and you can then adjust them. This option appears only when you create a Role. See [Permission levels](overview.md#permission-levels) for what each level allows.
 

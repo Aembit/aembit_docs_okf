@@ -5,7 +5,7 @@ description: "This page describes how to integrate CrowdStrike with Aembit."
 resource: https://docs.aembit.io/user-guide/access-policies/access-conditions/integrations/crowdstrike/
 interface: web-ui
 tags: ["integration", "access-condition", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # CrowdStrike Integration
@@ -86,7 +86,7 @@ To integrate CrowdStrike with your Aembit Tenant:
 
 * **Name** - The name of the Integration you want to create.
 
-* **Description (optional)** - An optional text description for the Integration.
+* **Description (Optional)** - An optional text description for the Integration.
 
 * **Endpoint** - The *Base URL* value taken from the values you copied when generating your CrowdStrike API key.
 

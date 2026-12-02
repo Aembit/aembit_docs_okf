@@ -5,7 +5,7 @@ description: "How to add and use the AWS Security Token Service (STS) Federation
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/aws-security-token-service-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-22T15:17:29-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure an AWS STS Federation Credential Provider
@@ -57,7 +57,7 @@ To configure an AWS Security Token Service Federation Credential Provider, follo
 
    * **Name** - Name of the Credential Provider.
 
-   * **Description** - An optional text description of the Credential Provider.
+   * **Description (Optional)** - An optional text description of the Credential Provider.
 
    * **Credential Type** - A dropdown menu that enables you to configure the Credential Provider type. Select **AWS Security Token Service Federation**.
 

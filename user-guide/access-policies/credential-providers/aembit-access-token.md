@@ -5,7 +5,7 @@ description: "How to create and use an Aembit Access Token Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/aembit-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-15T18:18:13-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure an Aembit Access Token Credential Provider
@@ -30,7 +30,7 @@ To configure an Aembit Access Token Credential Provider, follow these steps.
 
    * **Name** - Name of the Credential Provider.
 
-   * **Description** - An optional text description of the Credential Provider.
+   * **Description (Optional)** - A text description of the Credential Provider.
 
    * **Credential Type** - A dropdown menu that enables you to configure the Credential Provider type. Select **Aembit Access Token**.
 

@@ -4,7 +4,7 @@ title: "How to create an Agent Controller"
 resource: https://docs.aembit.io/user-guide/deploy-install/advanced-options/agent-controller/create-agent-controller/
 interface: web-ui
 tags: ["agent-controller", "advanced-option", "deploy-install"]
-timestamp: 2026-09-15T20:39:46-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # How to create an Agent Controller
@@ -23,7 +23,7 @@ To create an Agent Controller in your Aembit Tenant, follow these steps:
 
    * **Name** - Choose a user-friendly name for your controller.
 
-   * **Description (optional)** - Add a brief description to help identify its purpose.
+   * **Description (Optional)** - Add a brief description to help identify its purpose.
 
    * **Trust Provider** - Select an existing Trust Provider from the dropdown menu.
 

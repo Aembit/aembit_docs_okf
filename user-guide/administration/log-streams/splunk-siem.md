@@ -5,7 +5,7 @@ description: "How to create a new a Log Stream for Splunk SIEM"
 resource: https://docs.aembit.io/user-guide/administration/log-streams/splunk-siem/
 interface: web-ui
 tags: ["log-stream", "administration"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # How to stream Aembit events to Splunk SIEM
@@ -41,7 +41,7 @@ To configure an HEC in Splunk, see [Set up and use HTTP Event Collector in Splun
 
    * **Name** - Enter a name for the Log Stream
 
-   * **Description** - Enter an optional description for the Log Stream
+   * **Description (Optional)** - Enter an optional description for the Log Stream
 
    * **Event Type** - Select the type of event you want to stream to your Splunk SIEM. Choose from: `Access Authorization Events`, `Audit Logs`, and `Workload Events`
 

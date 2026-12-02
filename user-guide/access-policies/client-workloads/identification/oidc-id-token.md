@@ -5,7 +5,7 @@ description: "How to identify workloads using a custom claim from an OIDC ID tok
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/oidc-id-token/
 interface: web-ui
 tags: ["generic", "identification", "client-workload", "access-policy"]
-timestamp: 2026-11-03T11:36:11-05:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # OIDC ID Token
@@ -40,7 +40,7 @@ Supported environments include:
 
 3. Click **+ New** to open the Client Workload editor panel.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **OIDC ID Token**.
 

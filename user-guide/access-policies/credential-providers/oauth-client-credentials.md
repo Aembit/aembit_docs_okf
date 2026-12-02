@@ -5,7 +5,7 @@ description: "How to create and use an OAuth 2.0 Client Credentials Credential P
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/oauth-client-credentials/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure an OAuth 2.0 Client Credentials Credential Provider
@@ -32,7 +32,7 @@ To configure an OAuth 2.0 Client Credentials Credential Provider, follow the ste
 
    * **Name** - Name of the Credential Provider.
 
-   * **Description** - An optional text description of the Credential Provider.
+   * **Description (Optional)** - An optional text description of the Credential Provider.
 
    * **Credential Type** - A dropdown menu that enables you to configure the Credential Provider type. Select **OAuth 2.0 Client Credentials**.
 

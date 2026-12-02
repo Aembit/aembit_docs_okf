@@ -5,7 +5,7 @@ description: "Retrieve credentials from a Lambda function using the Edge SDK and
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/aws-lambda/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK in an AWS Lambda function
@@ -76,7 +76,7 @@ Your Client Workload also needs an identification method. The example uses Aembi
 
 ## Wire up the SDK
 
-The example collects every value you change into one `EXAMPLE_CONFIG` object at the top of the file. The AWS Role Trust Provider also needs a region, which the example resolves from the environment rather than from `EXAMPLE_CONFIG`.
+The example collects every value you change into one `EXAMPLE_CONFIG` object at the top of the file. The SDK’s Trust Provider object also needs a region, which the example resolves from the environment rather than from `EXAMPLE_CONFIG`.
 
 * TypeScript
 

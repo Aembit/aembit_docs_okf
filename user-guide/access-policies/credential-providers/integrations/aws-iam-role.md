@@ -5,7 +5,7 @@ description: "How to create an AWS IAM Role Credential Provider Integration usin
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/integrations/aws-iam-role/
 interface: web-ui
 tags: ["integration", "credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create a AWS IAM Role Integration for an AWS IAM Role
@@ -32,7 +32,7 @@ To create a AWS IAM Role integration, follow these steps:
 
    * **Display Name** - Enter a unique name for this integration.
 
-   * **Description** - (Optional) Enter a description.
+   * **Description (Optional)** - Enter a description.
 
 6. In the **Configuration** section, enter the following information:
 

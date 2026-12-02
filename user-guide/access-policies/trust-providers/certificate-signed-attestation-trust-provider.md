@@ -5,7 +5,7 @@ description: "How to configure a Certificate Signed Attestation Trust Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/trust-providers/certificate-signed-attestation-trust-provider/
 interface: web-ui
 tags: ["trust-provider", "access-policy"]
-timestamp: 2026-10-15T06:25:14-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Certificate Signed Attestation Trust Provider
@@ -46,7 +46,7 @@ The authentication process involves an external system that generates a signed a
 
 3. Click **+ New**.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. From the **Trust Provider** dropdown, select **Certificate Signed Attestation**.
 

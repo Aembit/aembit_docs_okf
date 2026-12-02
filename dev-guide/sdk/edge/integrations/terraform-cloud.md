@@ -5,7 +5,7 @@ description: "Retrieve credentials from a Terraform Cloud run using the Edge SDK
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/terraform-cloud/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK in Terraform Cloud
@@ -81,7 +81,7 @@ Your program needs the Edge SDK Client ID from the [Terraform Cloud Identity Tok
 
 The example collects every value you change into one `EXAMPLE_CONFIG` object at the top of the file.
 
-The Trust Provider takes the token as a string or as a function that returns it. The example passes a function, so the SDK reads the token from the environment each time it collects the run’s identity. The function reads `TFC_WORKLOAD_IDENTITY_TOKEN`, the variable Terraform Cloud injects into the run. It checks `AEMBIT_TERRAFORM_OIDC_TOKEN` first, so you can supply a token by hand when you test outside a run. If your workspace injects the token under a different variable name, read that variable instead.
+The SDK’s Trust Provider object takes the token as a string or as a function that returns it. The example passes a function, so the SDK reads the token from the environment each time it collects the run’s identity. The function reads `TFC_WORKLOAD_IDENTITY_TOKEN`, the variable Terraform Cloud injects into the run. It checks `AEMBIT_TERRAFORM_OIDC_TOKEN` first, so you can supply a token by hand when you test outside a run. If your workspace injects the token under a different variable name, read that variable instead.
 
 The TypeScript factory is `trustProviders.terraformCloudIdentityToken`, and the Python class is `TerraformTrustProvider`.
 

@@ -5,7 +5,7 @@ description: "How to identify MCP client workloads using a Client ID Metadata Do
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/cimd-client-id/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-11-03T18:51:02-08:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # CIMD Client ID
@@ -69,7 +69,7 @@ To configure a Client Workload using the CIMD Client ID identifier, follow these
 
 3. Click **+ New** to open the Client Workload editor panel.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **CIMD Client ID**.
 

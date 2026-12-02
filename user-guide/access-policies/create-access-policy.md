@@ -5,7 +5,7 @@ description: "How to create an Access Policy using the Access Policy Builder int
 resource: https://docs.aembit.io/user-guide/access-policies/create-access-policy/
 interface: web-ui
 tags: ["access-policy"]
-timestamp: 2026-09-09T08:20:13-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create an Access Policy
@@ -60,7 +60,7 @@ The **Access Policy** panel displays by default when you open the builder, so yo
 
 1. In the **Name** field, enter a name for your Access Policy.
 
-2. (Optional) In the **Description** field, add a description to help identify the policy’s purpose.
+2. In the **Description (Optional)** field, add a description to help identify the policy’s purpose.
 
 3. (Optional) In the **Tags** section, click **+ New Tag** to add tags for organization.
 
@@ -87,7 +87,7 @@ For detailed information about Client Workload configuration options and identif
 
   2. In the **Name** field, enter a name for the Client Workload.
 
-  3. (Optional) In the **Description** field, add context about the workload.
+  3. (Optional) In the **Description (Optional)** field, add context about the workload.
 
   4. From the **Client Identification** dropdown, select an identification type. For AWS EC2 instances, select **AWS EC2 Instance Id**.
 
@@ -131,7 +131,7 @@ For detailed information about Server Workload configuration options, protocols,
 
   2. In the **Name** field, enter a name for the Server Workload (for example, `AWS S3 Storage Bucket`).
 
-  3. (Optional) In the **Description** field, add context about the workload.
+  3. (Optional) In the **Description (Optional)** field, add context about the workload.
 
   4. In the **Service Endpoint** section, configure the connection details:
 
@@ -180,7 +180,7 @@ For detailed information about Trust Provider types and match rule configuration
 
   2. In the **Name** field, enter a name for the Trust Provider.
 
-  3. (Optional) In the **Description** field, add context about the provider.
+  3. (Optional) In the **Description (Optional)** field, add context about the provider.
 
   4. From the **Trust Provider** dropdown, select a provider type:
 
@@ -233,7 +233,7 @@ Unlike the other components, the Access Conditions panel has no **Add New** or *
 
    ![Access Condition form with integration selection](https://docs.aembit.io/_astro/apb-access-condition-add-new.Cq2N7GQb_Z1aUQhD.webp)
 
-2. (Optional) In the **Description** field, add context about the condition.
+2. (Optional) In the **Description (Optional)** field, add context about the condition.
 
 3. From the **Integration** dropdown, select a condition type:
 
@@ -267,7 +267,7 @@ For detailed information about Credential Provider types and configuration optio
 
   2. In the **Name** field, enter a name for the Credential Provider (for example, `AWS S3 Access Credential`).
 
-  3. (Optional) In the **Description** field, add context about the credential.
+  3. (Optional) In the **Description (Optional)** field, add context about the credential.
 
   4. From the **Credential Type** dropdown, select a credential type:
 

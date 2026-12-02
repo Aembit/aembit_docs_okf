@@ -5,7 +5,7 @@ description: "How to create and use the Azure Key Vault Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/azure-key-vault/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create an Azure Key Vault Credential Provider
@@ -110,7 +110,7 @@ To create an Azure Key Vault Credential Provider, follow these steps:
 
 3. Click **+ New**, which displays the Credential Provider pop out menu.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **Azure Key Vault Secret Value**, revealing more fields.
 

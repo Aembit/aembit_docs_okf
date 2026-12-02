@@ -5,7 +5,7 @@ description: "How to identify AWS workloads using the AWS EC2 Instance ID within
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/aws-ec2-instance-id/
 interface: web-ui
 tags: ["aws", "identification", "client-workload", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # AWS EC2 Instance ID
@@ -30,7 +30,7 @@ To configure a Client Workload with an AWS EC2 Instance ID identifier, follow th
 
 3. Click **New**, revealing the **Client Workload** pop out menu.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **AWS EC2 Instance ID**.
 

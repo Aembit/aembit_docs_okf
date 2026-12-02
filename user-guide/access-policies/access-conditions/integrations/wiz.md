@@ -5,7 +5,7 @@ description: "This page describes how to integrate Wiz with Aembit."
 resource: https://docs.aembit.io/user-guide/access-policies/access-conditions/integrations/wiz/
 interface: web-ui
 tags: ["integration", "access-condition", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Wiz Integration
@@ -67,7 +67,7 @@ Once you have set up your Wiz API client and are ready to integrate Wiz with you
 
 * **Name** - The name of the Integration you want to create.
 
-* **Description (optional)** - An optional text description for the Integration.
+* **Description (Optional)** - An optional text description for the Integration.
 
 * **Endpoint** - The *Base URL* value taken from the values you copied when creating your Wiz API key.
 

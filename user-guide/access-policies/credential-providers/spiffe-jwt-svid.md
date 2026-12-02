@@ -5,7 +5,7 @@ description: "How to create a JWT-SVID Token Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/spiffe-jwt-svid/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-10-16T17:35:53-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create a JWT-SVID Token Credential Provider
@@ -33,7 +33,7 @@ To create a JWT-SVID Token Credential Provider, follow these steps:
 
 3. Click **+ New**, which displays the Credential Provider pop out menu.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **JWT-SVID Token**, revealing more fields.
 

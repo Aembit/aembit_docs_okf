@@ -5,7 +5,7 @@ description: "How to create a Google GCP Workload Identity Federation (WIF) Cred
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/google-workload-identity-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-10-16T17:35:53-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure a Google GCP WIF Credential Provider
@@ -28,7 +28,7 @@ Create the Credential Provider in Aembit first, so you can copy its OIDC Issuer 
 
 2. Click **+ New** to open the **Credential Provider** dialog.
 
-3. Enter a **Name** and an optional **Description**.
+3. Enter a **Name** and an optional **Description (Optional)**.
 
 4. In the **Credential Type** dropdown, select **Google Workload Identity Federation**, which reveals the remaining fields.
 

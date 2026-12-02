@@ -1,34 +1,35 @@
 ---
 type: reference
 title: "Aembit identifier reference"
-description: "Compare the identifiers you supply to Aembit CLI and Edge Components, including the three similarly named Client Workload identifiers"
+description: "Compare the identifiers you supply to Aembit CLI, the Edge SDK, and Edge Components, including the three similarly named Client Workload identifiers"
 resource: https://docs.aembit.io/reference/identifiers/
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Aembit identifier reference
 
-Aembit generates identifiers for tenants, Trust Providers, Client Workloads, and Resource Sets, and you supply some of them to Aembit CLI or an Edge Component at runtime. Three of them refer to Client Workloads and have similar names, so this page states which value each flag, environment variable, and annotation accepts.
+Aembit generates identifiers for Aembit Tenants, Trust Providers, Client Workloads, and Resource Sets, and you supply some of them to Aembit CLI, the Edge SDK, or an Edge Component at runtime. Three of them refer to Client Workloads and have similar names, so this page states which value each flag, environment variable, SDK option, and annotation accepts.
 
 ## Which identifier to supply
 
-| Your task                                                          | Identifier                     | How you supply it                                                                                                              |
-| ------------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Request credentials with Aembit CLI                                | Edge SDK Client ID             | `--client-id` or `AEMBIT_CLIENT_ID` (Aembit CLI)                                                                               |
-| Select one Client Workload when two or more share a Trust Provider | Aembit Client ID               | `--client-workload-id` (Aembit CLI), `CLIENT_WORKLOAD_ID` (Aembit CLI, Agent Proxy), `aembit.io/client-id` (Kubernetes)        |
-| Register an Agent Controller with your tenant                      | Tenant ID, Agent Controller ID | `AEMBIT_TENANT_ID`, `AEMBIT_AGENT_CONTROLLER_ID` (Agent Controller)                                                            |
-| Scope a request to a Resource Set                                  | Resource Set ID                | `--resource-set-id` (Aembit CLI), `AEMBIT_RESOURCE_SET_ID` (Aembit CLI, Agent Proxy), `aembit.io/resource-set-id` (Kubernetes) |
-| Look up a Client Workload in your tenant or through the API        | Client Workload resource ID    | No flag, variable, or annotation accepts this value                                                                            |
+| Your task                                                          | Identifier                     | How you supply it                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------ | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Request credentials with Aembit CLI                                | Edge SDK Client ID             | `--client-id` or `AEMBIT_CLIENT_ID` (Aembit CLI)                                                                                                                                                                                                                     |
+| Request credentials with the Edge SDK                              | Edge SDK Client ID             | `clientId` (Edge SDK for TypeScript) or `client_id` (Edge SDK for Python)                                                                                                                                                                                            |
+| Select one Client Workload when two or more share a Trust Provider | Aembit Client ID               | `--client-workload-id` (Aembit CLI), `CLIENT_WORKLOAD_ID` (Aembit CLI, Agent Proxy), `aembit.io/client-id` (Kubernetes), `os.environment.CLIENT_WORKLOAD_ID` in `clientWorkloadDetails` (Edge SDK for TypeScript) or `client_workload_details` (Edge SDK for Python) |
+| Register an Agent Controller with your Aembit Tenant               | Tenant ID, Agent Controller ID | `AEMBIT_TENANT_ID`, `AEMBIT_AGENT_CONTROLLER_ID` (Agent Controller)                                                                                                                                                                                                  |
+| Scope a request to a Resource Set                                  | Resource Set ID                | `--resource-set-id` (Aembit CLI), `AEMBIT_RESOURCE_SET_ID` (Aembit CLI, Agent Proxy), `aembit.io/resource-set-id` (Kubernetes), `resourceSet` (Edge SDK for TypeScript), `resource_set` (Edge SDK for Python)                                                        |
+| Look up a Client Workload in your Aembit Tenant or through the API | Client Workload resource ID    | No flag, variable, SDK option, or annotation accepts this value                                                                                                                                                                                                      |
 
 ## Client Workload identifiers
 
 These three identifiers all relate to Client Workloads, and two of them share the same UUID format. Supplying the wrong one causes Access Policy matching to fail.
 
-| Identifier                  | What it identifies                | Where to find it                                                        | How you supply it                                                                                                       |
-| --------------------------- | --------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Edge SDK Client ID          | Your tenant and a Trust Provider  | The Trust Provider’s page in your Aembit Tenant                         | `--client-id`, `AEMBIT_CLIENT_ID` (Aembit CLI)                                                                          |
-| Aembit Client ID            | One specific Client Workload      | The Client Workload’s **Aembit Client ID** Client Identification method | `--client-workload-id` (Aembit CLI), `CLIENT_WORKLOAD_ID` (Aembit CLI, Agent Proxy), `aembit.io/client-id` (Kubernetes) |
-| Client Workload resource ID | The Client Workload record itself | The Aembit Tenant UI, and `externalId` in the REST API                  | No flag, variable, or annotation accepts this value                                                                     |
+| Identifier                  | What it identifies                      | Where to find it                                                        | How you supply it                                                                                                                                                                                                                                                    |
+| --------------------------- | --------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Edge SDK Client ID          | Your Aembit Tenant and a Trust Provider | The Trust Provider’s page in your Aembit Tenant                         | `--client-id`, `AEMBIT_CLIENT_ID` (Aembit CLI), `clientId` (Edge SDK for TypeScript), `client_id` (Edge SDK for Python)                                                                                                                                              |
+| Aembit Client ID            | One specific Client Workload            | The Client Workload’s **Aembit Client ID** Client Identification method | `--client-workload-id` (Aembit CLI), `CLIENT_WORKLOAD_ID` (Aembit CLI, Agent Proxy), `aembit.io/client-id` (Kubernetes), `os.environment.CLIENT_WORKLOAD_ID` in `clientWorkloadDetails` (Edge SDK for TypeScript) or `client_workload_details` (Edge SDK for Python) |
+| Client Workload resource ID | The Client Workload record itself       | The Aembit Tenant UI, and `externalId` in the REST API                  | No flag, variable, SDK option, or annotation accepts this value                                                                                                                                                                                                      |
 
 ### Edge SDK Client ID
 
@@ -56,7 +57,7 @@ To generate one, see [Aembit Client ID](../user-guide/access-policies/client-wor
 
 The Client Workload resource ID is the UUID Aembit assigns to every Client Workload when you create it. It appears in the Aembit Tenant UI and as `externalId` in the REST API, and you use it to reference that workload through the API.
 
-No flag, environment variable, or annotation accepts this value. It uses the same UUID format as the Aembit Client ID.
+No flag, environment variable, SDK option, or annotation accepts this value. It uses the same UUID format as the Aembit Client ID.
 
 *Example*:\
 `f251f0c5-5681-42f0-a374-fef98d9a5005`
@@ -87,12 +88,12 @@ Passing that value to `--client-workload-id` fails to match, because the flag ac
 
 ## Other identifiers you supply to Aembit
 
-| Identifier          | What it identifies               | Where to find it                                       | How you supply it                                                          | Format                         |
-| ------------------- | -------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------- | ------------------------------ |
-| Tenant ID           | Your Aembit Tenant               | Your tenant’s URL                                      | `AEMBIT_TENANT_ID`                                                         | Short string, such as `123abc` |
-| Agent Controller ID | One Agent Controller             | **Edge Components > Agent Controllers** in your tenant | `AEMBIT_AGENT_CONTROLLER_ID`                                               | UUID                           |
-| Device code         | An Agent Controller registration | Generated in your tenant for code-based registration   | `AEMBIT_DEVICE_CODE`                                                       | Six digits, such as `123456`   |
-| Resource Set ID     | One Resource Set                 | **Administration > Resource Sets** in your tenant      | `--resource-set-id`, `AEMBIT_RESOURCE_SET_ID`, `aembit.io/resource-set-id` | UUID                           |
+| Identifier          | What it identifies               | Where to find it                                              | How you supply it                                                                                         | Format                         |
+| ------------------- | -------------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Tenant ID           | Your Aembit Tenant               | Your Aembit Tenant’s URL                                      | `AEMBIT_TENANT_ID`                                                                                        | Short string, such as `123abc` |
+| Agent Controller ID | One Agent Controller             | **Edge Components > Agent Controllers** in your Aembit Tenant | `AEMBIT_AGENT_CONTROLLER_ID`                                                                              | UUID                           |
+| Device code         | An Agent Controller registration | Generated in your Aembit Tenant for code-based registration   | `AEMBIT_DEVICE_CODE`                                                                                      | Six digits, such as `123456`   |
+| Resource Set ID     | One Resource Set                 | **Administration > Resource Sets** in your Aembit Tenant      | `--resource-set-id`, `AEMBIT_RESOURCE_SET_ID`, `aembit.io/resource-set-id`, `resourceSet`, `resource_set` | UUID                           |
 
 Agent Controller registration accepts either `AEMBIT_AGENT_CONTROLLER_ID` or `AEMBIT_DEVICE_CODE`, so you supply one or the other.
 

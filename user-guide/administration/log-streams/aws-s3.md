@@ -5,7 +5,7 @@ description: "This page describes how to create a new Log Stream to an AWS S3 Bu
 resource: https://docs.aembit.io/user-guide/administration/log-streams/aws-s3/
 interface: web-ui
 tags: ["log-stream", "administration"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create a AWS S3 Log Stream
@@ -30,7 +30,7 @@ To create a new Log Stream to an AWS S3 Bucket, follow these steps:
 
    * **Name** - The name of the new Log Stream you want to create.
 
-   * **Description** - A text description for the new Log Stream.
+   * **Description (Optional)** - A text description for the new Log Stream.
 
    * **Event Type** - Select the type of event you want to stream to your AWS S3 Bucket. Choose from: `Access Authorization Events`, `Audit Logs`, and `Workload Events`
 

@@ -5,7 +5,7 @@ description: "How to deploy Aembit Edge Components in a ECS Fargate environment"
 resource: https://docs.aembit.io/user-guide/deploy-install/serverless/aws-ecs-fargate/
 interface: web-ui
 tags: ["serverless", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Deploying to AWS ECS Fargate
@@ -44,7 +44,7 @@ You need to create a Trust Provider, or use an existing one, to enable the Agent
 
 2. Click **+ New**, revealing the **Trust Provider** pop out.
 
-3. Enter a **Name** and optional **Description**.
+3. Enter a **Name** and optional **Description (Optional)**.
 
 4. Select **AWS Role** as the **Trust Provider**.
 
@@ -64,7 +64,7 @@ You need to create a Trust Provider, or use an existing one, to enable the Agent
 
 2. Click **+ New**, revealing the **Agent Controller** pop out.
 
-3. Enter a **Name** and optional **Description**.
+3. Enter a **Name** and optional **Description (Optional)**.
 
 4. Select the **Trust Provider** you created in [Step 1](#step-1---add-a-trust-provider).
 

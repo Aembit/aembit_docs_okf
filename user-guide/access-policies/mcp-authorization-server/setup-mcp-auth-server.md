@@ -5,7 +5,7 @@ description: "How to configure Access Policies and register MCP clients for the 
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-authorization-server/setup-mcp-auth-server/
 interface: mcp
 tags: ["mcp-authorization-server", "access-policy"]
-timestamp: 2026-10-14T16:36:12-04:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Set up the MCP Authorization Server
@@ -47,7 +47,7 @@ For general Client Workload configuration guidance, see [Client Workloads](../cl
 
 3. Click **+ New** to open the Client Workload form.
 
-4. Enter the **Name** and optional **Description** for your MCP client.
+4. Enter the **Name** and optional **Description (Optional)** for your MCP client.
 
 5. Under **Client Identification**, select **Redirect URI** from the dropdown.
 
@@ -98,7 +98,7 @@ For general Server Workload configuration guidance, see [Server Workloads](../se
 
 2. Click **+ New** to open the Server Workload form.
 
-3. Enter the **Name** and optional **Description** for your MCP server.
+3. Enter the **Name** and optional **Description (Optional)** for your MCP server.
 
 4. In the **Host** field, enter the hostname where your MCP server runs (for example, `mcp.acme-corp.example.com`).
 
@@ -135,7 +135,7 @@ For detailed configuration including advanced claim matching, see [OIDC ID Token
 
 2. Click **+ New** to open the Trust Provider form.
 
-3. Enter the **Name** and optional **Description** for your Trust Provider.
+3. Enter the **Name** and optional **Description (Optional)** for your Trust Provider.
 
 4. From the **Trust Provider** dropdown, select **OIDC ID Token**.
 
@@ -171,7 +171,7 @@ Create a Credential Provider to configure how Aembit issues tokens that MCP serv
 
 2. Click **+ New** to open the Credential Provider form.
 
-3. Enter the **Name** and optional **Description** for your Credential Provider.
+3. Enter the **Name** and optional **Description (Optional)** for your Credential Provider.
 
 4. Under **Credential Type**, select **OIDC ID Token**.
 

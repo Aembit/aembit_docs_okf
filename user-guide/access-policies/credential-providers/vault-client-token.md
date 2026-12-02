@@ -5,7 +5,7 @@ description: "How to configure a Credential Provider for HashiCorp Vault Client 
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/vault-client-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure a HashiCorp Vault Client Token Credential Provider
@@ -36,7 +36,7 @@ To configure a Vault Credential Provider, follow these steps:
 
 3. In the Credential Providers dialog window, enter the following information:
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. In the **Credential Type** dropdown, select **Vault Client Token**, revealing new fields.
 

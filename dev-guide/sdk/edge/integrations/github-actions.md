@@ -5,7 +5,7 @@ description: "Authenticate a GitHub Actions workflow with its OIDC ID token and 
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/github-actions/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK in GitHub Actions
@@ -72,7 +72,7 @@ Set the audience to the **Edge SDK Audience** value shown on your GitHub Action 
 
 ## Write the program
 
-The program fetches the token once, before it builds the client, and passes it to the Trust Provider as a string. For local testing outside GitHub Actions, it uses the `GITHUB_IDENTITY_TOKEN` environment variable when you set it. The SDK rejects an empty token with the `trust_provider` error kind before it contacts Aembit.
+The program fetches the token once, before it builds the client, and passes it to the SDK’s Trust Provider object as a string. For local testing outside GitHub Actions, it uses the `GITHUB_IDENTITY_TOKEN` environment variable when you set it. The SDK rejects an empty token with the `trust_provider` error kind before it contacts Aembit.
 
 * TypeScript
 

@@ -5,7 +5,7 @@ description: "How to create an OIDC 1.0 Identity Provider for Single Sign-On"
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/create-idp-oidc/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-11-10T23:08:08-08:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create an OIDC 1.0 Identity Provider
@@ -60,7 +60,7 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
    * **Name** - The name of the OIDC Identity Provider (for example, Okta OIDC or Azure OIDC).
 
-   * **Description** - A description of the OIDC Identity Provider (this is optional).
+   * **Description (Optional)** - A description of the OIDC Identity Provider (this is optional).
 
    * **Identity Provider Type** - Select **OIDC 1.0** from the dropdown.
 

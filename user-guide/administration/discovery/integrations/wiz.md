@@ -5,7 +5,7 @@ description: "How to create a Wiz Discovery Integration"
 resource: https://docs.aembit.io/user-guide/administration/discovery/integrations/wiz/
 interface: web-ui
 tags: ["integration", "discovery", "administration"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create a Wiz Discovery Integration
@@ -68,7 +68,7 @@ Follow these steps to configure the Wiz integration in your Aembit Tenant:
 6. Using the details from the final step in the [previous section](#set-up-a-service-account-in-wiz), fill in the integration details:
 
    * **Name** - The name of the Integration. For example, **Wiz Discovery**.
-   * **Description** - An optional text description for the Integration.
+   * **Description (Optional)** - An optional text description for the Integration.
    * **Endpoint** - Paste the **API Endpoint URL** you copied earlier.
    * **Sync Frequency** - Choose the sync frequency from dropdown menu.
    * **OAuth Token Endpoint** - Paste the **Token URL** from the previous step.

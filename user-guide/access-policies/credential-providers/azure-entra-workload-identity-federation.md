@@ -5,7 +5,7 @@ description: "This page describes the Azure Entra Workload Identity Federation (
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/azure-entra-workload-identity-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure an Azure Entra WIF Credential Provider
@@ -70,7 +70,7 @@ You must configure the Aembit Credential Provider at the same time as the Azure 
 
 2. Click **+ New**, which reveals the **Credential Provider** page.
 
-3. Enter a **Name** and optional **Description**.
+3. Enter a **Name** and optional **Description (Optional)**.
 
 4. In the **Credential Type** dropdown, select **Azure Entra Identity Federation**, revealing new fields.
 

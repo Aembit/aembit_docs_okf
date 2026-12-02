@@ -5,7 +5,7 @@ description: "Authenticate a GitLab CI/CD job with its OIDC ID token and retriev
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/gitlab-ci/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK in GitLab CI/CD
@@ -72,7 +72,7 @@ Both examples read `GITLAB_OIDC_TOKEN`. The TypeScript example checks `AEMBIT_GI
 
 ## Write the program
 
-The Trust Provider accepts the token as a string or as a function that returns one. The TypeScript example passes a function, which the SDK calls on every `getCredential()` and `authenticate()` call. The Python example reads the environment variable once and passes the string. Either way, the SDK rejects an empty token with the `trust_provider` error kind before it contacts Aembit.
+The SDK’s Trust Provider object accepts the token as a string or as a function that returns one. The TypeScript example passes a function, which the SDK calls on every `getCredential()` and `authenticate()` call. The Python example reads the environment variable once and passes the string. Either way, the SDK rejects an empty token with the `trust_provider` error kind before it contacts Aembit.
 
 * TypeScript
 

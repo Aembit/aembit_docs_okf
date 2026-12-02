@@ -5,7 +5,7 @@ description: "How to identify workloads on Virtual Machines using the Process Pa
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/process-path/
 interface: web-ui
 tags: ["vm", "identification", "client-workload", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Process Path
@@ -39,7 +39,7 @@ To configure a Client Workload with a Process Path identifier, follow these step
 
 3. Click **+ New** to open the Client Workload editor panel.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **Process Path**.
 

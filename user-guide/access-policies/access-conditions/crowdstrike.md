@@ -5,7 +5,7 @@ description: "How to create an Access Condition for a CrowdStrike integration"
 resource: https://docs.aembit.io/user-guide/access-policies/access-conditions/crowdstrike/
 interface: web-ui
 tags: ["access-condition", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create Access Conditions for CrowdStrike
@@ -22,7 +22,7 @@ To create an Access Condition for a CrowdStrike integration, follow these steps:
 
 3. Click **+ New**, revealing the **Access Condition** pop out menu.
 
-4. Enter a **Name** and optional **Description** for the Access Condition.
+4. Enter a **Name** and optional **Description (Optional)** for the Access Condition.
 
 5. In the **Integration** section, select the CrowdStrike integration you want to use for this Access Condition.
 

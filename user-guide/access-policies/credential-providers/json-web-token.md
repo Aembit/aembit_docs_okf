@@ -5,7 +5,7 @@ description: "How to create and use a JSON Web Token (JWT) Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/json-web-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-06-30T13:30:29-04:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure a JSON Web Token (JWT) Credential Provider
@@ -43,7 +43,7 @@ To configure a JSON Web Token (JWT) Credential Provider, follow these steps:
 
    * **Name** - Name of the Credential Provider.
 
-   * **Description** - An optional text description of the Credential Provider.
+   * **Description (Optional)** - An optional text description of the Credential Provider.
 
    * **Credential Type** - Select **JSON Web Token (JWT)** from the dropdown menu.
 

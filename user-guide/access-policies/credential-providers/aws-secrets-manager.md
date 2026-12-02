@@ -5,7 +5,7 @@ description: "How to add and use the AWS Secrets Manager Credential Provider wit
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/aws-secrets-manager/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure an AWS Secrets Manager Value Credential Provider
@@ -69,7 +69,7 @@ To configure an AWS Secrets Manager Value Credential Provider, follow these step
 
    This opens the Credential Providers dialog window.
 
-4. Enter a **Name** and optional **Description** for the Credential Provider.
+4. Enter a **Name** and optional **Description (Optional)** for the Credential Provider.
 
 5. For **Credential Type**, select **AWS Secrets Manager Value**.
 

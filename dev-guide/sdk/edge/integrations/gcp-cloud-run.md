@@ -5,7 +5,7 @@ description: "Authenticate a Cloud Run function with a Google identity token and
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/gcp-cloud-run/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK on Google Cloud Run
@@ -78,7 +78,7 @@ The audience host uses the `id` subdomain, and `baseUrl` uses the `ec` subdomain
 
 ## Write the function
 
-Create the Trust Provider and the client once, outside the handler. Cloud Run reuses warm instances, so a client built at module scope keeps the in-memory access token across invocations instead of authenticating again on every request. Passing `identityToken` a function rather than a string makes that safe, because the SDK then fetches a fresh token only when it needs one. In Python, the parameter is `identity_token`.
+Create the SDK’s Trust Provider object and the client once, outside the handler. Cloud Run reuses warm instances, so a client built at module scope keeps the in-memory access token across invocations instead of authenticating again on every request. Passing `identityToken` a function rather than a string makes that safe, because the SDK then fetches a fresh token only when it needs one. In Python, the parameter is `identity_token`.
 
 * TypeScript
 

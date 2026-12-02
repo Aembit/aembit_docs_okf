@@ -5,7 +5,7 @@ description: "How to identify MCP Identity Gateway users by the groups they belo
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/user-group/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-11-03T11:36:11-05:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # User Group
@@ -70,7 +70,7 @@ To configure a Client Workload using the User Group identifier, follow these ste
 
    To add a User Group identifier to an existing Client Workload, open it, click **Edit**, and click **Additional Client Identifier**.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **User Group**.
 

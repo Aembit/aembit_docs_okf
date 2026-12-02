@@ -5,7 +5,7 @@ description: "How to identify workloads on Virtual Machines using the Process Us
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/process-user-name/
 interface: web-ui
 tags: ["vm", "identification", "client-workload", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Process User Name
@@ -33,7 +33,7 @@ To configure a Client Workload with a Process User Name identifier, follow these
 
 3. Click **New**, revealing the **Client Workload** pop out menu.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **Process User Name**.
 

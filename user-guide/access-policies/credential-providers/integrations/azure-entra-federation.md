@@ -5,7 +5,7 @@ description: "How to create a Azure Entra Federation Credential Provider Integra
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/integrations/azure-entra-federation/
 interface: web-ui
 tags: ["integration", "credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create an Azure Entra Federation Credential Provider Integration
@@ -54,7 +54,7 @@ You must configure the Aembit integration at the same time as the Azure Entra re
 
 3. Click **+ New**, which displays the **Integration** pop out menu.
 
-4. Select **Azure Entra Federation**, and enter a **Display Name** and optional **Description**.
+4. Select **Azure Entra Federation**, and enter a **Display Name** and optional **Description (Optional)**.
 
    ![Start of Azure Entra Federation Integration form](https://docs.aembit.io/_astro/cp-integration-azure-entra-federation-start.BtTrDLcI_Z1NgdSc.webp)
 

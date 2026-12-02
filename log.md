@@ -1,5 +1,38 @@
 # Aembit Changelog
 
+## 2026-11-30
+
+### MCP Identity Gateway 1.36.6424 security updates
+
+MCP Identity Gateway version 1.36.6424 includes security updates, including dependency updates that address published security advisories.
+
+For the latest available versions of these components, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
+
+[Other improvements](https://docs.aembit.io/changelog/entry/2026-11-30-mcp-identity-gateway-1-36-6424-release) also shipped in this build.
+
+### MCP Identity Gateway 1.36.6424 release
+
+Aembit has released version 1.36.6424 of [MCP Identity Gateway](user-guide/deploy-install/mcp-identity-gateway/overview.md). Exception codes and Prometheus metrics now tell apart more kinds of MCP server failures. Workload events identify MCP tasks and list results.
+
+For the latest available versions of these components, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
+
+Key Updates:
+
+* **MCP server HTTP errors** - `UNAUTHORIZED`, `HTTP_CLIENT_ERROR`, and `HTTP_SERVER_ERROR` replace the `HTTP_ERROR` exception code. See [MCP exception codes](user-guide/audit-report/mcp/exception-codes.md).
+* **More exception codes** - `NOTIFICATIONS_CANCELED` replaces the MCP server’s `LISTEN_FAILED`, and `HANDSHAKE_FAILED`, `RESPONSE_TOO_LARGE`, and `TASK_FAILED` are new.
+* **Unreachable MCP servers** - When an MCP server is unreachable or drops the connection during a tool call, the workload event records an error with the reason.
+* **Connection timeout** - MCP Identity Gateway reports an MCP server that does not accept a connection within 5 seconds as unreachable. A self-hosted MCP Identity Gateway can change the limit with [`upstream_connect_timeout`](user-guide/deploy-install/mcp-identity-gateway/env-vars-mcp-gateway.md#aembit_mcp_gateway_timeout).
+* **Response size limit** - MCP Identity Gateway rejects a JSON response from an MCP server larger than 16 MiB. A response streamed over Server-Sent Events (SSE) fails when a single event is larger than 16 MiB.
+* **Unknown tools, prompts, and tasks** - A call to a tool, prompt, or task that matches no assigned Server Workload fails with error `-32602`, not `-32603`.
+* **User-Agent** - Requests to MCP servers carry `User-Agent: AembitMcpGateway/<version>`.
+* **Workload event fields** - `mcpTaskId` holds the MCP server’s task ID, and `mcpList` holds the number of items in a list response. See [Supported protocols and application fields](user-guide/audit-report/workload-events/supported-protocols.md).
+* **Upstream HTTP request metric** - The `aembit_mcp_gateway_upstream_mcp_server_http_requests_total` metric reports nine outcomes, such as `unreachable`, `timeout`, and `http_server_error`, in place of `error`. Update dashboards and alerts that match `outcome="error"` on this metric.
+* **Upstream MCP response metric** - The `aembit_mcp_gateway_upstream_mcp_server_mcp_responses_total` metric replaces its `error` outcome with `execution_error`, `handshake_error`, and `protocol_error`. It also adds a `protocol_version` label.
+* **Workload event batch metrics** - When Aembit Cloud rejects a batch of workload events as too large, MCP Identity Gateway sends smaller batches. The `aembit_event_batch_oversize_total` and `aembit_event_oversize_dropped_total` metrics count those rejections.
+* **CrowdStrike AIDR verdicts** - When CrowdStrike AIDR accepts an inspection request and returns its verdict later, MCP Identity Gateway checks for the verdict instead of treating the first response as final. See [CrowdStrike AIDR](user-guide/access-policies/content-security/crowdstrike-aidr/overview.md#fail-open-and-fail-closed-behavior).
+
+See [Prometheus metrics](user-guide/deploy-install/mcp-identity-gateway/reference-mcp-gateway.md#prometheus-metrics) for other metrics from MCP Identity Gateway.
+
 ## 2026-11-11
 
 ### Embedded user authorization now available
@@ -17,7 +50,7 @@ To set it up, see [Set up embedded user authorization](user-guide/access-policie
 
 ### MCP Identity Gateway 1.35.6382 release
 
-Aembit has released version 1.35.6382 of [MCP Identity Gateway](user-guide/deploy-install/mcp-identity-gateway/overview.md). You can now set how many workload events it sends to Aembit Cloud at once. New metrics report credential injection and workload event batch sizes, and the upstream HTTP request metric now counts authentication errors from MCP servers.
+Aembit has released version 1.35.6382 of [MCP Identity Gateway](user-guide/deploy-install/mcp-identity-gateway/overview.md). You can now set how many workload events it sends to Aembit Cloud at once. A new metric reports workload event batch sizes. The credential injection metric and the count of authentication errors from MCP servers first shipped in version 1.35.6329.
 
 For the latest available versions of these components, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
 
@@ -182,6 +215,7 @@ Key Updates:
 * **MCP server errors with MCP Tool Access Control** - If an MCP server returns an error while MCP Tool Access Control filters its tool list, the MCP client receives that error.
 * **Header parameters across specification revisions** - Some MCP servers on the 2026-07-28 MCP specification take a tool argument as a request header. MCP Identity Gateway sends that header for MCP clients on earlier revisions.
 * **Credential injection failures in workload events** - MCP Identity Gateway sometimes cannot add a credential to a request as a header or query parameter. The workload event then records the credential injection as failed.
+* **Retired timeout names** - MCP Identity Gateway no longer accepts the timeout names that had no effect since version 1.34.6034, such as `initialize`. A value of [`AEMBIT_MCP_GATEWAY_TIMEOUT`](user-guide/deploy-install/mcp-identity-gateway/env-vars-mcp-gateway.md#aembit_mcp_gateway_timeout) that sets one stops the service from starting.
 
 A [security update](https://docs.aembit.io/changelog/entry/2026-10-28-mcp-identity-gateway-1-35-6263-security-updates) also shipped in this build.
 

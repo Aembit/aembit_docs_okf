@@ -5,7 +5,7 @@ description: "Environment variables for configuring a self-hosted MCP Identity G
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/env-vars-mcp-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-10T23:01:24-08:00
+timestamp: 2026-12-01T17:52:44-08:00
 ---
 
 # MCP Identity Gateway environment variables (self-hosted only)
@@ -95,6 +95,8 @@ The most workload events MCP Identity Gateway sends to Aembit Cloud in one batch
 
 This value limits the size of each batch, not how many workload events MCP Identity Gateway can queue.
 
+When Aembit Cloud rejects a batch as too large, MCP Identity Gateway retries with smaller batches. When Aembit Cloud rejects a single workload event as too large, MCP Identity Gateway drops it and counts it in `aembit_event_oversize_dropped_total`. See [Prometheus metrics](reference-mcp-gateway.md#prometheus-metrics).
+
 Set it on the install command. The installer writes the value into the systemd unit for MCP Identity Gateway, so setting the variable in a shell later has no effect. To change it on a host where MCP Identity Gateway is already installed, create `/etc/systemd/system/aembit_mcp_gateway.service.d/event-batch-size.conf`. A file of its own keeps this setting apart from any other drop-in, such as the one for [`AEMBIT_MCP_GATEWAY_TIMEOUT`](#aembit_mcp_gateway_timeout):
 
 ```ini
@@ -153,7 +155,7 @@ sudo systemctl restart aembit_mcp_gateway
 
 A drop-in survives an upgrade. Edits to `/etc/systemd/system/aembit_mcp_gateway.service` don’t, because the installer replaces that file each time it runs.
 
-The value is a comma-separated list of `<name>=<duration>` pairs. Durations take a unit suffix, such as `500ms`, `3s`, or `1m`. Any name you leave out keeps its default. MCP Identity Gateway validates the value when the service starts, and a zero duration or the same name listed twice stops the service from starting. A malformed value also fails the install command, even though a valid one has no effect there.
+The value is a comma-separated list of `<name>=<duration>` pairs. Durations take a unit suffix, such as `500ms`, `3s`, or `1m`. Any name you leave out keeps its default. MCP Identity Gateway validates the value when the service starts. A zero duration, a name it does not recognize, or the same name listed twice stops the service from starting. A malformed value also fails the install command, even though a valid one has no effect there.
 
 | Name             | Also accepted    | Default | Applies to                                                                                                        |
 | ---------------- | ---------------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -161,26 +163,27 @@ The value is a comma-separated list of `<name>=<duration>` pairs. Durations take
 | `resources_list` | `resources/list` | `5s`    | The `resources/list` fanout                                                                                       |
 | `prompts_list`   | `prompts/list`   | `5s`    | The `prompts/list` fanout                                                                                         |
 
-The following names tune the fan-out cap, upstream calls, upstream sessions, Multi Round-Trip Request backoff, and change notifications.
+The following names tune the fan-out cap, upstream calls and connections, upstream sessions, Multi Round-Trip Request backoff, and change notifications.
 
-| Name                                      | Also accepted                    | Default | Applies to                                                                                                                                                                                                                                                    |
-| ----------------------------------------- | -------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fanout_max`                              | `fanout/max`                     | `30s`   | Upper limit on a fan-out timeout that MCP Identity Gateway extends to leave time for CrowdStrike AIDR. MCP Identity Gateway keeps a base timeout you set higher than this.                                                                                    |
-| `upstream_call_timeout`                   | `upstream/call`                  | `30s`   | Upper bound on each upstream operation, including session connect and each MCP call.                                                                                                                                                                          |
-| `upstream_session_ttl`                    | `upstream/session/ttl`           | `15m`   | How long an idle upstream session survives before MCP Identity Gateway drops it.                                                                                                                                                                              |
-| `upstream_session_purge_period`           | `upstream/session/purge`         | `60s`   | How often MCP Identity Gateway checks for and removes idle upstream sessions past `upstream_session_ttl`.                                                                                                                                                     |
-| `mrtr_backoff_base`                       | -                                | `50ms`  | Initial backoff delay between consecutive rounds of a Multi Round-Trip Request that ask for no input, for a client using a revision earlier than 2026-07-28. Doubles each such round, up to `mrtr_backoff_max`, and resets when a round asks for input.       |
-| `mrtr_backoff_max`                        | -                                | `250ms` | Ceiling for the `mrtr_backoff_base` backoff delay.                                                                                                                                                                                                            |
-| `subscriptions_workload_refresh_interval` | `subscriptions/workload/refresh` | `30s`   | How often MCP Identity Gateway checks a subscribed client’s assigned Server Workloads and MCP Tool Access Control rules for changes. See [Change notifications](reference-mcp-gateway.md#change-notifications). |
+| Name                                      | Also accepted                    | Default | Applies to                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------- | -------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fanout_max`                              | `fanout/max`                     | `30s`   | Upper limit on a fan-out timeout that MCP Identity Gateway extends to leave time for CrowdStrike AIDR. MCP Identity Gateway keeps a base timeout you set higher than this.                                                                                                                                                                                                       |
+| `upstream_call_timeout`                   | `upstream/call`                  | `30s`   | Upper bound on each upstream operation, including session connect and each MCP call.                                                                                                                                                                                                                                                                                             |
+| `upstream_connect_timeout`                | `upstream/connect`               | `5s`    | MCP Identity Gateway 1.36.6424 and later. Upper bound on opening a connection to an MCP server. MCP Identity Gateway reports a connection that does not open in time as `SERVER_UNREACHABLE`. When this value is greater than `upstream_call_timeout`, MCP Identity Gateway uses half of `upstream_call_timeout`, but at least `1s` and never more than `upstream_call_timeout`. |
+| `upstream_session_ttl`                    | `upstream/session/ttl`           | `15m`   | How long an idle upstream session survives before MCP Identity Gateway drops it.                                                                                                                                                                                                                                                                                                 |
+| `upstream_session_purge_period`           | `upstream/session/purge`         | `60s`   | How often MCP Identity Gateway checks for and removes idle upstream sessions past `upstream_session_ttl`.                                                                                                                                                                                                                                                                        |
+| `mrtr_backoff_base`                       | None                             | `50ms`  | Initial backoff delay between consecutive rounds of a Multi Round-Trip Request that ask for no input, for a client using a revision earlier than 2026-07-28. Doubles each such round, up to `mrtr_backoff_max`, and resets when a round asks for input.                                                                                                                          |
+| `mrtr_backoff_max`                        | None                             | `250ms` | Ceiling for the `mrtr_backoff_base` backoff delay.                                                                                                                                                                                                                                                                                                                               |
+| `subscriptions_workload_refresh_interval` | `subscriptions/workload/refresh` | `30s`   | How often MCP Identity Gateway checks a subscribed client’s assigned Server Workloads and MCP Tool Access Control rules for changes. See [Change notifications](reference-mcp-gateway.md#change-notifications).                                                                                                                    |
 
-The following names have no effect in MCP Identity Gateway 1.34.6034 and later. MCP Identity Gateway still accepts them, so a value that sets one doesn’t stop the service from starting. `upstream_call_timeout` and the list timeouts now bound the upstream calls they covered.
+MCP Identity Gateway 1.34.6034 and 1.35.6086 accept the following names and ignore them. Version 1.35.6263 and later does not recognize them, so a value that sets one stops the service from starting. `upstream_call_timeout` and the list timeouts now bound the upstream calls they covered.
 
 | Name                               | Also accepted                      |
 | ---------------------------------- | ---------------------------------- |
-| `initialize`                       | -                                  |
+| `initialize`                       | None                               |
 | `notifications_initialized`        | `notifications/initialized`        |
-| `proactive_tools_list`             | -                                  |
-| `reinit_initialize`                | -                                  |
+| `proactive_tools_list`             | None                               |
+| `reinit_initialize`                | None                               |
 | `reinit_notifications_initialized` | `reinit/notifications/initialized` |
 | `reinit_tools_list`                | `reinit/tools/list`                |
 

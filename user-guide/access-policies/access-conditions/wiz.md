@@ -5,7 +5,7 @@ description: "This page describes how to create an Access Condition for a Wiz in
 resource: https://docs.aembit.io/user-guide/access-policies/access-conditions/wiz/
 interface: web-ui
 tags: ["access-condition", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Access Condition for Wiz
@@ -33,7 +33,7 @@ To create an Access Condition for a Wiz integration, perform the steps listed be
 4. In the Access Condition dialog window, enter information in the following fields:
 
 * **Name** - Name of the Access Condition.
-* **Description** - An optional text description of the Access Condition.
+* **Description (Optional)** - An optional text description of the Access Condition.
 * **Integration** - A drop-down menu that enables you to select the type of integration you would like to create. Select your existing Wiz integration from the drop-down menu.
 
 5. In the **Conditions** section, click on the **Container Cluster Connected** toggle if you want to block Client Workloads that Wiz reports are not container cluster connected.

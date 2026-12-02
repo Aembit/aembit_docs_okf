@@ -5,7 +5,7 @@ description: "Retrieve credentials from an Azure VM using the Edge SDK and the A
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/azure-vm/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK on an Azure virtual machine
@@ -74,7 +74,7 @@ Your application needs the Edge SDK Client ID from the [Azure Instance Metadata 
 
 ## Wire up the SDK
 
-The example collects every value you change into one `EXAMPLE_CONFIG` object at the top of the file. The Azure Instance Metadata Service Trust Provider takes no configuration of its own, because the SDK reads what it needs from IMDS at runtime.
+The example collects every value you change into one `EXAMPLE_CONFIG` object at the top of the file. The SDK’s Trust Provider object needs no configuration, because the SDK reads what it needs from IMDS at runtime.
 
 * TypeScript
 

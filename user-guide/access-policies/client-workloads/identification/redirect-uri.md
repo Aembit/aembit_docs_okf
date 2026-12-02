@@ -5,7 +5,7 @@ description: "How to identify MCP client workloads using a Redirect URI within A
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/redirect-uri/
 interface: web-ui
 tags: ["mcp", "identification", "client-workload", "access-policy"]
-timestamp: 2026-11-10T23:08:08-08:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Redirect URI
@@ -39,7 +39,7 @@ To configure a Client Workload using the Redirect URI identifier, follow these s
 
 3. Click **+ New** to open the Client Workload form.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **Redirect URI**.
 

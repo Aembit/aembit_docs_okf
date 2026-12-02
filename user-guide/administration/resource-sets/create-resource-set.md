@@ -5,7 +5,7 @@ description: "How to create a Resource Set"
 resource: https://docs.aembit.io/user-guide/administration/resource-sets/create-resource-set/
 interface: web-ui
 tags: ["resource-set", "administration"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # How to create a Resource Set
@@ -29,7 +29,7 @@ To create a Resource Set in your Aembit Tenant, perform the following steps:
 6. Fill out the following fields:
 
    * **Name** - The name of the Resource Set.
-   * **Description** - An optional text description for the Resource Set.
+   * **Description (Optional)** - A text description for the Resource Set.
 
    ![Resource Set - DevOps Team Resource Set Example](https://docs.aembit.io/_astro/administration_resource_sets_new_resource_set_devops_example.CJ_V_UZC_Z23IxM5.webp)
 

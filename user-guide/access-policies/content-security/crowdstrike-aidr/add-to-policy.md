@@ -5,7 +5,7 @@ description: "How to add Content Security with CrowdStrike AIDR to an Access Pol
 resource: https://docs.aembit.io/user-guide/access-policies/content-security/crowdstrike-aidr/add-to-policy/
 interface: web-ui
 tags: ["crowdstrike-aidr", "content-security", "access-policy"]
-timestamp: 2026-09-09T08:20:13-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Add CrowdStrike AIDR Content Security
@@ -34,7 +34,7 @@ Configure Content Security from the **Content Security** card in the Access Poli
 
 3. Leave the **Active** toggle on to enforce Content Security on this policy.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. From the **Content Security Type** dropdown, select **CrowdStrike AIDR**.
 

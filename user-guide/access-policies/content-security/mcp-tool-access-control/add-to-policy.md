@@ -5,7 +5,7 @@ description: "How to add Content Security with MCP Tool Access Control to an Acc
 resource: https://docs.aembit.io/user-guide/access-policies/content-security/mcp-tool-access-control/add-to-policy/
 interface: web-ui
 tags: ["mcp-tool-access-control", "content-security", "access-policy"]
-timestamp: 2026-10-08T16:14:07-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Add MCP Tool Access Control Content Security
@@ -78,7 +78,7 @@ To add the provider to an Access Policy, follow these steps:
 
 4. Leave the **Active** toggle on to enforce Content Security on this Access Policy.
 
-5. Enter a **Name** and optional **Description**.
+5. Enter a **Name** and optional **Description (Optional)**.
 
 6. From the **Content Security Type** dropdown, select **Aembit MCP Tool Access Control**.
 

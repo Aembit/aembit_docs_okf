@@ -5,7 +5,7 @@ description: "How to create and use a Username & Password Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/username-password/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure a Username & Password Credential Provider
@@ -30,7 +30,7 @@ To configure a Username & Password Credential Provider, follow the steps outline
 
    * **Name** - Name of the Credential Provider.
 
-   * **Description** - An optional text description of the Credential Provider.
+   * **Description (Optional)** - An optional text description of the Credential Provider.
 
    * **Credential Type** - A dropdown menu that enables you to configure the Credential Provider type. Select **Username & Password**.
 

@@ -5,7 +5,7 @@ description: "This page describes how to create an Access Condition for a specif
 resource: https://docs.aembit.io/user-guide/access-policies/access-conditions/aembit-time-condition/
 interface: web-ui
 tags: ["access-condition", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Aembit Time Condition
@@ -33,7 +33,7 @@ To create a Time Condition Access Condition, perform the steps below.
 4. In the Access Condition dialog window, enter information in the following fields:
 
 * **Name** - Name of the Access Condition.
-* **Description** - An optional text description of the Access Condition.
+* **Description (Optional)** - An optional text description of the Access Condition.
 * **Integration** - A drop-down menu that enables you to select the type of integration you would like to create. Select **Aembit Time Condition** from the drop-down menu.
 
 ![Access Condition Dialog Window - Time Condition Selected](https://docs.aembit.io/_astro/access-condition-time-condition-integration-selected.DjCmUhIk_Z1xzsHN.webp)

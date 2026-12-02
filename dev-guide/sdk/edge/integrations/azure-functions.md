@@ -5,7 +5,7 @@ description: "Authenticate an Azure Function with an Entra token from its manage
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/azure-functions/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-10T19:33:34-08:00
+timestamp: 2026-11-12T13:18:07-08:00
 ---
 
 # Use the Edge SDK in Azure Functions
@@ -68,9 +68,9 @@ For local development outside Azure, set the `AZURE_ENTRA_ACCESS_TOKEN` environm
 
 ## Write the function
 
-Both examples build the Trust Provider and the client inside the handler, once per invocation. The TypeScript example does this so the token function can log through the invocation’s `InvocationContext`, which this excerpt trims. A client built per invocation authenticates again on every request, because its in-memory access token lives only as long as the client.
+Both examples build the SDK’s Trust Provider object and the client inside the handler, once per invocation. The TypeScript example does this so the token function can log through the invocation’s `InvocationContext`, which this excerpt trims. A client built per invocation authenticates again on every request, because its in-memory access token lives only as long as the client.
 
-The Trust Provider takes a function rather than a string for the token. The SDK calls that function each time it collects the workload’s identity, so every request presents a current Entra token. The SDK rejects an empty token with the `trust_provider` error kind, so the token function needs no check of its own. In Python, the parameter is `identity_token`.
+Both examples give the SDK’s Trust Provider object a function rather than a string for `identityToken`. The SDK calls that function each time it collects the workload’s identity, so every request presents a current Entra token. The SDK rejects an empty token with the `trust_provider` error kind, so the token function needs no check of its own. In Python, the parameter is `identity_token`.
 
 * TypeScript
 

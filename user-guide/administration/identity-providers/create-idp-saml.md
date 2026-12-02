@@ -5,7 +5,7 @@ description: "How to create a SAML (Security Assertion Markup Language) 2.0 Iden
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/create-idp-saml/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-10-13T13:28:30-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # How to create a SAML 2.0 Identity Provider
@@ -61,7 +61,7 @@ To configure a SAML 2.0 IdP to work with Aembit, follow these steps:
 
    * **Name** - The name of the SAML Identity Provider (for example, Okta SSO).
 
-   * **Description** - A description of the SAML Identity Provider (this is optional).
+   * **Description (Optional)** - A description of the SAML Identity Provider (this is optional).
 
    * **Identity Provider Type** - Select **SAML 2.0** from the dropdown.
 

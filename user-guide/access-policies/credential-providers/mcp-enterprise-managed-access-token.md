@@ -5,7 +5,7 @@ description: "Create an MCP Enterprise Managed Access Token Credential Provider 
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-enterprise-managed-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-22T15:44:57-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure MCP Enterprise Managed Access Token
@@ -33,7 +33,7 @@ To create an MCP Enterprise Managed Access Token Credential Provider, follow the
 
 3. Click **+ New**, which displays the Credential Provider pop out menu.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **MCP Enterprise Managed Access Token**, revealing more fields.
 

@@ -5,7 +5,7 @@ description: "How to create an X.509-SVID Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/spiffe-x509-svid/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-25T09:44:34-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Create an X.509-SVID Credential Provider
@@ -36,7 +36,7 @@ To create an X.509-SVID Credential Provider, follow these steps:
 
 3. Click **+ New**.
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Under **Credential Type**, select **X.509-SVID Certificate**, revealing more fields.
 

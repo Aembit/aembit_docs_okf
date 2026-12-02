@@ -5,7 +5,7 @@ description: "How to identify AWS ECS Fargate workloads using the ECS Service na
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/aws-ecs-service-name/
 interface: web-ui
 tags: ["aws", "identification", "client-workload", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # AWS ECS Service Name
@@ -30,7 +30,7 @@ To configure a Client Workload using an ECS Service Name, follow these steps:
 
 3. Click **New**, revealing the **Client Workload** pop out menu.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **AWS ECS Service Name**.
 

@@ -5,7 +5,7 @@ description: "Set up Jenkins to use Aembit's OIDC ID Token Trust Provider for se
 resource: https://docs.aembit.io/user-guide/deploy-install/ci-cd/jenkins-pipelines/
 interface: web-ui
 tags: ["ci-cd", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Injecting credentials into Jenkins Pipelines with Aembit
@@ -121,7 +121,7 @@ Configure Aembit to trust tokens issued by your Jenkins instance:
 
 3. Click **+ New**. This displays the Trust Provider form.
 
-4. Give the Trust Provider a **Name** and optional **Description**.
+4. Give the Trust Provider a **Name** and optional **Description (Optional)**.
 
 5. Select **OIDC ID Token** as the **TRUST PROVIDER**.
 

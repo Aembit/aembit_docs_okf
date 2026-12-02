@@ -5,7 +5,7 @@ description: "How to configure Standalone CA for TLS Decrypt"
 resource: https://docs.aembit.io/user-guide/deploy-install/advanced-options/tls-decrypt/configure-tls-decrypt-standalone-ca/
 interface: web-ui
 tags: ["tls-decrypt", "advanced-option", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # How to configure a Standalone CA
@@ -50,7 +50,7 @@ Follow these steps to create a Standalone CA:
 
    ![New Standalone Certificate Authority pop out menu](https://docs.aembit.io/_astro/tls_decrypt-standalone-ca-new.LPAPTQfT_ZUKXwj.webp)
 
-4. Enter a **Name** and optional **Description**.
+4. Enter a **Name** and optional **Description (Optional)**.
 
 5. Select the lifetime you desire from the **Leaf Certificate Lifetime options** dropdown.
 

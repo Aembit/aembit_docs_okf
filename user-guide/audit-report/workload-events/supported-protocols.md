@@ -5,7 +5,7 @@ description: "The application fields that Workload Events record for each suppor
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/supported-protocols/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-11-03T15:14:28-05:00
+timestamp: 2026-12-01T17:52:44-08:00
 ---
 
 # Supported protocols and application fields
@@ -84,6 +84,7 @@ Request fields:
 | `mcpToolName`               | Optional | The tool invoked, on `tools/call` requests.                                                                                                                        |
 | `mcpPromptName`             | Optional | The prompt requested, on `prompts/get` requests.                                                                                                                   |
 | `mcpResourceUri`            | Optional | The URI of the resource requested, on `resources/read` requests.                                                                                                   |
+| `mcpTaskId`                 | Optional | The MCP server’s task ID, on `tasks/get`, `tasks/update`, and `tasks/cancel` requests.                                                                             |
 | `mcpRequestId`              | Optional | The MCP request identifier, used to correlate a response with its request.                                                                                         |
 | `userId`                    | Optional | The user identity for MCP flows that involve a human identity, matching the **User (MCP App Protocol only)** filter.                                               |
 | `originatingClientWorkload` | Optional | The Client Workload that the MCP Identity Gateway matched to the MCP client, as an object with `id` and `name`.                                                    |
@@ -92,23 +93,25 @@ Request fields:
 
 Response fields:
 
-| Field                       | Presence | Description                                                                                                          |
-| --------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------- |
-| `httpVersion`               | Always   | HTTP version, such as `HTTP/1.1`.                                                                                    |
-| `headers`                   | Always   | A list of single-key objects, each a header name and value, with sensitive headers redacted.                         |
-| `httpResponseCode`          | Always   | HTTP response status code, such as `200` or `404`.                                                                   |
-| `mcpMethod`                 | Always   | The MCP method the response corresponds to, such as `tools/list` or `tools/call`.                                    |
-| `mcpSessionId`              | Always   | The MCP session ID, shared across requests and responses in the same session.                                        |
-| `mcpProtocolVersion`        | Optional | The MCP protocol version negotiated with the target MCP server, when available.                                      |
-| `mcpServerName`             | Optional | The name of the target MCP server, when available.                                                                   |
-| `mcpToolName`               | Optional | The tool invoked, on `tools/call` responses.                                                                         |
-| `mcpPromptName`             | Optional | The prompt requested, on `prompts/get` responses.                                                                    |
-| `mcpResourceUri`            | Optional | The URI of the resource requested, on `resources/read` responses.                                                    |
-| `mcpRequestId`              | Optional | The MCP request identifier, used to correlate the response with its request.                                         |
-| `userId`                    | Optional | The user identity for MCP flows that involve a human identity, matching the **User (MCP App Protocol only)** filter. |
-| `originatingClientWorkload` | Optional | The Client Workload that the MCP Identity Gateway matched to the MCP client, as an object with `id` and `name`.      |
-| `exceptionCategory`         | Optional | The category of the exception the MCP Identity Gateway recorded for the request, such as `MCP_SERVER`.               |
-| `exceptionCode`             | Optional | The exception code the MCP Identity Gateway recorded for the request, such as `TIMEOUT`.                             |
+| Field                       | Presence | Description                                                                                                                                                                                                                                                      |
+| --------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `httpVersion`               | Always   | HTTP version, such as `HTTP/1.1`.                                                                                                                                                                                                                                |
+| `headers`                   | Always   | A list of single-key objects, each a header name and value, with sensitive headers redacted.                                                                                                                                                                     |
+| `httpResponseCode`          | Always   | HTTP response status code, such as `200` or `404`.                                                                                                                                                                                                               |
+| `mcpMethod`                 | Always   | The MCP method the response corresponds to, such as `tools/list` or `tools/call`.                                                                                                                                                                                |
+| `mcpSessionId`              | Always   | The MCP session ID, shared across requests and responses in the same session.                                                                                                                                                                                    |
+| `mcpProtocolVersion`        | Optional | The MCP protocol version negotiated with the target MCP server, when available.                                                                                                                                                                                  |
+| `mcpServerName`             | Optional | The name of the target MCP server, when available.                                                                                                                                                                                                               |
+| `mcpToolName`               | Optional | The tool invoked, on `tools/call` responses.                                                                                                                                                                                                                     |
+| `mcpPromptName`             | Optional | The prompt requested, on `prompts/get` responses.                                                                                                                                                                                                                |
+| `mcpResourceUri`            | Optional | The URI of the resource requested, on `resources/read` responses.                                                                                                                                                                                                |
+| `mcpTaskId`                 | Optional | The MCP server’s task ID, on `tasks/get`, `tasks/update`, and `tasks/cancel` responses, and on a `tools/call` response when the MCP server answered by creating a task.                                                                                          |
+| `mcpList`                   | Optional | On `tools/list`, `resources/list`, and `prompts/list` responses, an object with `size`, the number of items in the list. On the response MCP Identity Gateway returns to the MCP client, it also has `upstreams`, the IDs of the Server Workloads that answered. |
+| `mcpRequestId`              | Optional | The MCP request identifier, used to correlate the response with its request.                                                                                                                                                                                     |
+| `userId`                    | Optional | The user identity for MCP flows that involve a human identity, matching the **User (MCP App Protocol only)** filter.                                                                                                                                             |
+| `originatingClientWorkload` | Optional | The Client Workload that MCP Identity Gateway matched to the MCP client, as an object with `id` and `name`.                                                                                                                                                      |
+| `exceptionCategory`         | Optional | The category of the exception MCP Identity Gateway recorded for the request, such as `MCP_SERVER`.                                                                                                                                                               |
+| `exceptionCode`             | Optional | The exception code MCP Identity Gateway recorded for the request, such as `TIMEOUT`.                                                                                                                                                                             |
 
 Example `application.mcp` block
 

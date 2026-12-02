@@ -5,7 +5,7 @@ description: "This page describes the steps needed to configure the AWS Role Tru
 resource: https://docs.aembit.io/user-guide/access-policies/trust-providers/aws-role-trust-provider/
 interface: web-ui
 tags: ["trust-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # AWS Role Trust Provider
@@ -38,7 +38,7 @@ Aembit supports AWS Role-Based Trust Providers by enabling you to create a new T
 2. In the dialog window, enter the following information:
 
 * **Name** - The name of the Trust Provider
-* **Description** - An optional text description for the Trust Provider
+* **Description (Optional)** - An optional text description for the Trust Provider
 * **Trust Provider** - A drop-down menu that lists the different Trust Provider types
 
 3. Select **AWS Role** from the Trust Provider drop-down menu.

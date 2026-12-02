@@ -5,7 +5,7 @@ description: "How to identify Kubernetes workloads using the Kubernetes Service 
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/kubernetes-service-account-uid/
 interface: web-ui
 tags: ["kubernetes", "identification", "client-workload", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Kubernetes Service Account UID
@@ -32,7 +32,7 @@ To configure a Client Workload with a Kubernetes Service Account UID identifier,
 
 3. Click **New**, revealing the **Client Workload** pop out menu.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **Kubernetes Service Account UID**.
 

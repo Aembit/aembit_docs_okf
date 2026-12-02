@@ -5,7 +5,7 @@ description: "Learn how to integrate Aembit Edge API into your cloud-native appl
 resource: https://docs.aembit.io/dev-guide/api/edge/quickstart-edge/
 interface: api
 tags: ["edge", "api"]
-timestamp: 2026-10-23T07:16:17-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Get started with Aembit Edge API
@@ -515,7 +515,7 @@ Select the appropriate tab to follow the steps for creating an Access Policy for
   3. **Name the Access Policy**:
 
      1. In the **Name** field, enter a descriptive name for the policy.
-     2. (Optional) In the **Description** field, add a description to help identify the policy’s purpose.
+     2. (Optional) In the **Description (Optional)** field, add a description to help identify the policy’s purpose.
      3. Click **Save** to add these details to the policy.
 
   4. **Select a Client Workload**:
@@ -561,7 +561,7 @@ Select the appropriate tab to follow the steps for creating an Access Policy for
   3. **Name the Access Policy**:
 
      1. In the **Name** field, enter a descriptive name for the policy.
-     2. (Optional) In the **Description** field, add a description to help identify the policy’s purpose.
+     2. (Optional) In the **Description (Optional)** field, add a description to help identify the policy’s purpose.
      3. Click **Save** to add these details to the policy.
 
   4. **Select a Client Workload**:

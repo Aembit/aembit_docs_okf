@@ -5,7 +5,7 @@ description: "How to create and use an OAuth 2.0 Authorization Code Credential P
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/oauth-authorization-code/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-10-08T16:14:07-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Configure OAuth 2.0 Authorization Code Credential Provider
@@ -40,7 +40,7 @@ Configure an OAuth 2.0 Authorization Code Credential Provider:
 
    * **Name** - Name of the Credential Provider.
 
-   * **Description** - An optional text description of the Credential Provider.
+   * **Description (Optional)** - An optional text description of the Credential Provider.
 
    * **Credential Type** - A dropdown menu that enables you to configure the Credential Provider type. Select **OAuth 2.0 Authorization Code**.
 

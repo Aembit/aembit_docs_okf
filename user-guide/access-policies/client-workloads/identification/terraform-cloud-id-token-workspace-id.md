@@ -5,7 +5,7 @@ description: "How to identify Terraform Cloud Workloads using the workspace ID f
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/terraform-cloud-id-token-workspace-id/
 interface: web-ui
 tags: ["cicd", "identification", "client-workload", "access-policy"]
-timestamp: 2026-10-15T12:57:18-07:00
+timestamp: 2026-11-12T11:50:23-08:00
 ---
 
 # Terraform Cloud Workspace ID
@@ -32,7 +32,7 @@ To configure a Client Workload using the Terraform Cloud ID Token identifier, fo
 
 3. Click **New**, revealing the **Client Workload** pop out menu.
 
-4. Enter the **Name** and optional **Description** for the Client Workload.
+4. Enter the **Name** and optional **Description (Optional)** for the Client Workload.
 
 5. Under **Client Identification**, select **Terraform Cloud ID Token Workspace ID**.
 
