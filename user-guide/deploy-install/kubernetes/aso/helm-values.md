@@ -5,20 +5,20 @@ description: "Key Helm chart values and environment variable reference for Aembi
 resource: https://docs.aembit.io/user-guide/deploy-install/kubernetes/aso/helm-values/
 interface: web-ui
 tags: ["aso", "kubernetes", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-03T16:08:24-08:00
 ---
 
 # Secrets Operator Helm chart values
 
 This page provides key Helm chart values and environment variable reference for
 
-Aembit Secrets Operator (ASO). The chart name is `aembit-secrets-operator` (version `1.31.314`).
+Aembit Secrets Operator (ASO). The chart name is `aembit-secrets-operator` (version `1.36.398`).
 
 ## Image configuration
 
 ### `image.repository`
 
-Default `aembit/aembit-secrets-operator`
+Default `aembit/aembit_secrets_operator`
 
 Container image repository.
 
@@ -70,13 +70,26 @@ Default `/run/aembit/host_attestations.json`
 
 Mount path within the Secrets Operator pod. Must match the `attestations.host.passthroughPath` in your `AembitEdgeApiClient` resource.
 
+## Wiz Access Conditions
+
+### `kubernetesProviderId`
+
+Default `""`
+
+Your cluster’s provider ID. For an Amazon EKS cluster, this is the cluster’s Amazon Resource Name (ARN). When you set this value, Secrets Operator sends it to Aembit with every authentication and credentials request, and a Wiz Access Condition uses it to identify the cluster. The value must match the provider ID in Wiz exactly, including letter case. Wiz Access Conditions do not support self-hosted clusters such as K3s, because Wiz has no provider ID for them. Requires Secrets Operator 1.36.398 or later.
+
+*Example*:\
+`arn:aws:eks:us-east-2:111122223333:cluster/my-cluster`
+
+See [Set the provider ID for Wiz](setup.md#set-the-provider-id-for-wiz).
+
 ## Error handling
 
 ### `errorHandling.initialBackoffInterval`
 
 Default `1m`
 
-Retry interval after the first reconciliation error.
+Retry interval after the first reconciliation error. Secrets Operator varies each wait by up to 20 percent.
 
 ***
 
@@ -84,7 +97,7 @@ Retry interval after the first reconciliation error.
 
 Default `15m`
 
-Maximum retry interval for exponential backoff.
+Maximum retry interval for exponential backoff. Secrets Operator varies each wait by up to 20 percent, so a wait can run up to 20 percent longer than this value.
 
 ## Operator configuration
 

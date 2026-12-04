@@ -5,7 +5,7 @@ description: "Overview of Aembit Secrets Operator (ASO) for Kubernetes credentia
 resource: https://docs.aembit.io/user-guide/deploy-install/kubernetes/aso/
 interface: web-ui
 tags: ["aso", "kubernetes", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-03T16:08:24-08:00
 ---
 
 # Aembit Secrets Operator
@@ -34,7 +34,7 @@ Secrets Operator authenticates to the Aembit platform via the [Edge API](../../.
 
 1. **Authenticate**: Secrets Operator sends an OIDC identity token and device posture data to the Aembit Edge API. Aembit validates Secrets Operator’s identity against your configured Trust Provider and Access Conditions (including CrowdStrike device posture).
 
-2. **Retrieve credentials**: After successful authentication, Aembit returns the requested credentials based on your Access Policy configuration.
+2. **Retrieve credentials**: After successful authentication, Aembit returns the requested credentials based on your Access Policy configuration. When you set your cluster’s provider ID, Secrets Operator sends it with the request, and Aembit uses it to evaluate a Wiz Access Condition.
 
 3. **Write to Secret**: Secrets Operator writes the credential to a Kubernetes Secret in the target namespace.
 
@@ -93,6 +93,7 @@ To override the default refresh schedule, set `refreshInterval` in the spec. For
 * **Automatic credential synchronization**: Secrets Operator fetches credentials from Aembit and writes them to Kubernetes Secrets without manual intervention.
 * **Flexible authentication**: Secrets Operator supports two authentication paths: OIDC symmetric key signing (HS256) with configurable subject and custom claims, or Kubernetes Service Account token authentication using the cluster’s native OIDC endpoint. Both paths can run simultaneously for phased migrations or mixed Access Policy requirements.
 * **Host attestations**: Passes host-level device posture data (for example, CrowdStrike Agent ID, hostname, serial number) with every authentication request, satisfying Access Conditions that validate device identity.
+* **Wiz Access Conditions** - Secrets Operator sends the [provider ID you set for the cluster](setup.md#set-the-provider-id-for-wiz) with every authentication and credentials request, and Aembit uses it to evaluate a Wiz Access Condition. Wiz Access Conditions do not support self-hosted clusters such as K3s, because Wiz has no provider ID for them.
 * **Proactive credential rotation**: Secrets Operator renews credentials before expiry. Failed rotations trigger automatic retry with backoff.
 * **Configurable token TTL**: Token lifetimes are fully configurable, supporting TTLs of 7+ days for environments with extended network outage windows.
 * **Certificate delivery**: Secrets Operator delivers X.509-SVID certificates to `kubernetes.io/tls` Secrets, generating the private key in-cluster and refreshing the certificate automatically. See [Deliver X.509-SVID certificates with Secrets Operator](x509-svid.md).
@@ -107,7 +108,7 @@ Secrets Operator follows a defense-in-depth approach appropriate for physically 
 * **Namespace isolation**: The Helm chart creates a ServiceAccount with read/write access to all Secrets in the namespace. Secrets Operator reads the OIDC signing key from a Kubernetes Secret in the namespace, so any workload or principal with `get secrets` RBAC in that namespace can also read it. Install Secrets Operator in a dedicated namespace to minimize the set of workloads that share secret-read access with it.
 * **Credential protection**: Credentials are never written to logs. Debug output shows only the last 4 characters of sensitive values.
 * **Host attestation passthrough**: Secrets Operator reads device posture data from the node via a read-only `hostPath` mount. No persistent privileged containers run.
-* **Identity verification**: Aembit validates all claimed device attributes against the configured backend (for example, CrowdStrike). A compromised node can’t impersonate another node’s hardware identity.
+* **Identity verification** - Aembit compares the host attestation attributes that Secrets Operator sends with the device record it synced from CrowdStrike.
 * **TLS 1.2+**: All communication with Aembit uses TLS 1.2 or later with forward secrecy.
 * **Multiple installations**: You can install the Helm chart more than once in a cluster, including across multiple namespaces using the same Helm release name. The chart creates `ClusterRole` and `ClusterRoleBinding` resources named after the release and install namespace, preventing naming conflicts.
 

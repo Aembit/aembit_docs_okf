@@ -158,12 +158,15 @@ The following matrices list the Edge Component versions that Aembit supports alo
 
 ### Aembit Secrets Operator
 
-| Aembit Secrets Operator Version | Release Date | Platforms            | Notes                                                     |
-| ------------------------------- | ------------ | -------------------- | --------------------------------------------------------- |
-| 1.34.358                        | 8/31/2026    | Linux (amd64, arm64) | Add X.509-SVID Credential Provider support                |
-| 1.32.322                        | 6/12/2026    | Linux (amd64, arm64) | Add support for the remaining Aembit Credential Providers |
-| 1.31.314                        | 5/15/2026    | Linux (amd64, arm64) | Graduate CRDs from aembit.io/v1beta1 to aembit.io/v1      |
-| 1.31.298                        | 5/12/2026    | Linux (amd64, arm64) | Initial release                                           |
+| Aembit Secrets Operator Version | Release Date | Platforms            | Notes                                                                                                    |
+| ------------------------------- | ------------ | -------------------- | -------------------------------------------------------------------------------------------------------- |
+| 1.36.398                        | 12/4/2026    | Linux (amd64, arm64) | Add the kubernetesProviderId Helm value for Wiz Access Conditions on Amazon EKS; apply a security update |
+| 1.35.394                        | 10/30/2026   | Linux (amd64, arm64) | Stop trusting compromised eMudhra certificates                                                           |
+| 1.34.358                        | 8/31/2026    | Linux (amd64, arm64) | Add X.509-SVID Credential Provider support                                                               |
+| 1.32.322                        | 6/12/2026    | Linux (amd64, arm64) | Add support for the remaining Aembit Credential Providers                                                |
+| 1.31.314                        | 5/15/2026    | Linux (amd64, arm64) | Graduate CRDs from aembit.io/v1beta1 to aembit.io/v1                                                     |
+| 1.31.298                        | 5/12/2026    | Linux (amd64, arm64) | Initial release                                                                                          |
+| Show 1 more versions            |              |                      |                                                                                                          |
 
 ### Init sidecar container
 
@@ -184,6 +187,7 @@ The following matrices list the Edge Component versions that Aembit supports alo
 
 | MCP Identity Gateway Version | Release Date | Platforms            | Notes                                                                                                                                                                                                                 |
 | ---------------------------- | ------------ | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.36.6461                    | 12/3/2026    | Linux (amd64, arm64) |                                                                                                                                                                                                                       |
 | 1.36.6424                    | 11/30/2026   | Linux (amd64, arm64) | New and renamed MCP exception codes; upstream MCP server metrics replace the error outcome with finer outcomes; mcpTaskId and mcpList workload event fields; upstream connect timeout; security updates               |
 | 1.36.6422                    | 11/19/2026   | Linux (amd64, arm64) | Stops forwarding the MCP client's User-Agent and X-Forwarded-For headers to MCP servers                                                                                                                               |
 | 1.36.6408                    | 11/17/2026   | Linux (amd64, arm64) | Forwards the MCP client's User-Agent and X-Forwarded-For headers to MCP servers; security updates                                                                                                                     |
@@ -205,7 +209,7 @@ The following matrices list the Edge Component versions that Aembit supports alo
 | 1.30.4530                    | 3/25/2026    | Linux (amd64)        | Skip resource fanout for MCP servers that do not support resources; omit null \_meta values in tool responses for Claude compatibility; add a WWW-Authenticate header with the resource metadata URL to 401 responses |
 | 1.29.4419                    | 3/19/2026    | Linux (amd64)        | Add MCP resource support (resources/list and resources/read)                                                                                                                                                          |
 | 1.28.4136                    | 1/28/2026    | Linux (amd64)        | Initial limited beta release                                                                                                                                                                                          |
-| Show 16 more versions        |              |                      |                                                                                                                                                                                                                       |
+| Show 17 more versions        |              |                      |                                                                                                                                                                                                                       |
 
 ## Supported package versions
 
@@ -319,12 +323,15 @@ The following matrices list the package versions that Aembit supports along with
 
 ### Aembit Secrets Operator Helm chart
 
-| Aembit Secrets Operator Helm chart Version | Release Date | Notes                                                     |
-| ------------------------------------------ | ------------ | --------------------------------------------------------- |
-| 1.34.358                                   | 8/31/2026    | Add X.509-SVID Credential Provider support                |
-| 1.32.322                                   | 6/12/2026    | Add support for the remaining Aembit Credential Providers |
-| 1.31.314                                   | 5/15/2026    | Graduate CRDs from aembit.io/v1beta1 to aembit.io/v1      |
-| 1.31.298                                   | 5/12/2026    | Initial release                                           |
+| Aembit Secrets Operator Helm chart Version | Release Date | Notes                                                                      |
+| ------------------------------------------ | ------------ | -------------------------------------------------------------------------- |
+| 1.36.398                                   | 12/4/2026    | Add the kubernetesProviderId value for Wiz Access Conditions on Amazon EKS |
+| 1.35.394                                   | 10/30/2026   |                                                                            |
+| 1.34.358                                   | 8/31/2026    | Add X.509-SVID Credential Provider support                                 |
+| 1.32.322                                   | 6/12/2026    | Add support for the remaining Aembit Credential Providers                  |
+| 1.31.314                                   | 5/15/2026    | Graduate CRDs from aembit.io/v1beta1 to aembit.io/v1                       |
+| 1.31.298                                   | 5/12/2026    | Initial release                                                            |
+| Show 1 more versions                       |              |                                                                            |
 
 ### Lambda Extension
 

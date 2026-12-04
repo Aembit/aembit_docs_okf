@@ -49,5 +49,5 @@ This repository is a generated artifact. Every documentation release rebuilds th
 
 ## Provenance
 
-- **Source:** `aembit/aembit_docs_astro` @ [`5751adb6afc83f82dbdc29e68c679977b08943aa`](https://github.com/aembit/aembit_docs_astro/commit/5751adb6afc83f82dbdc29e68c679977b08943aa)
-- **Synced:** 2026-12-01
+- **Source:** `aembit/aembit_docs_astro` @ [`3dd7a7556689c79485463ef0f8f936bce2988319`](https://github.com/aembit/aembit_docs_astro/commit/3dd7a7556689c79485463ef0f8f936bce2988319)
+- **Synced:** 2026-12-03

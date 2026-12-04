@@ -5,7 +5,7 @@ description: "This page describes how to integrate Wiz with Aembit."
 resource: https://docs.aembit.io/user-guide/access-policies/access-conditions/integrations/wiz/
 interface: web-ui
 tags: ["integration", "access-condition", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-03T16:08:24-08:00
 ---
 
 # Wiz Integration
@@ -44,6 +44,10 @@ These parameters instruct the Aembit Edge Components to configure the Agent Prox
 > **Note**
 >
 > This Wiz integration supports Agent Proxy versions 1.8.1203 and higher.
+
+### Secrets Operator configuration
+
+Aembit Secrets Operator sends the Provider ID when you set the `kubernetesProviderId` value in its Helm chart. This requires Secrets Operator 1.36.398 or later. Wiz Access Conditions do not support self-hosted clusters such as K3s, because Wiz has no provider ID for them. See [Set the provider ID for Wiz](../../../deploy-install/kubernetes/aso/setup.md#set-the-provider-id-for-wiz).
 
 ### Create a new Wiz -> Aembit integration
 

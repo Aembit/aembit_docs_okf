@@ -5,7 +5,7 @@ description: "Install and configure Aembit Secrets Operator in your Kubernetes c
 resource: https://docs.aembit.io/user-guide/deploy-install/kubernetes/aso/setup/
 interface: web-ui
 tags: ["aso", "kubernetes", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-03T16:08:24-08:00
 ---
 
 # Set up Secrets Operator
@@ -29,6 +29,15 @@ If you plan to use CrowdStrike Access Conditions, you also need:
 
 * CrowdStrike Falcon agent installed on cluster nodes
 * CrowdStrike Agent ID written to `/etc/aembit/crowdstrike-aid` on each node
+
+If you plan to use Wiz Access Conditions, you also need:
+
+* Secrets Operator 1.36.398 or later
+* A cluster on Amazon EKS
+* A [Wiz integration](../../../access-policies/access-conditions/integrations/wiz.md) that has synced the cluster
+* The AWS CLI, to look up the cluster’s Amazon Resource Name (ARN)
+
+Wiz Access Conditions do not support self-hosted clusters such as K3s, because Wiz has no provider ID for them.
 
 ## Create the OIDC signing key
 
@@ -111,6 +120,8 @@ Set up the required Aembit resources to define the access policy for Secrets Ope
 
 5. (Optional) Create an **Access Condition** for [CrowdStrike](../../../access-policies/access-conditions/crowdstrike.md) device posture validation. If enabled, Secrets Operator passes host attestation data (hostname, serial number, CrowdStrike Agent ID) with every authentication request. See [Prepare host attestations](#prepare-host-attestations-optional) to configure the host attestation file.
 
+   For Wiz, create the Access Condition as [Access Condition for Wiz](../../../access-policies/access-conditions/wiz.md) describes. Then set the `kubernetesProviderId` Helm value so that Secrets Operator sends your cluster’s provider ID with every authentication and credentials request. See [Set the provider ID for Wiz](#set-the-provider-id-for-wiz).
+
 6. Create an **Access Policy** linking the Client Workload, Trust Provider, Server Workload, Credential Provider, and any Access Conditions.
 
 7. Note the following values from your tenant configuration. You need these for the CRD configuration:
@@ -146,6 +157,88 @@ The file must contain a JSON object that satisfies the `host` field of the [Edge
 ```
 
 For more details on configuring host attestations, see the [host attestations reference](reference.md#host-attestations).
+
+## Set the provider ID for Wiz
+
+Optional
+
+If your Access Policy includes a Wiz Access Condition, set the `kubernetesProviderId` Helm value to your cluster’s provider ID. Aembit uses the provider ID to find your cluster among the clusters it syncs from Wiz. For an Amazon EKS cluster, the provider ID is the cluster’s Amazon Resource Name (ARN).
+
+The host attestations file cannot carry the provider ID. Aembit syncs only clusters that have a provider ID in Wiz.
+
+1. Get the ARN of your cluster. Replace `<cluster-name>` and `<region>` with your cluster’s name and AWS Region:
+
+   ```shell
+   aws eks describe-cluster --name <cluster-name> --region <region> --query cluster.arn --output text
+   ```
+
+   The command prints the ARN:
+
+   ```text
+   arn:aws:eks:us-east-2:111122223333:cluster/my-cluster
+   ```
+
+2. Add the ARN to the `values.yaml` file that holds the values for your installation:
+
+   **values.yaml**
+
+   ```yaml
+   kubernetesProviderId: "arn:aws:eks:us-east-2:111122223333:cluster/my-cluster"
+   ```
+
+   The value must match the provider ID in Wiz exactly, including letter case.
+
+3. Apply the file. For a new installation, skip the command in this step. You install with this file later on this page, in [Install the Helm chart](#install-the-helm-chart), and run the checks in the next two steps after that installation. For an existing installation, upgrade the release with the same file. Helm resets any value that is not in the file to the chart default, so keep every value you set at install in it. Replace the release name and namespace if yours differ:
+
+   ```shell
+   helm repo update
+   helm upgrade aembit-secrets-operator aembit/aembit-secrets-operator \
+     --namespace aembit-system \
+     --values values.yaml
+   ```
+
+   The upgrade must install Secrets Operator 1.36.398 or later. An earlier chart version ignores the value and reports no error. The chart runs the Secrets Operator version that matches the chart version unless you set `image.tag`. If you do, set `image.tag` to `1.36.398` or later.
+
+4. Check the chart version of the release, in the namespace you installed into:
+
+   ```shell
+   helm list --namespace aembit-system
+   ```
+
+   The `CHART` column shows `aembit-secrets-operator-1.36.398` or a later version.
+
+5. After the new Secrets Operator pod is running, check that it has the provider ID:
+
+   ```shell
+   kubectl get pods --namespace aembit-system \
+     --output jsonpath='{.items[*].spec.containers[*].env[?(@.name=="KUBERNETES_PROVIDER_ID")].value}'
+   ```
+
+   The command prints the ARN you set.
+
+> **Set the value for each cluster**
+>
+> Secrets Operator sends the value you set. Aembit does not check that the provider ID belongs to the cluster where Secrets Operator runs. If you copy the value from another cluster in the same Wiz integration, Aembit evaluates that cluster’s Wiz posture. Give each cluster its own `kubernetesProviderId` value.
+
+### Find why a Wiz Access Condition denied a request
+
+When a Wiz Access Condition fails, Secrets Operator reports the same error it reports when no Access Policy matches:
+
+```text
+The credentials request did not match any access policy.
+```
+
+To find the cause, read the `reason` in the `accessConditions` element of the request’s [access authorization event](../../../audit-report/access-authorization-events.md#authorization-failure):
+
+* **`NoDataFound`** - Aembit received no provider ID, or found no cluster with that provider ID in the Access Condition’s Wiz integration. Check that the value matches the provider ID in Wiz and that you run Secrets Operator 1.36.398 or later.
+* **`ConditionFailed` with the `attribute` value `LastSeen`** - Wiz last saw the cluster longer ago than the time the Access Condition allows.
+* **`ConditionFailed` with the `attribute` value `ClusterConnected`** - The Access Condition requires a connected cluster, and Wiz reports the cluster as not connected.
+
+A self-hosted cluster such as K3s has no provider ID in Wiz, so it always gets `NoDataFound`.
+
+Aembit evaluates the cluster data it synced from Wiz, so a change in Wiz has no effect until Aembit syncs again. Aembit syncs at the Sync Frequency of your [Wiz integration](../../../access-policies/access-conditions/integrations/wiz.md), which is 5 to 60 minutes.
+
+While Aembit denies requests, Secrets Operator keeps the existing Kubernetes Secret. After you fix the cause, Secrets Operator retrieves the credential again without a restart. Secrets Operator waits before each retry and varies each wait by up to 20 percent, so a wait can run up to 20 percent longer than the [`errorHandling.maxBackoffInterval`](helm-values.md#errorhandlingmaxbackoffinterval) value. At the default of 15 minutes, that is up to 18 minutes. To retry at once, set or update the `aembit.io/force-sync` annotation on the `AembitSecretRefreshSchedule` resource.
 
 ## Install the Helm chart
 
@@ -184,7 +277,7 @@ For more details on configuring host attestations, see the [host attestations re
      --create-namespace
    ```
 
-   If you created a `values.yaml`, add `--values values.yaml` to the command.
+   If you created a `values.yaml`, add `--values values.yaml` to the command. If the file sets `kubernetesProviderId`, run the checks in [Set the provider ID for Wiz](#set-the-provider-id-for-wiz) after the pod is running.
 
 4. Verify the Secrets Operator pod is running:
 

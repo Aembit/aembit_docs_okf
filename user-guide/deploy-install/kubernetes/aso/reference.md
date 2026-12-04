@@ -5,7 +5,7 @@ description: "CRD specifications, environment variables, and host attestation re
 resource: https://docs.aembit.io/user-guide/deploy-install/kubernetes/aso/reference/
 interface: web-ui
 tags: ["aso", "kubernetes", "deploy-install"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-03T16:08:24-08:00
 ---
 
 # Secrets Operator Configuration Reference
@@ -181,7 +181,7 @@ The following environment variables override default Secrets Operator configurat
 
 > **Note**
 >
-> These environment variables correspond to Helm chart values (`logging.level`, `health.port`, `errorHandling.*`). In most deployments, configure these through `values.yaml` rather than setting environment variables directly.
+> These environment variables correspond to Helm chart values (`logging.level`, `health.port`, `errorHandling.*`, `kubernetesProviderId`). In most deployments, configure these through `values.yaml` rather than setting environment variables directly.
 
 ### `AEMBIT_LOG_LEVEL`
 
@@ -203,7 +203,7 @@ Address and port for health probes.
 
 Default `1m`
 
-Wait time after the first reconciliation error.
+Wait time after the first reconciliation error. Secrets Operator varies each wait by up to 20 percent.
 
 ***
 
@@ -211,7 +211,7 @@ Wait time after the first reconciliation error.
 
 Default `15m`
 
-Maximum wait time after repeated errors (exponential backoff cap).
+Maximum wait time after repeated errors (exponential backoff cap). Secrets Operator varies each wait by up to 20 percent, so a wait can run up to 20 percent longer than this value.
 
 ***
 
@@ -221,11 +221,21 @@ Default - not set
 
 Secrets Operator namespace. The Helm chart sets this automatically via the Downward API. Falls back to reading the service account namespace file.
 
+***
+
+### `KUBERNETES_PROVIDER_ID`
+
+Default - not set
+
+Your cluster’s provider ID, which a Wiz Access Condition uses to identify the cluster. The Helm chart sets this variable from the [`kubernetesProviderId`](helm-values.md#kubernetesproviderid) value when that value is not empty. When the variable is empty or not set, Secrets Operator sends no provider ID. Wiz Access Conditions do not support self-hosted clusters such as K3s, because Wiz has no provider ID for them.
+
 ## Host attestations
 
 When your Access Policy includes Access Conditions that validate device posture, Secrets Operator can pass host-level attributes from the Kubernetes node to Aembit. For example, you can forward CrowdStrike device identity data for verification.
 
 A JSON file on each node collects host attestation data. The file mounts into the Secrets Operator pod via a `hostPath` volume. Secrets Operator reads this file and includes the data in authentication requests.
+
+The host attestations file carries host data only, and Secrets Operator rejects a file that contains any other field. To send your cluster’s provider ID for a Wiz Access Condition, set the [`kubernetesProviderId`](helm-values.md#kubernetesproviderid) Helm value.
 
 ### Enabling host attestations
 
@@ -270,4 +280,4 @@ A JSON file on each node collects host attestation data. The file mounts into th
 
 * Host attestations use **read-only** `hostPath` mounts. Secrets Operator doesn’t write to the host filesystem.
 * Enabling host attestations requires a Pod Security Admission profile of `baseline` or `privileged`. The `restricted` profile doesn’t allow `hostPath` volumes.
-* Aembit validates all claimed attributes against the configured backend (for example, CrowdStrike). A compromised node can’t forge another node’s hardware identity.
+* Aembit compares the host attestation attributes that Secrets Operator sends with the device record it synced from the configured backend (for example, CrowdStrike).

@@ -1,5 +1,27 @@
 # Aembit Changelog
 
+## 2026-12-04
+
+### Aembit Secrets Operator 1.36.398 security updates
+
+Aembit Secrets Operator 1.36.398 includes a mitigation for a published vulnerability. The update requires no configuration change. Upgrade to 1.36.398 or later to pick up the mitigation. The mitigation does not replace operating system security updates on your cluster nodes.
+
+This update shipped in the same build as [Aembit Secrets Operator now supports Wiz Access Conditions](https://docs.aembit.io/changelog/entry/2026-12-04-aembit-secrets-operator-now-supports-wiz-access-conditions). For the latest available versions, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
+
+### Aembit Secrets Operator now supports Wiz Access Conditions
+
+**Aembit Secrets Operator 1.36.398** and **Aembit Secrets Operator Helm chart 1.36.398** are now available.
+
+[Secrets Operator](user-guide/deploy-install/kubernetes/aso/overview.md) can now satisfy a [Wiz Access Condition](user-guide/access-policies/access-conditions/wiz.md) on Amazon EKS clusters. You set the cluster’s provider ID in the Helm chart, and Secrets Operator sends it to Aembit with every authentication and credentials request. See [Set the provider ID for Wiz](user-guide/deploy-install/kubernetes/aso/setup.md#set-the-provider-id-for-wiz).
+
+* **New `kubernetesProviderId` Helm value** - Set it to the cluster’s provider ID exactly as Wiz reports it. See [`kubernetesProviderId`](user-guide/deploy-install/kubernetes/aso/helm-values.md#kubernetesproviderid).
+* **One value for each cluster** - Aembit does not check that the provider ID belongs to the cluster where Secrets Operator runs, so give each cluster its own value.
+* **Denials look like a missing Access Policy** - Secrets Operator reports a denied Wiz Access Condition with the same message as a request that matches no Access Policy. See [Find why a Wiz Access Condition denied a request](user-guide/deploy-install/kubernetes/aso/setup.md#find-why-a-wiz-access-condition-denied-a-request).
+* **Changes in Wiz apply after the next sync** - Aembit evaluates the cluster data it last synced from Wiz. It denies requests from a newly connected cluster until the next sync.
+* **No change to requests for existing installations** - An installation that does not set `kubernetesProviderId` sends the same requests as before.
+
+Wiz Access Conditions do not support self-hosted clusters such as K3s, because Wiz has no provider ID for them.
+
 ## 2026-11-30
 
 ### MCP Identity Gateway 1.36.6424 security updates
