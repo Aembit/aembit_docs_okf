@@ -5,7 +5,7 @@ description: "How to create an OIDC 1.0 Identity Provider for Single Sign-On"
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/create-idp-oidc/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Create an OIDC 1.0 Identity Provider
@@ -39,6 +39,8 @@ Before you configure an OIDC 1.0 Identity Provider, ensure:
 > **Public Private Keypair**: More secure. Aembit manages a set of dynamic key pairs and provides a JWKS URL that your IdP can use to fetch the public keys dynamically. Aembit rotates these keys for enhanced security.
 >
 > Aembit recommends using Public Private Keypair when your IdP supports it.
+>
+> **Limitation**: The SSO Access Token Passthrough Credential Provider refreshes user tokens only with Client Secret. To use that Credential Provider, choose Client Secret, and set your IdP to accept `client_secret_post` for refresh.
 
 ## Configure an OIDC 1.0 Identity Provider
 
@@ -54,7 +56,7 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
 4. Click **+ New**, revealing the **Identity Provider** pop out menu.
 
-   ![Adding a Identity Provider page](https://docs.aembit.io/_astro/identity-providers-create-oidc.Du0q1TuU_EQjYt.webp)
+   ![Adding a Identity Provider page](https://docs.aembit.io/_astro/identity-providers-create-oidc.CZxKY6Yz_vrNo4.webp)
 
 5. On the **Details** tab, fill out the following fields:
 
@@ -64,7 +66,9 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
    * **Identity Provider Type** - Select **OIDC 1.0** from the dropdown.
 
-   * **Identity Provider Base URL** - The OIDC base URL of your Identity Provider, typically the issuer URL or OIDC discovery endpoint. See [Provider-specific examples](#provider-specific-examples) for guidance on finding this URL of your IdP.
+   * **Identity Provider Base URL** - The OIDC base URL of your Identity Provider, typically the issuer URL or OIDC discovery endpoint. See [Provider-specific examples](#provider-specific-examples) to find this URL, then click **URL Discovery** to fill **Authorization Server Issuer** and **Token URL (Optional)** from its discovery document.
+
+   * **Token URL (Optional)** - Leave it empty to use the token endpoint from your IdP’s discovery document. When that document lists the wrong one, click **URL Discovery** first, then enter an HTTPS token endpoint for Aembit to use instead, because **URL Discovery** overwrites this field.
 
    * **Identity Provider Client ID** - The Client ID from your OIDC application in your Identity Provider.
 
@@ -78,6 +82,12 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
      * Add `offline_access` if you use the [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/mcp-enterprise-managed-access-token.md) Credential Provider, so that Aembit receives a refresh token for each user. See [Prepare the Identity Provider for enterprise-managed access](../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md).
 
+     * Add `offline_access` if you use the SSO Access Token Passthrough Credential Provider, and configure your IdP application to issue refresh tokens.
+
+   * **Identity Provider Audience** - (Optional) The `audience` parameter that Aembit sends on the authorization request to your IdP. Set it when your IdP needs it to issue an access token for an API, such as an MCP server behind the SSO Access Token Passthrough Credential Provider.
+
+   * **Identity Provider Prompt (Optional)** - One or more values that Aembit sends as the OIDC `prompt` parameter on the authorization request: `login`, `consent`, or `select_account`, or `none` on its own. For example, `login` asks your IdP to have the user sign in again instead of reusing an existing session.
+
    * **PKCE Required** - Enable this checkbox to require Proof Key for Code Exchange (PKCE), an additional security layer for OAuth 2.0 flows. Aembit recommends leaving this enabled for enhanced security.
 
    * **Authentication Method** - Choose between **Client Secret** and **Public Private Keypair**:
@@ -85,6 +95,8 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
      * **Client Secret** - If you select this option, you need to enter the client secret from your OIDC application in the **Client Secret** field.
 
      * **Public Private Keypair** - Configure the JWKS URL that Aembit provides in your IdP, and ensure your IdP can reach it over the internet for key validation. This allows secure communication using JWT signing without requiring a client secret.
+
+   * **Additional Parameters** - (Optional) Parameters that Aembit adds to the authorization request it sends to your IdP. Click **New Parameter** to add one, as [Add additional parameters](#add-additional-parameters) describes.
 
 6. Optionally, in the **Mappings** tab of the **Identity Provider** page you can specify mapping information between group claims configured in your IdP and user roles available in your Aembit Tenant.
 
@@ -103,6 +115,72 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
    Aembit displays the **Aembit Redirect URL** only after you save the Identity Provider. Configure this URL in your third-party IdP as the redirect URI or callback URL of your OIDC application.
 
    After **Aembit Redirect URL**, the **Details** tab also shows a read-only **Aembit Client ID**. An application sends this value as its Client ID in [embedded user authorization](../../access-policies/mcp-identity-gateway/embedded-user-authorization.md).
+
+During sign-in, if your IdP’s UserInfo endpoint fails with an HTTP error or a network error, sign-in continues with the claims from the ID token. Sign-in still fails when the UserInfo response names a different subject (`sub`) than the ID token.
+
+> **Terraform**
+>
+> In version 1.36.0 and later of the Aembit Terraform provider, the `aembit_identity_provider` resource sets **Token URL (Optional)** with `oidc.token_url` and **Identity Provider Prompt (Optional)** with `oidc.prompt`. It has no attribute for **Identity Provider Audience**. In version 1.36.0, it has no attribute for **Additional Parameters**.
+
+## Add additional parameters
+
+Use **Additional Parameters** when your IdP needs a parameter in the authorization request that no other field configures. Aembit adds each parameter to the authorization request it sends to your IdP.
+
+> **Limitation**
+>
+> Aembit sends Additional Parameters only with the authorization request: to your IdP’s authorization endpoint, or to its pushed authorization request endpoint when your IdP lists one. An IdP that requires a parameter at its token endpoint for the code exchange rejects sign-in. An IdP that requires one only for token refresh rejects each refresh.
+
+Each parameter has a **Name**, a **Value**, and a value type:
+
+* **Literal** - Aembit sends a fixed value.
+* **Dynamic** - Aembit copies a query parameter or header from the request that started the authorization flow into the authorization request it sends to your IdP. The request that started the flow is often the one an MCP client sends to Aembit.
+
+A Dynamic value holds one or more expressions in one of these forms:
+
+* `${http.request.query.<key>}` - The value of the query parameter `<key>`, matched case-sensitively.
+* `${http.request.headers.<key>}` - The value of the header `<key>`, matched case-insensitively.
+
+Aembit keeps any text around an expression, so `user:${http.request.query.user_id}` sends `user:` followed by the value of the `user_id` query parameter.
+
+> **Characters in a key**
+>
+> A `<key>` holds only the letters `A` to `Z` and `a` to `z`, digits, and the characters `-`, `_`, `.`, `:`, and `/`. For a `<key>` that starts or ends with a dot, or holds two dots in a row, use the bracket form, such as `${http.request.query['<key>']}`.
+
+### Additional parameter guardrails
+
+Aembit checks Additional Parameters when you save the Identity Provider, and again when it builds each authorization request.
+
+To save the Identity Provider, its parameters must meet these limits:
+
+* An Identity Provider has at most 20 parameters.
+* Each name and each value has 1 to 256 characters, not counting leading and trailing spaces.
+* Each name is unique, ignoring case.
+* A Literal value has no `${`.
+* A Dynamic value has at least one complete `${...}` expression, and every `${` it opens has a closing `}`.
+* An expression uses only letters, digits, and the characters `-`, `_`, `.`, `:`, `/`, `[`, `]`, `'`, `"`, and `\`.
+* Each name differs from the reserved names in the next paragraph, ignoring case.
+
+Aembit reserves these names for parameters it sets itself: `client_id`, `redirect_uri`, `response_type`, `response_mode`, `scope`, `state`, `nonce`, `code_challenge`, `code_challenge_method`, `client_assertion`, `client_assertion_type`, `client_secret`, `request`, `request_uri`, `prompt`, and `audience`. To send `prompt` or `audience`, use **Identity Provider Prompt (Optional)** or **Identity Provider Audience**.
+
+To send the authorization request, Aembit must resolve each Dynamic value, which needs these:
+
+* The expression uses the `http.request.query` or `http.request.headers` form.
+* Its `<key>` uses only the characters that [Add additional parameters](#add-additional-parameters) lists. A key in the dot form does not start or end with a dot or hold two dots in a row.
+* The expression reads no sensitive value, such as the `Authorization` or `Cookie` header, or the `code`, `code_verifier`, `access_token`, `refresh_token`, `id_token`, `password`, or `token` query parameter.
+* The request that started the authorization flow carries the query parameter or header exactly once, with a value that is not blank.
+* The resolved value has at most 1,024 characters and no control characters.
+
+When any active Identity Provider that the authorization flow offers reads a header, Aembit also needs these. Without them, every Dynamic value in the flow fails, query values included:
+
+* The user picks an Identity Provider within 5 minutes of the request that started the authorization flow.
+
+* The headers that the flow’s active Identity Providers read stay within these limits:
+
+  * 1,024 characters for each value.
+  * About 4,000 characters for all names and values together, after Aembit encodes them.
+  * 20 different headers.
+
+When a Dynamic value does not resolve, Aembit stops before it sends the authorization request to your IdP. Aembit can then record an [Audit Log](../../audit-report/audit-logs.md#sso-login-failures) event with the activity `OIDC SSO Dynamic Parameter Resolution`, and the event’s outcome names the parameter and the reason. A rate limit that this event shares with the other SSO failure events in your Aembit Tenant can drop it, even for a first failure.
 
 ## Provider-specific examples
 
@@ -215,6 +293,22 @@ The following sections describe common issues you might encounter when setting u
 ### Invalid or expired tokens
 
 **Solution**: If using Public Private Keypair authentication, verify that your IdP can access the JWKS URL provided by Aembit. Check for any firewall or network restrictions that might block this URL.
+
+### Token endpoint in the discovery document is wrong
+
+**Solution**: Enter the correct token endpoint in **Token URL (Optional)**, after any **URL Discovery** run, and click **Save**. Aembit sends its token requests for sign-in and for token refresh to that URL. The token endpoint is the only endpoint you can override, and Aembit reads the others from the discovery document.
+
+### IdP rejects silent sign-in
+
+**Symptom**: Sign-in fails with an `access_denied` error from your IdP when the user already has a session there.
+
+**Solution**: Set **Identity Provider Prompt (Optional)** to `login`. Aembit then sends `prompt=login` on the authorization request, which asks your IdP to have the user sign in again instead of reusing the existing session.
+
+### Authorization fails because of a Dynamic parameter
+
+**Symptom**: Authorization fails for an Identity Provider with Dynamic parameters, with an `invalid_request` error and the description `Required identity provider parameter could not be resolved.` The Audit Logs can show an `OIDC SSO Dynamic Parameter Resolution` event.
+
+**Solution**: If the event exists, read its outcome for the parameter name and the reason. Match the reason to a guardrail in [Additional parameter guardrails](#additional-parameter-guardrails), then fix the parameter’s value or the request that starts the authorization flow. If no event exists, check each Dynamic value against those guardrails. If the reason matches no guardrail, start the authorization flow again from the beginning. If it fails again, contact [Aembit support](https://aembit.io/contact).
 
 ## See also
 

@@ -4,7 +4,7 @@ title: "Understanding Blended Identities"
 description: "How Aembit combines user identity and AI agent workload identity into unified access decisions"
 resource: https://docs.aembit.io/user-guide/access-policies/blended-identity/
 tags: ["access-policy"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Understanding Blended Identities
@@ -39,17 +39,17 @@ Aembit implements blended identity through its Access Policy model, where polici
 
 The [MCP Authorization Server](../deploy-install/mcp-authorization-server/overview.md) implements blended identity in a single Access Policy:
 
-* The **Client Workload** identifies the AI agent by its OAuth redirect URL
+* The **Client Workload** identifies the AI agent by its [MCP client identifiers](client-workloads/identification/redirect-uri.md). These are a Redirect URI, a CIMD Client ID, or both, or an OAuth Client ID paired with a Redirect URI
 * The **Trust Provider** validates the user’s identity through your IdP (OIDC or SAML claims)
 * The **Credential Provider** issues a short-lived token scoped to both the user and the AI agent
 
-The user authenticates through your IdP, the redirect URL identifies the AI agent, and the policy evaluates both before issuing a token.
+The user authenticates through your IdP, the Client Workload identifies the AI agent, and the policy evaluates both before issuing a token.
 
 ### MCP Identity Gateway
 
 [MCP Identity Gateway](../deploy-install/mcp-identity-gateway/overview.md) extends blended identity across two Access Policies:
 
-* **Client-to-Gateway policy** - Validates the AI agent’s identity (redirect URL) *and* the user’s identity (IdP claims) together. The Credential Provider embeds the user’s identity into the access token using dynamic claim expressions like `${oidc.identityToken.decode.payload.email}`.
+* **Client-to-Gateway policy** - Validates the AI agent’s identity *and* the user’s identity (IdP claims) together. The Credential Provider embeds the user’s identity into the access token using dynamic claim expressions like `${oidc.identityToken.decode.payload.email}`.
 * **Gateway-to-Server policy** - Uses MCP Identity Gateway’s workload identity plus the embedded user context to obtain credentials for each downstream MCP server.
 
 With an MCP User-Based or Enterprise Managed Access Token Credential Provider, this architecture enables per-user credential isolation. Each user’s requests use their own downstream credentials based on their identity, even though all users connect through the same MCP Identity Gateway.

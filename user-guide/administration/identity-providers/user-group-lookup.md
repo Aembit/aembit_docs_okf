@@ -5,7 +5,7 @@ description: "Turn on group lookup for an OIDC Identity Provider so Access Polic
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/user-group-lookup/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-11-03T11:36:11-05:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Configure user group lookup
@@ -16,7 +16,7 @@ Aembit can read the groups each user belongs to in your OIDC Identity Provider (
 
 * An active [OIDC 1.0 Identity Provider](create-idp-oidc.md) in your Aembit Tenant. SAML 2.0 Identity Providers do not support group lookup.
 * An IdP that puts group names in a claim, in the ID token, the access token, or the UserInfo response. If your IdP sends the claim only for a requested scope, such as `groups`, add that scope to the Identity Provider’s **Identity Provider Scopes**.
-* For background refresh after the access token expires, an IdP that issues refresh tokens. If your IdP issues refresh tokens only for the `offline_access` scope, add that scope too.
+* For background refresh after the access token expires, an IdP that issues refresh tokens, and `offline_access` in **Identity Provider Scopes**. Aembit keeps a user’s refresh token only when **Identity Provider Scopes** includes `offline_access`, even if your IdP issues refresh tokens without it.
 
 ## How Aembit gets a user’s groups
 

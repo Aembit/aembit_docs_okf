@@ -5,7 +5,7 @@ description: "Description of what Identity Providers are and how they work in th
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Identity Providers overview
@@ -56,7 +56,14 @@ The following occurs during the SSO authentication process on your Aembit Tenant
 
 5. Aembit logs the user in through the successful SSO authentication.
 
-SSO authentication fails when the IdP’s response fails validation or when Aembit can’t create the user or map them to a role. It also fails when the user has no account, an inactive account, or no active role. In that case, Aembit returns the user to the login page with the message “Single Sign-On login failed. Check your Identity Provider configuration.” Aembit also records an [Audit Log](../../audit-report/audit-logs.md#sso-login-failures) event in the `Authentication` category that names the step that failed.
+SSO authentication fails for any of these reasons:
+
+* The IdP’s response fails validation.
+* None of the IdP’s claims holds an email address.
+* Aembit cannot create the user or map them to a role.
+* The user has no account, an inactive account, or no active role.
+
+In any of these cases, Aembit returns the user to the login page with the message “Single Sign-On login failed. Check your Identity Provider configuration.” Aembit also records an [Audit Log](../../audit-report/audit-logs.md#sso-login-failures) event in the `Authentication` category that names the step that failed.
 
 If Aembit cannot redirect the user to the IdP, the login page shows `Single Sign-On challenge failed. Please contact your administrator.`
 
@@ -76,7 +83,7 @@ To alleviate these inconsistencies, Aembit allows you to map your IdP’s SAML a
 
 During the SSO authentication process, when Aembit verifies the authentication response, if no user account exists for that user, Aembit initiates the automatic user creation process.
 
-Aembit requires an email address to uniquely identify users of your Aembit Tenant. If it can, Aembit populates the first and last name of the users it automatically creates. If not, Aembit sets the first and last name to the user’s email address.
+Aembit requires an email address to uniquely identify users of your Aembit Tenant. Aembit looks for it in the NameID, `email`, `upn`, and `sub` claims, in that order. Sign-in to the Aembit Tenant UI fails when none of those claims holds an email address, even for an existing user. Sign-in through the MCP Identity Gateway never creates an Aembit Tenant user, and it works without an email address. When the token carries no email, Aembit identifies the user by another claim, such as `sub`. If it can, Aembit populates the first and last name of the users it automatically creates. If not, Aembit sets the first and last name to the user’s email address.
 
 Aembit extracts user information from authentication response claims including email, name, and group membership. For technical details about specific claim requirements and attribute names, see [Configure automatic user creation](automatic-user-creation.md).
 

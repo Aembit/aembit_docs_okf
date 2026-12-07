@@ -5,7 +5,7 @@ description: "This document provides a high-level description of Trust Providers
 resource: https://docs.aembit.io/user-guide/access-policies/trust-providers/
 interface: web-ui
 tags: ["trust-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Trust Providers
@@ -29,6 +29,7 @@ To configure a new Trust Provider, follow the [Add a Trust Provider](add-trust-p
 * [GitLab](gitlab-trust-provider.md)
 * [Kerberos](kerberos-trust-provider.md)
 * [Kubernetes Service Account](kubernetes-service-account-trust-provider.md)
+* [OAuth Private Client](oauth-private-client-trust-provider.md)
 * [OIDC ID Token](oidc-id-token-trust-provider.md)
 * [SAMLv2 Response](saml-response-trust-provider.md)
 * [Terraform Cloud Identity Token](terraform-cloud-identity-token-trust-provider.md)

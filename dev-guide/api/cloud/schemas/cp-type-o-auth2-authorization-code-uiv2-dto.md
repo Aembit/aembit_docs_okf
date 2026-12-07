@@ -3,7 +3,7 @@ type: reference
 title: "CPTypeOAuth2AuthorizationCodeUIV2DTO"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # CPTypeOAuth2AuthorizationCodeUIV2DTO
@@ -37,6 +37,7 @@ timestamp: 2026-11-03T18:06:18-08:00
 - **authorizationUrl** *(required)*: string - OAuth Authorization URL for handling authorization requests
 - **tokenUrl** *(required)*: string - OAuth Token URL for handling token requests
 - **introspectionUrl** *(optional)*: null,string - Introspection Url of the OAuth 2.0 introspection endpoint, used to validate and obtain metadata about access tokens
+- **revocationUrl** *(optional)*: null,string - The OAuth 2.0 Token Revocation URL for the credential provider.
 - **isPkceRequired** *(optional)*: boolean - Indicates if Proof Key for Code Exchange (PKCE) protocol flow must be used
 - **callBackUrl** *(optional)*: null,string () - The callback URL where the Authorization Server sends the Authorization Code
 - **finalCallbackUrl** *(optional)*: null,string - Redirect URL after Aembit successfully completes OAuth authorization. Contact Aembit support (https://aembit.io/contact) to enable this feature.

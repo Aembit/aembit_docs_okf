@@ -5,7 +5,7 @@ description: "How to configure SSO automatic user creation through an identity p
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/automatic-user-creation/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-10-13T13:28:30-07:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # How to configure Single Sign On automatic user creation
@@ -20,7 +20,14 @@ timestamp: 2026-10-13T13:28:30-07:00
 
 For SAML 2.0 Identity Providers, Aembit looks for the presence of the following claim elements in the SAML response to create new user accounts:
 
-* A `NameID` element containing the user’s email address. If the `NameID` element isn’t present or the value isn’t a valid email address, Aembit searches for the `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` claim instead. If Aembit finds neither, the automatic user creation process stops.
+* The user’s email address. Aembit checks these in order and uses the first one that holds a valid email address:
+
+  1. The `NameID` element
+  2. The `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` claim
+  3. A claim named `upn`
+  4. A claim named `sub`
+
+  If none holds a valid email address, Aembit stops automatic user creation.
 
 * Optionally, first name and last name claims, as described in [User name claims](#user-name-claims). Missing name claims don’t stop automatic user creation.
 
@@ -81,7 +88,7 @@ To map the group information sent from your Identity Provider to the roles avail
 
 4. [Create a new Identity Provider](create-idp-saml.md) or edit an existing one, and then select the **Mappings** tab.
 
-   ![Identity Provider Mappings](https://docs.aembit.io/_astro/identity_providers_mappings.BwOSg0HO_Z1f4kS3.webp)
+   ![Identity Provider Mappings](https://docs.aembit.io/_astro/identity_providers_mappings.BDhGkO8Y_vq02z.webp)
 
 5. Click **Edit** if not already in edit mode.
 
@@ -99,7 +106,7 @@ To map the group information sent from your Identity Provider to the roles avail
 
 9. In the **Aembit Roles** column, use the dropdown to select one or more Aembit roles.
 
-   ![Aembit Administration Page - Identity Providers Role Mapping](https://docs.aembit.io/_astro/identity_providers_mappings.BwOSg0HO_Z1f4kS3.webp)
+   ![Aembit Administration Page - Identity Providers Role Mapping](https://docs.aembit.io/_astro/identity_providers_mappings.BDhGkO8Y_vq02z.webp)
 
 10. If needed, repeat the previous four steps.
 

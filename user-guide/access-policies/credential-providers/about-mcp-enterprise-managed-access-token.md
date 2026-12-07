@@ -4,7 +4,7 @@ title: "About the MCP Enterprise Managed Access Token Credential Provider"
 description: "How the MCP Enterprise Managed Access Token Credential Provider exchanges a user's corporate SSO identity for an MCP server access token without a per-user consent prompt"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/about-mcp-enterprise-managed-access-token/
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-22T15:44:57-07:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # About the MCP Enterprise Managed Access Token Credential Provider
@@ -50,6 +50,11 @@ Aembit Cloud makes both token requests. The MCP Identity Gateway never receives 
 * Your users sign in through a SAML Identity Provider, or through an OIDC Identity Provider without token exchange
 * Each user should authorize the MCP server for themselves
 
+**Use [SSO Access Token Passthrough](about-sso-access-token-passthrough.md) instead** when:
+
+* The MCP server accepts access tokens that your OIDC Identity Provider issues
+* Your users sign in to Aembit through that OIDC Identity Provider
+
 | Consideration     | MCP User-Based Access Token               | MCP Enterprise Managed Access Token            |
 | ----------------- | ----------------------------------------- | ---------------------------------------------- |
 | Who authorizes    | Each user, at the server’s consent prompt | The corporate identity provider, once          |
@@ -60,12 +65,12 @@ Aembit Cloud makes both token requests. The MCP Identity Gateway never receives 
 
 ## Role in MCP Identity Gateway
 
-The [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) requires a Credential Provider for its Gateway-to-Server Access Policy. MCP Enterprise Managed Access Token is one of two per-user options for that policy, alongside [MCP User-Based Access Token](about-mcp-user-based-access-token.md). Both keep credentials isolated per user while every user shares the same Access Policy.
+The [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) requires a Credential Provider for its Gateway-to-Server Access Policy. MCP Enterprise Managed Access Token is one of three per-user options for that policy, alongside [MCP User-Based Access Token](about-mcp-user-based-access-token.md) and [SSO Access Token Passthrough](about-sso-access-token-passthrough.md). All three keep credentials isolated per user while every user shares the same Access Policy.
 
 * **Agent-to-Gateway** stays the same. The AI agent holds a token that identifies the agent and the user, valid only against the MCP Identity Gateway.
 * **Gateway-to-MCP server** uses the exchanged access token. The Credential Provider retrieves it for the user behind each request, and the Gateway never exposes it to the agent.
 
-Each Gateway-to-Server Access Policy takes one Credential Provider of this type. A tenant can run both per-user types at once. One Access Policy can use MCP Enterprise Managed Access Token for a server that supports Enterprise-Managed Authorization. Another can use MCP User-Based Access Token for a server that doesn’t.
+Each Gateway-to-Server Access Policy takes one Credential Provider of this type. An Aembit Tenant can run more than one per-user type at once. One Access Policy can use MCP Enterprise Managed Access Token for a server that supports Enterprise-Managed Authorization. Another can use MCP User-Based Access Token for a server that doesn’t.
 
 For the full architectural explanation, see [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md).
 

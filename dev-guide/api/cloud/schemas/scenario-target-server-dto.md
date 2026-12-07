@@ -4,7 +4,7 @@ title: "ScenarioTargetServerDTO"
 description: "Scenario Target Server Configuration"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # ScenarioTargetServerDTO
@@ -18,6 +18,8 @@ Scenario Target Server Configuration
 - **id** *(optional)*: null,string
 - **externalId** *(optional)*: null,string (uuid)
 - **name** *(optional)*: null,string
+- **source** *(optional)*: null,string
+- **presetId** *(optional)*: null,string
 - **host** *(optional)*: null,string
 - **urlPath** *(optional)*: null,string
 - **appProtocol** *(optional)*: null,string

@@ -3,6 +3,7 @@
 * [About the MCP Enterprise Managed Access Token Credential Provider](about-mcp-enterprise-managed-access-token.md) - How the MCP Enterprise Managed Access Token Credential Provider exchanges a user's corporate SSO identity for an MCP server access token without a per-user consent prompt
 * [About the MCP User-Based Access Token Credential Provider](about-mcp-user-based-access-token.md) - How the MCP User-Based Access Token Credential Provider manages per-user OAuth credentials for MCP server access
 * [About the OIDC ID Token Credential Provider](about-oidc-id-token.md) - This page describes the OIDC ID Token Credential Provider and how it works
+* [About the SSO Access Token Passthrough Credential Provider](about-sso-access-token-passthrough.md) - How the SSO Access Token Passthrough Credential Provider gives an MCP server the user's current OIDC Identity Provider access token, and when Aembit can refresh it
 * [About the X.509-SVID Credential Provider](about-spiffe-x509-svid.md) - This page describes the X.509-SVID Credential Provider and how it works
 * [Configure a Claude WIF Credential Provider](claude-workload-identity-federation.md) - Configure a Claude Workload Identity Federation Credential Provider so workloads call the Claude API with short-lived tokens.
 * [Configure a Google GCP WIF Credential Provider](google-workload-identity-federation.md) - How to create a Google GCP Workload Identity Federation (WIF) Credential Provider
@@ -21,6 +22,7 @@
 * [Configure MCP User-Based Access Token Credential Provider](mcp-user-based-access-token.md) - How to create and use an MCP User-Based Access Token Credential Provider for user-scoped OAuth credentials with MCP servers
 * [Configure multiple Credential Providers](multiple-credential-providers.md) - Overview of configuring multiple Credential Providers in a single Access Policy
 * [Configure OAuth 2.0 Authorization Code Credential Provider](oauth-authorization-code.md) - How to create and use an OAuth 2.0 Authorization Code Credential Provider
+* [Configure SSO Access Token Passthrough](sso-access-token-passthrough.md) - Create an SSO Access Token Passthrough Credential Provider so MCP Identity Gateway sends each user's own OIDC Identity Provider access token to the MCP server
 * [Create a JWT-SVID Token Credential Provider](spiffe-jwt-svid.md) - How to create a JWT-SVID Token Credential Provider
 * [Create an Azure Key Vault Credential Provider](azure-key-vault.md) - How to create and use the Azure Key Vault Credential Provider
 * [Create an OIDC ID Token Credential Provider](oidc-id-token.md) - How to create an OIDC ID Token Credential Provider

@@ -5,7 +5,7 @@ description: "Configure the BigQuery MCP Server to work with AI agents through t
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/bigquery/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-09-15T18:18:13-07:00
+timestamp: 2026-12-04T14:26:04-05:00
 ---
 
 # BigQuery MCP Server
@@ -117,4 +117,4 @@ For step-by-step instructions, including the Client Workload settings that ident
 
 ## Verify
 
-After a user authorizes access, the Aembit **AI Access Authorized** page lists the BigQuery MCP Server as **Ready**. The AI agent can then call BigQuery MCP tools (such as `execute_sql`) through the Gateway.
+After a user authorizes access, the Aembit **AI Access Authorized** page lists the BigQuery MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call BigQuery MCP tools (such as `execute_sql`) through the Gateway.

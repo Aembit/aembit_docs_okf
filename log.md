@@ -55,6 +55,38 @@ Key Updates:
 
 See [Prometheus metrics](user-guide/deploy-install/mcp-identity-gateway/reference-mcp-gateway.md#prometheus-metrics) for other metrics from MCP Identity Gateway.
 
+### Additional parameters for OIDC Identity Providers
+
+OIDC Identity Providers can now add **Additional Parameters** to the authorization request that Aembit sends to your IdP. A parameter’s value is either literal or taken from the request that started the authorization flow. See [Add additional parameters](user-guide/administration/identity-providers/create-idp-oidc.md#add-additional-parameters).
+
+### Custom domains for MCP Identity Gateway
+
+Aembit can now serve your MCP Identity Gateway on hostnames in your own domain. To set up a custom domain, contact [Aembit support](https://aembit.io/contact). See [Use a custom domain](user-guide/access-policies/mcp-identity-gateway/setup-mcp-gateway.md#use-a-custom-domain).
+
+## 2026-11-25
+
+### End users can now revoke MCP server authorizations
+
+An end user who signs in to MCP Identity Gateway from an MCP client can now revoke their authorization for an MCP server. Revocation applies to MCP servers whose Gateway-to-Server Access Policy uses an MCP User-Based Access Token Credential Provider. Aembit then deletes the end user’s tokens for that MCP server’s Credential Provider, so every MCP server that shares the Credential Provider loses access until they authorize again. See [Revoke](user-guide/access-policies/mcp-identity-gateway/end-user-sign-in.md#revoke).
+
+### Key capabilities
+
+* **Revoke from the sign-in page** - The **AI Access Authorized** page shows **Revoke** on each MCP server row whose status is **Ready**. [End-user sign-in and MCP server authorization](user-guide/access-policies/mcp-identity-gateway/end-user-sign-in.md) lists the conditions under which Aembit shows this page.
+* **Every MCP client** - A revocation applies in every MCP client the end user signs in from.
+* **Audit log events** - Aembit records authorizations and revocations in the audit log. See [MCP server authorizations](user-guide/audit-report/audit-logs.md#mcp-server-authorizations).
+
+## 2026-11-17
+
+### OAuth Private Client Trust Provider now available
+
+AI chat platforms and other MCP clients that act as OAuth confidential clients can now authenticate to MCP Identity Gateway with an OAuth client ID and client secret. Aembit issues the client ID, and you create the client secret. See [OAuth Private Client Trust Provider](user-guide/access-policies/trust-providers/oauth-private-client-trust-provider.md).
+
+### Key capabilities
+
+* **Aembit-issued client ID** - The OAuth Private Client Trust Provider holds the OAuth client ID and up to four named client secrets.
+* **OAuth Client ID identifier** - A Client Workload identifies the MCP client by its OAuth client ID together with a Redirect URI identifier. See [OAuth Client ID](user-guide/access-policies/client-workloads/identification/oauth-client-id.md).
+* **Two checks** - Aembit authenticates the MCP client by its client secret and also matches its redirect URI.
+
 ## 2026-11-11
 
 ### Embedded user authorization now available
@@ -84,6 +116,12 @@ Key Updates:
 * **Workload event batch metric** - The `aembit_event_batch_size` histogram records how many workload events each batch carried, for each batch that reached Aembit Cloud.
 
 See [Prometheus metrics](user-guide/deploy-install/mcp-identity-gateway/reference-mcp-gateway.md#prometheus-metrics) for other metrics from MCP Identity Gateway.
+
+## 2026-11-06
+
+### OIDC Identity Providers now support the prompt parameter
+
+OIDC 1.0 Identity Providers can now send the OIDC `prompt` parameter on the authorization request to your IdP. Set **Identity Provider Prompt (Optional)** to one or more of `login`, `consent`, and `select_account`, or to `none` on its own. For example, `login` asks your IdP to have the user sign in again instead of reusing an existing session. See [Configure an OIDC 1.0 Identity Provider](user-guide/administration/identity-providers/create-idp-oidc.md#configure-an-oidc-10-identity-provider).
 
 ## 2026-11-04
 
@@ -252,6 +290,24 @@ This version also updates dependencies to address published security advisories.
 For the latest available versions of these components, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
 
 [Other improvements](https://docs.aembit.io/changelog/entry/2026-10-28-mcp-identity-gateway-1-35-6263-release) also shipped in this build.
+
+### Improved sign-in for OIDC Identity Providers
+
+OIDC 1.0 Identity Providers now accept more IdP setups at sign-in.
+
+* **Token URL override** - **Token URL (Optional)** sets the token endpoint that Aembit uses, for an IdP whose discovery document lists the wrong one. See [Configure an OIDC 1.0 Identity Provider](user-guide/administration/identity-providers/create-idp-oidc.md#configure-an-oidc-10-identity-provider).
+* **UserInfo errors** - When your IdP’s UserInfo endpoint fails with an HTTP error or a network error, sign-in continues with the claims from the ID token.
+* **End users without an email address** - Sign-in through MCP Identity Gateway identifies the end user by another claim, such as `sub`, when the IdP’s token carries no email address. See [About automatic user creation](user-guide/administration/identity-providers/overview.md#about-automatic-user-creation).
+
+### SSO Access Token Passthrough Credential Provider now available
+
+The SSO Access Token Passthrough Credential Provider sends an MCP server the end user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-Server Access Policy of MCP Identity Gateway when the MCP server accepts access tokens from the Identity Provider your end users sign in with. The end user then goes through no authorization flow with the MCP server. See [About the SSO Access Token Passthrough Credential Provider](user-guide/access-policies/credential-providers/about-sso-access-token-passthrough.md).
+
+### Key capabilities
+
+* **The end user’s current token** - Aembit stores the end user’s access token at sign-in. MCP Identity Gateway then has a token to send without asking the end user to sign in again.
+* **Token refresh** - Aembit refreshes the access token when the Identity Provider issues a refresh token and its **Identity Provider Scopes** include `offline_access`. Refresh also needs the **Client Secret** authentication method, on an Identity Provider application that accepts `client_secret_post`.
+* **Setup** - See [Configure SSO Access Token Passthrough](user-guide/access-policies/credential-providers/sso-access-token-passthrough.md).
 
 ## 2026-10-16
 

@@ -5,7 +5,7 @@ description: "How to identify MCP client workloads using a Redirect URI within A
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/redirect-uri/
 interface: web-ui
 tags: ["mcp", "identification", "client-workload", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Redirect URI
@@ -51,11 +51,13 @@ To configure a Client Workload using the Redirect URI identifier, follow these s
 
    Optionally, add additional redirect URIs by clicking **+** to allow multiple MCP clients or multiple redirect URIs for a single client. If you don’t know the redirect URI for your MCP client, see [Find the redirect URI](#find-the-redirect-uri).
 
+   Redirect URI is one of the identifier types for MCP Client Workloads, alongside [CIMD Client ID](cimd-client-id.md) and [OAuth Client ID](oauth-client-id.md). A Client Workload can pair a Redirect URI with a CIMD Client ID or an OAuth Client ID. Pairing with a CIMD Client ID does not narrow the match. A CIMD client matches on the CIMD Client ID alone, and an MCP client that registers through Dynamic Client Registration matches on the Redirect URI alone. The Aembit Tenant UI does not let you combine MCP client identifiers with other identifier types, such as Hostname or Source IP Address.
+
+   For an MCP client that authenticates as an OAuth confidential client, see [OAuth Client ID](oauth-client-id.md).
+
    > **Redirect URI scope**
    >
-   > Redirect URI is one of the identifier types available for MCP Client Workloads; the other is [CIMD Client ID](cimd-client-id.md). A Client Workload can have both a Redirect URI and a CIMD Client ID. You cannot combine either MCP identifier type with other identifier types such as Hostname or Source IP Address. Combining a Redirect URI and a CIMD Client ID does not narrow the scope: an MCP client that matches either one receives access. You can add multiple redirect URIs to a single Client Workload, but each URI grants access through the associated Access Policy using OR logic. Any MCP client whose redirect URI matches one of the configured values receives access.
-   >
-   > To maintain precise control, assign one redirect URI per Client Workload and create separate Access Policies for each MCP client you want to manage independently.
+   > Unless the Client Workload also has an OAuth Client ID, each of its redirect URIs grants access on its own to an MCP client that registers through Dynamic Client Registration. Assign one redirect URI per Client Workload for precise control.
 
 6. Under **MCP Authorization Configuration**, configure the **Enforce SSO** option:
 

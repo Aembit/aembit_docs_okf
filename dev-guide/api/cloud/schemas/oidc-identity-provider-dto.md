@@ -4,7 +4,7 @@ title: "OidcIdentityProviderDTO"
 description: "Individual SSO Identity Provider"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # OidcIdentityProviderDTO
@@ -42,8 +42,11 @@ Individual SSO Identity Provider
 - **pkceRequired** *(optional)*: boolean
 - **aembitRedirectUrl** *(optional)*: null,string
 - **aembitJwksUrl** *(optional)*: null,string
+- **aembitCustomRedirectUrl** *(optional)*: null,string - Read-only Redirect URL for custom domain
+- **aembitCustomJwksUrl** *(optional)*: null,string - Read-only JWKS URL for custom domain (available when AuthType is KeyPair)
 - **aembitClientId** *(optional)*: null,string
 - **issuer** *(optional)*: null,string
 - **audience** *(optional)*: null,string
 - **tokenUrl** *(optional)*: null,string
 - **prompt** *(optional)*: null,string
+- **customParameters** *(optional)*: null,array

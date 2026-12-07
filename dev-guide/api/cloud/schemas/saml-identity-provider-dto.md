@@ -4,7 +4,7 @@ title: "SamlIdentityProviderDTO"
 description: "Individual SSO Identity Provider"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # SamlIdentityProviderDTO
@@ -39,3 +39,5 @@ Individual SSO Identity Provider
 - **metadataXml** *(optional)*: null,string - Metadata XML content of the remote SSO Identity Provider
 - **serviceProviderEntityId** *(optional)*: null,string
 - **serviceProviderSsoUrl** *(optional)*: null,string
+- **customServiceProviderEntityId** *(optional)*: null,string - Read-only Service Provider Entity ID for custom domain
+- **customServiceProviderSsoUrl** *(optional)*: null,string - Read-only Service Provider SSO URL for custom domain

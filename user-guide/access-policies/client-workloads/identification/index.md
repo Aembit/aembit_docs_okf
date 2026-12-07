@@ -22,6 +22,7 @@
 * [Kubernetes Pod Name Prefix](kubernetes-pod-name-prefix.md) - This document describes how the Kubernetes Pod Name Prefix method identifies Client Workloads in Aembit.
 * [Kubernetes Service Account Name](kubernetes-service-account-name.md) - How to identify Kubernetes workloads using the Kubernetes Service Account Name within Aembit
 * [Kubernetes Service Account UID](kubernetes-service-account-uid.md) - How to identify Kubernetes workloads using the Kubernetes Service Account UID within Aembit
+* [OAuth Client ID](oauth-client-id.md) - How to identify an MCP client that authenticates as an OAuth confidential client by the OAuth client ID that its OAuth Private Client Trust Provider issues
 * [OIDC ID Token](oidc-id-token.md) - How to identify workloads using a custom claim from an OIDC ID token in Aembit
 * [OIDC ID Token Audience](oidc-id-token-audience.md) - How to identify workloads using the audience claim from an OIDC ID token in Aembit
 * [OIDC ID Token Issuer](oidc-id-token-issuer.md) - How to identify workloads using the issuer claim from an OIDC ID token in Aembit

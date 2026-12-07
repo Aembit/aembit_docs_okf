@@ -5,7 +5,7 @@ description: "Configure the Microsoft Enterprise MCP Server to work with AI agen
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/microsoft-enterprise/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-09-15T18:18:13-07:00
+timestamp: 2026-12-04T14:26:04-05:00
 ---
 
 # Microsoft Enterprise MCP Server
@@ -86,7 +86,7 @@ OAuth Discovery doesn’t work for Microsoft Enterprise MCP, so enter the **Auth
 
 ## Authorize the Credential Provider
 
-There’s no administrator authorization step for this credential type. Each user completes their own Microsoft sign-in and consent the first time they access Microsoft Enterprise MCP through the Gateway. Aembit stores and refreshes each user’s tokens individually.
+There’s no administrator authorization step for this credential type. Each user authorizes Microsoft Enterprise MCP with their own Microsoft account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
 
 ## Create the Server Workload
 
@@ -120,4 +120,4 @@ For step-by-step instructions, including the Client Workload settings that ident
 
 ## Verify
 
-After a user authorizes access, the Aembit **AI Access Authorized** page lists the Microsoft Enterprise MCP Server as **Ready**. The AI agent can then call Microsoft Enterprise MCP tools through the Gateway.
+After a user authorizes access, the Aembit **AI Access Authorized** page lists the Microsoft Enterprise MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call Microsoft Enterprise MCP tools through the Gateway.

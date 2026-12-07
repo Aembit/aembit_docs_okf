@@ -5,7 +5,7 @@ description: "Get a page of Access Policies"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
 tags: ["access-policy-deprecated"]
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # GET /api/v1/access-policies

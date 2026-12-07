@@ -5,7 +5,7 @@ description: "Configuration options, endpoints, and error codes for the Aembit M
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-authorization-server/reference-mcp-auth-server/
 interface: mcp
 tags: ["mcp-authorization-server", "deploy-install"]
-timestamp: 2026-11-03T18:51:02-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # MCP Authorization Server reference
@@ -143,12 +143,12 @@ The following table contains common HTTP status codes returned by the MCP Author
 
 ## Supported components
 
-| Component                      | Options                                                                                                                                                                                                                                                                       |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identity providers             | OpenID Connect (OIDC) with MFA support; SAML 2.0                                                                                                                                                                                                                              |
-| Client Workload identification | [Redirect URI](../../access-policies/client-workloads/identification/redirect-uri.md) and [CIMD Client ID](../../access-policies/client-workloads/identification/cimd-client-id.md); supports Dynamic Client Registration (DCR) and Client ID Metadata Documents (CIMD) |
-| Server Workload protocol       | MCP application protocol                                                                                                                                                                                                                                                      |
-| Trust Providers                | OIDC ID Token; [SAMLv2 Response](../../access-policies/trust-providers/saml-response-trust-provider.md)                                                                                                                                                                   |
+| Component                      | Options                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity providers             | OpenID Connect (OIDC) with MFA support; SAML 2.0                                                                                                                                                                                                                                                                                                                                                                                  |
+| Client Workload identification | [Redirect URI](../../access-policies/client-workloads/identification/redirect-uri.md) and [CIMD Client ID](../../access-policies/client-workloads/identification/cimd-client-id.md); supports Dynamic Client Registration (DCR) and Client ID Metadata Documents (CIMD); [OAuth Client ID](../../access-policies/client-workloads/identification/oauth-client-id.md) with Redirect URI for an OAuth confidential client |
+| Server Workload protocol       | MCP application protocol                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Trust Providers                | OIDC ID Token; [SAMLv2 Response](../../access-policies/trust-providers/saml-response-trust-provider.md); [OAuth Private Client](../../access-policies/trust-providers/oauth-private-client-trust-provider.md)                                                                                                                                                                                                             |
 
 When Enforce SSO is off on the Client Workload, the Access Policy needs no Trust Provider. For guidance on choosing between OIDC and SAML, see [MCP Authorization Server overview](overview.md#choosing-between-oidc-and-saml).
 

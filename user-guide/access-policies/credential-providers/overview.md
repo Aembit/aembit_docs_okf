@@ -5,7 +5,7 @@ description: "This document provides a high-level description of Credential Prov
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-09-22T15:44:57-07:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Credential Providers
@@ -36,6 +36,7 @@ The following pages provide information about different Credential Provider type
 * [OAuth 2.0 Client Credentials](oauth-client-credentials.md)
 * [OIDC ID Token](oidc-id-token.md)
 * [OpenAI API Workload Identity Federation](openai-workload-identity-federation.md)
+* [SSO Access Token Passthrough](sso-access-token-passthrough.md)
 * [Username Password](username-password.md)
 * [Vault Client Token](vault-client-token.md)
 * [X.509-SVID](spiffe-x509-svid.md)
@@ -46,6 +47,7 @@ The following pages provide information about different Credential Provider type
 * [About MCP Enterprise Managed Access Tokens](about-mcp-enterprise-managed-access-token.md)
 * [About MCP User-Based Access Tokens](about-mcp-user-based-access-token.md)
 * [About OIDC ID Tokens](about-oidc-id-token.md)
+* [About SSO Access Token Passthrough](about-sso-access-token-passthrough.md)
 * [About X.509-SVID](about-spiffe-x509-svid.md)
 
 ### Advanced options

@@ -5,7 +5,7 @@ description: "How to review Audit Log information in the Reporting Dashboard"
 resource: https://docs.aembit.io/user-guide/audit-report/audit-logs/
 interface: web-ui
 tags: ["audit-report"]
-timestamp: 2026-10-14T16:36:12-04:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # How to review Audit Logs
@@ -24,15 +24,25 @@ To retrieve event information from audit logs, perform the following steps:
 
    Aembit displays the **Audit Logs** page with a list of existing Audit Logs.
 
-   ![Audit Logs Main Page](https://docs.aembit.io/_astro/reporting-audit-logs-main-page.BMM26s9f_Z1ubIAx.webp)
+   ![Audit Logs Main Page](https://docs.aembit.io/_astro/reporting-audit-logs-main-page.Dsb2-ytK_1PAgpc.webp)
 
-4. By default Aembit displays all logs. You can filter the results using the following:
+4. By default, Aembit displays the logs from the last month. You can filter the results using the following:
 
    * **Timespan** - The period of audit log data to display.
 
-     Default - **30 Days**
+     Default - **Last 1 Month**
 
-     Options - `1 Day`, `15 Days`, `30 Days`, `3 Months`, `6 Months`, `1 Year`, or `All`
+     Options - **Relative** or **Absolute**
+
+     **Relative** is a span that ends now. Pick a preset, or enter a **Duration** and pick a **Unit of Time**. The presets are:
+
+     * **Minutes** - 10, 15, 30, or 45
+     * **Hours** - 3, 6, 12, or 24
+     * **Days** - 2, 3, 4, or 5
+     * **Weeks** - 1, 2, 3, or 4
+     * **Months** - 3, 6, 9, or 12
+
+     **Absolute** is a span from a **Start Date** and **Start Time** to an **End Date** and **End Time**.
 
    * **Category** - The type of event information to display.
 
@@ -85,15 +95,28 @@ In the right side of the information panel, you see the more granular, detailed 
 
 ## SSO login failures
 
-When a single sign-on (SSO) login fails, Aembit records an audit log event with category `Authentication`, result `Failure`, and severity `Alert`. The **Activity** field names the step that failed, and the **Outcome** field gives the reason. The following table lists each activity and what failed:
+When a single sign-on (SSO) login fails, Aembit can record an audit log event with category `Authentication`, result `Failure`, and severity `Alert`. The **Activity** field names the step that failed, and the **Outcome** field gives the reason. A rate limit that all SSO failure events in your Aembit Tenant share can drop any of these events, even for a first failure. The following table lists each activity and what failed:
 
-| Activity                        | What failed                                                                                    |
-| ------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `OIDC SSO Token Validation`     | Aembit failed to validate the OpenID Connect (OIDC) Identity Provider (IdP) response           |
-| `OIDC SSO Remote Protocol`      | The OIDC IdP returned an error                                                                 |
-| `SAML SSO IdP Resolution`       | Aembit failed to load the Security Assertion Markup Language (SAML) IdP’s metadata             |
-| `SSO User Provisioning`         | The IdP’s claims had no email address, so Aembit failed to create the user                     |
-| `SSO Role Mapping`              | The IdP has no role mappings, or the user’s claims matched none of them                        |
-| `MCP Auth SSO Callback`         | The SSO callback for a Model Context Protocol (MCP) authorization login was missing or invalid |
-| `failed sign in using OIDC SSO` | The user has no account, an inactive account, or no active role                                |
-| `failed sign in using SAML SSO` | The user has no account, an inactive account, or no active role                                |
+| Activity                                | What failed                                                                                    |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `OIDC SSO Token Validation`             | Aembit failed to validate the OpenID Connect (OIDC) Identity Provider (IdP) response           |
+| `OIDC SSO Remote Protocol`              | The OIDC IdP returned an error                                                                 |
+| `OIDC SSO Dynamic Parameter Resolution` | Aembit could not resolve a value in the OIDC IdP’s **Additional Parameters**                   |
+| `SAML SSO IdP Resolution`               | Aembit failed to load the Security Assertion Markup Language (SAML) IdP’s metadata             |
+| `SSO User Provisioning`                 | No IdP claim held an email address, so Aembit refused the sign-in, even for an existing user   |
+| `SSO Role Mapping`                      | The IdP has no role mappings, or the user’s claims matched none of them                        |
+| `MCP Auth SSO Callback`                 | The SSO callback for a Model Context Protocol (MCP) authorization login was missing or invalid |
+| `failed sign in using OIDC SSO`         | The user has no account, an inactive account, or no active role                                |
+| `failed sign in using SAML SSO`         | The user has no account, an inactive account, or no active role                                |
+
+## MCP server authorizations
+
+When a user who signs in through an MCP client authorizes an MCP server, or revokes that authorization, Aembit records an audit log event with category `CredentialProvider`. These events come from MCP User-Based Access Token Credential Providers. The **Actor** field holds the user’s email address, and the **Target** field holds the Credential Provider’s name. Each kind of event carries its own result and severity:
+
+| Event                | Result    | Severity | What happened                                                                                                                        | Activity                                                                     |
+| -------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| Authorization        | `Success` | `Info`   | The user authorized the MCP server                                                                                                   | `successfully authorized MCP User Based Access Token credential provider`    |
+| Revocation           | `Success` | `Info`   | The user [revoked their authorization](../access-policies/mcp-identity-gateway/end-user-sign-in.md#revoke) for the MCP server | `successfully revoked MCP User Based Access Token credential provider`       |
+| Failed authorization | `Failure` | `Warn`   | Aembit could not complete the authorization                                                                                          | `failed to authorize MCP User Based Access Token credential provider <name>` |
+
+In a failed authorization, `<name>` is the Credential Provider’s name. On an issuer mismatch, `: issuer mismatch` follows the name.

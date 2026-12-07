@@ -5,7 +5,7 @@ description: "Configure the Box MCP Server to work with AI agents through the Ae
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/box/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-09-15T18:18:13-07:00
+timestamp: 2026-12-04T14:26:04-05:00
 ---
 
 # Box MCP Server
@@ -86,7 +86,7 @@ This step uses the custom app you create in the prerequisites.
 
 ## Authorize the Credential Provider
 
-There’s no administrator authorization step for this credential type. Each user completes their own Box sign-in and provides consent the first time they access Box through the Gateway, and Aembit stores and refreshes each user’s tokens individually.
+There’s no administrator authorization step for this credential type. Each user authorizes Box with their own Box account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
 
 ## Create the Server Workload
 
@@ -120,4 +120,4 @@ For step-by-step instructions, including the Client Workload settings that ident
 
 ## Verify
 
-After authorization completes, the Aembit **AI Access Authorized** page lists the Box MCP Server as **Ready**. The AI agent can then call Box MCP tools through the Gateway.
+After authorization completes, the Aembit **AI Access Authorized** page lists the Box MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call Box MCP tools through the Gateway.

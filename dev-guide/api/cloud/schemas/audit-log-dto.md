@@ -4,7 +4,7 @@ title: "AuditLogDTO"
 description: "DTO for an individual Aembit Audit Log"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # AuditLogDTO
@@ -25,4 +25,6 @@ DTO for an individual Aembit Audit Log
 - **outcome** *(optional)*: [AuditOutcomeDTO](audit-outcome-dto.md) - Outcome DTO of an Aembit Audit Log
 - **trustProvider** *(optional)*: [EventResultDTO](event-result-dto.md) - Attestation Result DTO for an AgentController of an Aembit Audit Log
 - **severity** *(optional)*: null,string - Severity of an Aembit Audit Log
+- **stack** *(optional)*: null,string - Aembit Stack Name where this Audit Log was generated
+- **cell** *(optional)*: null,string - Aembit Cell where this Audit Log was generated
 - **createdAt** *(optional)*: string (date-time) - Timestamp of when this Aembit Audit Log was created

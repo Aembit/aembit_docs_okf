@@ -5,7 +5,7 @@ description: "Patch a Client Workload"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
 tags: ["client-workload"]
-timestamp: 2026-11-03T18:06:18-08:00
+timestamp: 2026-12-04T16:43:07-08:00
 ---
 
 # PATCH /api/v1/client-workloads/{id}

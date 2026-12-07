@@ -130,6 +130,7 @@
 * [MFASignInPolicyDTO](mfa-sign-in-policy-dto.md)
 * [NetworkDTO](network-dto.md)
 * [OidcClientAuthType](oidc-client-auth-type.md)
+* [OidcCustomParameterDTO](oidc-custom-parameter-dto.md)
 * [OidcIdentityProviderDTO](oidc-identity-provider-dto.md) - Individual SSO Identity Provider
 * [PatchPolicyV2DTO](patch-policy-v2-dto.md) - Patch request for an Access Policy
 * [PatchScenarioDTO](patch-scenario-dto.md) - Patch Access Scenario

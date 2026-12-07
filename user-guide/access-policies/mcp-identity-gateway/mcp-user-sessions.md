@@ -4,7 +4,7 @@ title: "MCP user sessions"
 description: "What an MCP user session is, what revoking one does and doesn't do, and how a denial appears in events."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/mcp-user-sessions/
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-10-13T14:46:03-07:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # MCP user sessions
@@ -29,7 +29,7 @@ After you revoke a session:
 
 * **Aembit Cloud denies the session’s requests.** Each time Aembit Cloud evaluates an Access Policy for the MCP client’s requests, it checks the session and denies a revoked one. Tool calls fail with an error, and the affected MCP servers drop out of the MCP client’s tool lists.
 * **The session’s refresh tokens stop working.** The MCP client can’t exchange a refresh token for a new access token, so the user has to sign in again once the current access token expires.
-* **Other sessions keep working.** Revoking one user’s session doesn’t affect other users, or the same user’s sessions in other MCP clients.
+* **Other sessions keep working, except for SSO Access Token Passthrough refresh.** Revoking one user’s session doesn’t affect other users, or the same user’s sessions in other MCP clients. It also deletes the user’s stored Identity Provider refresh token, so [SSO Access Token Passthrough](../credential-providers/about-sso-access-token-passthrough.md) stops refreshing the token in every MCP client until the user signs in again.
 
 A revoke takes effect within about a minute. The MCP Identity Gateway reuses each Access Policy decision for up to a minute, so requests can still succeed until the decision it holds expires. For the same reason, the MCP client can still list tools for up to a minute.
 
@@ -38,9 +38,11 @@ The MCP client keeps its access token until the token expires, and the MCP Ident
 ## What revoking a session doesn’t do
 
 * **It doesn’t block the user.** The user can sign in again from the same MCP client, which creates a new session. To keep a user out, remove their access in your Identity Provider so they can’t sign in again, then revoke all their sessions. Deactivating the Client-to-Gateway Access Policy also keeps them out, along with every other user it admits, once their current access tokens expire and the next refresh fails.
-* **It doesn’t revoke the user’s authorizations for MCP servers.** OAuth authorizations that the user granted to MCP servers stay in place.
+* **It doesn’t revoke the user’s authorizations for MCP servers.** The consent the user gave each MCP server, and the tokens Aembit stores from it, stay in place.
 * **It doesn’t change the user’s account at the Identity Provider.** The user’s account stays active at the Identity Provider.
 * **It doesn’t apply to Client Workloads that act without a signed-in user.** Only user sign-ins create sessions.
+
+A session is one sign-in to MCP Identity Gateway, and an authorization for an MCP server is separate from it. The user revokes an authorization for an MCP server from the **AI Access Authorized** page during sign-in, as [Revoke an MCP server authorization](end-user-sign-in.md#revoke) describes.
 
 ## How a revoked session appears in events
 
@@ -57,6 +59,7 @@ The same reason appears when a session’s refresh tokens reach the end of their
 ## Related
 
 * [Manage MCP user sessions](../../administration/identity-providers/manage-mcp-user-sessions.md)
+* [End-user sign-in and MCP server authorization](end-user-sign-in.md)
 * [OIDC ID Token Credential Provider](../credential-providers/oidc-id-token.md)
 * [Set up the MCP Identity Gateway](setup-mcp-gateway.md)
 * [Session persistence in the MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/session-persistence-mcp-gateway.md)

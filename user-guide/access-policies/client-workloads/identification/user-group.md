@@ -5,7 +5,7 @@ description: "How to identify MCP Identity Gateway users by the groups they belo
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/user-group/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # User Group
@@ -54,7 +54,7 @@ Identifiers of every other type on the same Client Workload must also match. For
 
 ### Limitations
 
-* A Client Workload with a User Group identifier cannot also use the [Redirect URI](redirect-uri.md) or [CIMD Client ID](cimd-client-id.md) identifier. Those identifiers identify the MCP client, and the Aembit Tenant UI hides them after a Client Workload has any other identifier type.
+* The Aembit Tenant UI does not let you combine a User Group identifier with an MCP client identifier, such as [Redirect URI](redirect-uri.md), [CIMD Client ID](cimd-client-id.md), or [OAuth Client ID](oauth-client-id.md). After a Client Workload has an identifier of another type, the UI offers no MCP client identifier types.
 * The **Identity Provider** list includes SAML 2.0 Identity Providers. A User Group value scoped to a SAML 2.0 Identity Provider never matches, because Aembit collects groups only from OIDC 1.0 Identity Providers.
 * A group removed in your IdP can keep matching for up to the Identity Provider’s group cache time, and longer while group refreshes fail. See [When changes take effect](../../../administration/identity-providers/user-group-lookup.md#when-changes-take-effect).
 

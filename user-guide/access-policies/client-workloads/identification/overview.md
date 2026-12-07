@@ -5,7 +5,7 @@ description: "A high-level description of Client Workload Identifiers in Aembit.
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-11-03T11:36:11-05:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Client Workload Identifiers overview
@@ -21,7 +21,7 @@ Examples of Aembit Client Workload identification methods include:
 * **CI/CD Systems (GitHub Actions, GitLab Jobs)** - Inspecting claims within ephemeral OpenID Connect (OIDC) tokens, such as repository name, subject, namespace path, or project path.
 * **Serverless Platforms (AWS Lambda)** - Using the unique AWS Lambda Function ARN.
 * **Virtual Machines (VMs)** - Identifying by Hostname, Process Name, or both.
-* **MCP Clients** - Using the redirect URI from Dynamic Client Registration, or the URL of a Client ID Metadata Document (CIMD), to identify MCP clients connecting through the MCP Authorization Server.
+* **MCP Clients** - Using the redirect URI from Dynamic Client Registration, or the URL of a Client ID Metadata Document (CIMD), to identify MCP clients connecting through the MCP Authorization Server. For an MCP client that authenticates with an OAuth client ID and client secret, Aembit matches both that client ID and the redirect URI.
 * **Aembit Native** - A unique Aembit Client ID that Aembit assigns for scenarios where other identifiers do not work.
 
 Aembit supports [configuring multiple identifiers](client-workload-multiple-ids.md) for a single Client Workload definition, to increase its uniqueness when identifying your Client Workloads.
@@ -275,5 +275,11 @@ The following sections are the different identification methods available:
 ![Client Workload Icon](https://docs.aembit.io/aembit-icons/client-workload.svg)
 
 [CIMD Client ID](cimd-client-id.md)Identify MCP clients by the URL of their Client ID Metadata Document.
+
+→
+
+![Client Workload Icon](https://docs.aembit.io/aembit-icons/client-workload.svg)
+
+[OAuth Client ID](oauth-client-id.md)Identify MCP clients that authenticate as an OAuth confidential client by their OAuth client ID.
 
 →

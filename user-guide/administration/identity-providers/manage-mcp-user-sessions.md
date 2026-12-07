@@ -5,7 +5,7 @@ description: "View, filter, and revoke MCP user sessions on an Identity Provider
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/manage-mcp-user-sessions/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-10-13T14:46:03-07:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Manage MCP user sessions
@@ -30,16 +30,16 @@ Each Identity Provider’s **Sessions** tab lists the MCP user sessions of the p
 
    The **User Sessions** table lists each session with these columns:
 
-   | Column         | What it shows                                                             |
-   | -------------- | ------------------------------------------------------------------------- |
-   | **User Email** | The user who signed in                                                    |
-   | **MCP Client** | The MCP client the user signed in through                                 |
-   | **Issuance**   | When the user signed in                                                   |
-   | **Expiration** | When the session’s refresh tokens stop working                            |
-   | **Status**     | **Active**, or **Revoked** for a session that you revoked or that expired |
-   | **Actions**    | The **Revoke session** icon                                               |
+   | Column         | What it shows                                                                                                                                  |
+   | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+   | **User Email** | The user who signed in, by email address. For a user whose Identity Provider tokens carry no email, it can show another identifier or be blank |
+   | **MCP Client** | The MCP client the user signed in through                                                                                                      |
+   | **Issuance**   | When the user signed in                                                                                                                        |
+   | **Expiration** | When the session’s refresh tokens stop working                                                                                                 |
+   | **Status**     | **Active**, or **Revoked** for a session that you revoked or that expired                                                                      |
+   | **Actions**    | The **Revoke session** icon                                                                                                                    |
 
-5. (Optional) To narrow the list, type part of an email address in **Filter Users**, select an MCP client from **Filter MCP Client**, or both.
+5. (Optional) To narrow the list, type part of an email address in **Filter Users**, select an MCP client from **Filter MCP Client**, or both. **Filter Users** matches the user identifier your IdP sent at sign-in: an email address, or a claim such as `sub` for users whose tokens carry no email.
 
 The **Sessions** tab is available only after you save the Identity Provider. Revoked and expired sessions stay in the list for a time after they end.
 
@@ -61,11 +61,11 @@ The revoke takes effect within about a minute. The user can sign in again from t
 
 1. On the **Sessions** tab, set the filters to the sessions you want to revoke:
 
-   * To revoke a user’s sessions, type their email address in **Filter Users**.
+   * To revoke a user’s sessions, type their email address, or the identifier your IdP sent, such as `sub`, in **Filter Users**.
    * To revoke an MCP client’s sessions, select it from **Filter MCP Client**.
    * To revoke one user’s sessions in one MCP client, set both.
 
-2. Check every page of the list, and make sure it shows only the sessions you want to revoke. **Filter Users** matches every email address that contains what you type, so `bob@example.com` also matches `jimbob@example.com`.
+2. Check every page of the list, and make sure it shows only the sessions you want to revoke. **Filter Users** matches every user identifier that contains what you type, so `bob@example.com` also matches `jimbob@example.com`.
 
    If the list shows sessions you want to keep, [revoke the others one at a time](#revoke-a-session) instead.
 

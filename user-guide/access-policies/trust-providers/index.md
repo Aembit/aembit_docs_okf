@@ -12,6 +12,7 @@
 * [How to add a Trust Provider](add-trust-provider.md) - How to configure a Trust Provider for Client Workload identity attestation
 * [Kerberos Trust Provider](kerberos-trust-provider.md) - How to configure a Kerberos Trust Provider
 * [Kubernetes Service Account Trust Provider](kubernetes-service-account-trust-provider.md) - How to configure a Kubernetes Service Account Trust Provider to attest workloads running in Kubernetes
+* [OAuth Private Client Trust Provider](oauth-private-client-trust-provider.md) - Create an OAuth Private Client Trust Provider so an AI chat platform can authenticate to MCP Identity Gateway with an OAuth client ID that Aembit issues and a client secret that you create
 * [OIDC ID Token Trust Provider](oidc-id-token-trust-provider.md) - How to configure an OIDC ID Token Trust Provider
 * [SAMLv2 Response Trust Provider](saml-response-trust-provider.md) - How to configure a SAMLv2 Response Trust Provider
 * [Terraform Cloud Identity Token Trust Provider](terraform-cloud-identity-token-trust-provider.md) - This page describes the steps required to configure the Terraform Cloud Identity Token Trust Provider.

@@ -4,7 +4,7 @@ title: "Embedded user authorization"
 description: "How your application signs a person in and connects an MCP server for them without Aembit pages, then uses that access at runtime."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/embedded-user-authorization/
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-11-11T10:31:46-08:00
+timestamp: 2026-12-04T14:26:04-05:00
 ---
 
 # Embedded user authorization
@@ -61,6 +61,8 @@ The access token your application gets lasts for the lifetime the Client-to-Gate
 
 * Each run of the flow authorizes one MCP server. A person who needs more than one MCP server goes through the flow once for each.
 * Your application names the MCP server in the `mcp_server_url` parameter, an Aembit addition that neither OAuth nor the MCP authorization specification defines. Your application’s OAuth client must be able to add a custom parameter to the authorize request.
+* Your application and the person’s MCP clients share the person’s authorization for an MCP server. If the person [revokes it](end-user-sign-in.md#revoke) during an MCP client sign-in, your application loses access to that MCP server for them until they authorize again.
+* Embedded user authorization shows no Aembit pages, so a person who connects only through your application has no way to revoke their authorization for an MCP server.
 
 ## See also
 

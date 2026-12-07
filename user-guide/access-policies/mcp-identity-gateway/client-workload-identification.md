@@ -4,7 +4,7 @@ title: "Client Workload identification in MCP Identity Gateway"
 description: "How MCP Identity Gateway identifies which user makes each request when multiple users share it."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/client-workload-identification/
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-07T07:32:05-08:00
 ---
 
 # Client Workload identification in MCP Identity Gateway
@@ -41,6 +41,12 @@ ${oidc.identityToken.decode.payload.<user-claim>}
 ```
 
 Replace `<user-claim>` with the claim from your IdP that uniquely identifies users.
+
+Aembit identifies the MCP client, the other half of the blended identity, by the Client Workload’s MCP client identifiers:
+
+* [Redirect URI](../client-workloads/identification/redirect-uri.md) - The MCP client’s OAuth callback URL.
+* [CIMD Client ID](../client-workloads/identification/cimd-client-id.md) - The URL of the MCP client’s Client ID Metadata Document.
+* [OAuth Client ID](../client-workloads/identification/oauth-client-id.md) - The OAuth client ID of an [OAuth Private Client Trust Provider](../trust-providers/oauth-private-client-trust-provider.md), for an MCP client that authenticates with an OAuth client ID and client secret. It matches only together with a Redirect URI on the same Client Workload.
 
 For details on configuring identity claims, see [User identity in MCP traffic](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md#user-identity-in-mcp-traffic).
 
