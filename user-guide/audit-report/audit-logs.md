@@ -5,7 +5,7 @@ description: "How to review Audit Log information in the Reporting Dashboard"
 resource: https://docs.aembit.io/user-guide/audit-report/audit-logs/
 interface: web-ui
 tags: ["audit-report"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # How to review Audit Logs
@@ -111,12 +111,12 @@ When a single sign-on (SSO) login fails, Aembit can record an audit log event wi
 
 ## MCP server authorizations
 
-When a user who signs in through an MCP client authorizes an MCP server, or revokes that authorization, Aembit records an audit log event with category `CredentialProvider`. These events come from MCP User-Based Access Token Credential Providers. The **Actor** field holds the user’s email address, and the **Target** field holds the Credential Provider’s name. Each kind of event carries its own result and severity:
+When an end user who signs in through an MCP client authorizes an MCP server, or revokes that authorization, Aembit records an audit log event with category `CredentialProvider`. These events come from MCP User-Based Access Token Credential Providers. The **Actor** field holds the end user’s email address, and the **Target** field holds the Credential Provider’s name. Each kind of event carries its own result and severity:
 
-| Event                | Result    | Severity | What happened                                                                                                                        | Activity                                                                     |
-| -------------------- | --------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| Authorization        | `Success` | `Info`   | The user authorized the MCP server                                                                                                   | `successfully authorized MCP User Based Access Token credential provider`    |
-| Revocation           | `Success` | `Info`   | The user [revoked their authorization](../access-policies/mcp-identity-gateway/end-user-sign-in.md#revoke) for the MCP server | `successfully revoked MCP User Based Access Token credential provider`       |
-| Failed authorization | `Failure` | `Warn`   | Aembit could not complete the authorization                                                                                          | `failed to authorize MCP User Based Access Token credential provider <name>` |
+| Event                | Result    | Severity | What happened                                                                                                                            | Activity                                                                     |
+| -------------------- | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Authorization        | `Success` | `Info`   | The end user authorized the MCP server                                                                                                   | `successfully authorized MCP User Based Access Token credential provider`    |
+| Revocation           | `Success` | `Info`   | The end user [revoked their authorization](../access-policies/mcp-identity-gateway/end-user-sign-in.md#revoke) for the MCP server | `successfully revoked MCP User Based Access Token credential provider`       |
+| Failed authorization | `Failure` | `Warn`   | Aembit could not complete the authorization                                                                                              | `failed to authorize MCP User Based Access Token credential provider <name>` |
 
 In a failed authorization, `<name>` is the Credential Provider’s name. On an issuer mismatch, `: issuer mismatch` follows the name.

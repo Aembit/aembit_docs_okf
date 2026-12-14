@@ -5,14 +5,14 @@ description: "Configure the CrowdStrike Falcon MCP Server to work with AI agents
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/crowdstrike/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # CrowdStrike Falcon MCP Server
 
 Aembit supports the open source [CrowdStrike Falcon MCP server](https://github.com/CrowdStrike/falcon-mcp), which lets AI agents query CrowdStrike Falcon detections, hosts, intelligence, and other security data through MCP tools.
 
-You run the Falcon MCP server yourself as an MCP server. The Aembit MCP Identity Gateway authenticates to it with a static API key that all users share.
+You run the Falcon MCP server yourself as an MCP server. The Aembit MCP Identity Gateway authenticates to it with a static API key that all end users share.
 
 This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
@@ -28,7 +28,7 @@ Before you begin, ensure you have the following:
 
 Before you configure CrowdStrike Falcon, review these requirements and behaviors specific to the Falcon MCP server.
 
-* **Use an API Key Credential Provider.** The Falcon MCP server accepts one static API key and has no OAuth or per-user authentication. Every user who reaches it through MCP Identity Gateway shares that key and the Falcon API client’s permissions.
+* **Use an API Key Credential Provider.** The Falcon MCP server accepts one static API key and has no OAuth and no authentication for each end user. Every end user who reaches it through MCP Identity Gateway shares that key and the Falcon API client’s permissions.
 * **You host the server.** You run CrowdStrike’s [`falcon-mcp`](https://github.com/CrowdStrike/falcon-mcp) server in your own infrastructure, and Aembit-managed MCP Identity Gateway deployments connect only to MCP servers at publicly reachable addresses.
 * **Aembit provides only the server’s API key.** The server keeps the Falcon API client ID and secret in its own configuration and uses them to call the Falcon API.
 * **The default tool set exceeds the Copilot Studio tool limit.** With no module selection, `falcon-mcp` enables every module and registers more than 100 tools, while [Copilot Studio drops tools past about 70](../connect-copilot-studio.md#practical-tool-limit).
@@ -105,7 +105,7 @@ Create an Access Policy linking MCP Identity Gateway (as the Client Workload), t
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy. The Credential Provider injects the same credential for every user.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy. The Credential Provider injects the same credential for every end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 

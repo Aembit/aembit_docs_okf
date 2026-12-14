@@ -5,7 +5,7 @@ description: "Configure a Claude Workload Identity Federation Credential Provide
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/claude-workload-identity-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Configure a Claude WIF Credential Provider
@@ -69,7 +69,7 @@ As you configure Claude Console, record the following values, which you’ll ent
 3. **Service Account ID** - your Claude service account ID, which starts with `svac_`.
 4. **Workspace ID** - your Claude workspace ID, which starts with `wrkspc_`.
 
-## Complete the Credential Provider in the Aembit web UI
+## Complete the Credential Provider
 
 Return to the Aembit web UI and complete the **Credential Provider** page with the values from Claude Console:
 

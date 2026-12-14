@@ -5,7 +5,7 @@ description: "The exception categories and codes that the MCP Access Exceptions 
 resource: https://docs.aembit.io/user-guide/audit-report/mcp/exception-codes/
 interface: web-ui
 tags: ["mcp", "audit-report"]
-timestamp: 2026-12-01T17:52:44-08:00
+timestamp: 2026-12-14T08:41:48-08:00
 ---
 
 # MCP exception codes
@@ -33,7 +33,7 @@ The report shows each category’s name and each code’s label. Each Workload E
 
 ## Exception codes
 
-Two codes appear in two categories, with a different message in each: `INTERNAL_ERROR` and `UNSUPPORTED_PROTOCOL_VERSION`. Read the category to tell them apart.
+Three codes appear in two categories, with a different message in each: `INTERNAL_ERROR`, `UNSUPPORTED_PROTOCOL_VERSION`, and `CAPABILITY_NOT_DECLARED`. Read the category to tell them apart. The MCP Server code `BAD_REQUEST` is separate from the Bad Request category, which holds only `IDENTIFIER_NOT_FOUND`.
 
 Three codes have `Warning` severity: `CONFLICTING_RESOURCE_URI`, `AIDR_UNAVAILABLE_FAIL_OPEN_BYPASS`, and `UNSUPPORTED_METHOD`. Every other code has `Error` severity.
 
@@ -68,34 +68,36 @@ Three codes have `Warning` severity: `CONFLICTING_RESOURCE_URI`, `AIDR_UNAVAILAB
 | MCP Client           | Missing Session ID                | `MISSING_SESSION_ID`                | `MCP session ID is missing.`                                                                    |
 | MCP Client           | Session Unavailable               | `SESSION_UNAVAILABLE`               | `MCP session was not found or has expired.`                                                     |
 | MCP Client           | Client Terminated                 | `CLIENT_TERMINATED`                 | `MCP client closed the connection unexpectedly.`                                                |
+| MCP Client           | Capability Not Declared           | `CAPABILITY_NOT_DECLARED`           | `MCP client did not declare a capability the method requires.`                                  |
 | MCP Gateway          | Internal Gateway Error            | `INTERNAL_ERROR`                    | `MCP gateway failed to process the request.`                                                    |
 | MCP Gateway          | Unsupported MCP Method            | `UNSUPPORTED_METHOD`                | `MCP method is not supported by the gateway.`                                                   |
 | MCP Server           | Server Unreachable                | `SERVER_UNREACHABLE`                | `MCP server is unreachable.`                                                                    |
 | MCP Server           | Unsupported Protocol Version      | `UNSUPPORTED_PROTOCOL_VERSION`      | `MCP server supports no protocol version compatible with the gateway.`                          |
 | MCP Server           | Unauthorized                      | `UNAUTHORIZED`                      | `MCP server rejected the gateway's credentials.`                                                |
-| MCP Server           | HTTP Client Error                 | `HTTP_CLIENT_ERROR`                 | `MCP server rejected the request with an HTTP client error.`                                    |
-| MCP Server           | HTTP Server Error                 | `HTTP_SERVER_ERROR`                 | `MCP server failed with an HTTP server error.`                                                  |
+| MCP Server           | HTTP Client Error                 | `HTTP_CLIENT_ERROR`                 | `MCP server rejected the request with an HTTP client error and no JSON-RPC error.`              |
+| MCP Server           | HTTP Server Error                 | `HTTP_SERVER_ERROR`                 | `MCP server failed with an HTTP server error and no JSON-RPC error.`                            |
 | MCP Server           | Redirect Refused                  | `REDIRECT_REFUSED`                  | `MCP server returned a redirect, which the gateway forbids.`                                    |
 | MCP Server           | Internal Destination Refused      | `INTERNAL_DESTINATION_REFUSED`      | `MCP server address resolves to an internal IP address, which the gateway forbids.`             |
 | MCP Server           | Malformed Response                | `MALFORMED_RESPONSE`                | `MCP server response is not a valid JSON-RPC message.`                                          |
 | MCP Server           | Server JSON-RPC Error             | `JSONRPC_ERROR`                     | `MCP server returned a JSON-RPC error.`                                                         |
 | MCP Server           | Timeout                           | `TIMEOUT`                           | `MCP server did not respond in time.`                                                           |
+| MCP Server           | Bad Request                       | `BAD_REQUEST`                       | `MCP server cannot process the request as sent.`                                                |
 | MCP Server           | Capability Not Declared           | `CAPABILITY_NOT_DECLARED`           | `MCP server does not declare the capability the method requires.`                               |
-| MCP Server           | Capability Not Implemented        | `CAPABILITY_NOT_IMPLEMENTED`        | `MCP server declares the capability but does not implement this method.`                        |
+| MCP Server           | Capability Not Implemented        | `CAPABILITY_NOT_IMPLEMENTED`        | `MCP server does not implement the requested method.`                                           |
+| MCP Server           | Client Capability Required        | `CLIENT_CAPABILITY_REQUIRED`        | `MCP server requires a client capability the gateway does not support.`                         |
 | MCP Server           | Tool Execution Failure            | `TOOL_EXECUTION_FAILURE`            | `Tool call returned an execution error.`                                                        |
 | MCP Server           | Notifications Canceled            | `NOTIFICATIONS_CANCELED`            | `MCP server canceled the notification stream before it was established.`                        |
 | MCP Server           | Handshake Failed                  | `HANDSHAKE_FAILED`                  | `MCP server handshake (server/discover or initialize) failed before a session was established.` |
 | MCP Server           | Response Too Large                | `RESPONSE_TOO_LARGE`                | `MCP server response exceeds the gateway's size limit.`                                         |
 | MCP Server           | Other Server Error                | `OTHER`                             | `MCP server request failed.`                                                                    |
 | Output Schema        | Schema Violation                  | `SCHEMA_VIOLATION`                  | `Tool result does not match the declared output schema.`                                        |
-| Tasks                | Tasks Not Declared                | `TASKS_NOT_DECLARED`                | `MCP client called a task method without declaring the tasks capability.`                       |
 | Tasks                | Unexpected Task Result            | `UNEXPECTED_TASK_RESULT`            | `MCP server returned a task result, but the MCP client does not support tasks.`                 |
 | Tasks                | Task Failed                       | `TASK_FAILED`                       | `Task created by the MCP server failed.`                                                        |
 | Tool Filter          | Tool Not Invocable                | `TOOL_NOT_INVOCABLE`                | `Tool call was blocked by the tool filter policy.`                                              |
 | Tool Filter          | Call Filter Failed                | `CALL_FILTER_FAILED`                | `Tool call was blocked: tool filter policy could not be evaluated.`                             |
 | Tool Filter          | List Filter Failed                | `LIST_FILTER_FAILED`                | `Tool listing was blocked: tool filter policy could not be evaluated.`                          |
 
-MCP Identity Gateway version 1.36.6424 replaced the HTTP Error and Server Listen Failed codes in the MCP Server category. Events recorded before then, and events from a self-hosted MCP Identity Gateway on an earlier version, can still show those codes, which the filters no longer offer.
+MCP Identity Gateway version 1.36.6424 replaced the HTTP Error and Server Listen Failed codes in the MCP Server category. Events recorded before then, and events from a self-hosted MCP Identity Gateway on an earlier version, can still show those codes, which the filters no longer offer. Version 1.36.6582 removed the Tasks Not Declared code, which older events can still show.
 
 ## Related pages
 

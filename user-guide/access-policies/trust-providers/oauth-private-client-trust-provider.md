@@ -5,7 +5,7 @@ description: "Create an OAuth Private Client Trust Provider so an AI chat platfo
 resource: https://docs.aembit.io/user-guide/access-policies/trust-providers/oauth-private-client-trust-provider/
 interface: web-ui
 tags: ["trust-provider", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # OAuth Private Client Trust Provider
@@ -18,7 +18,7 @@ The following work together when the MCP client connects:
 
 * **The Trust Provider** holds the OAuth client ID and up to four named client secrets.
 * **The Client Workload** identifies the MCP client by two identifiers. An [OAuth Client ID](../client-workloads/identification/oauth-client-id.md) identifier holds the OAuth client ID, and a [Redirect URI](../client-workloads/identification/redirect-uri.md) identifier holds the MCP client’s callback URL.
-* **The Client-to-Gateway Access Policy** carries this Trust Provider alongside the Trust Provider that validates your users, and Aembit checks both.
+* **The Client-to-Gateway Access Policy** carries this Trust Provider alongside the Trust Provider that validates your end users, and Aembit checks both.
 
 The MCP client uses the OAuth authorization code flow:
 
@@ -86,7 +86,7 @@ In the MCP client’s settings for your MCP server, enter:
 
    See [OAuth Client ID](../client-workloads/identification/oauth-client-id.md).
 
-2. In the Client-to-Gateway Access Policy for that Client Workload, add this Trust Provider in the **Trust Provider** card, next to the Trust Provider that validates your users.
+2. In the Client-to-Gateway Access Policy for that Client Workload, add this Trust Provider in the **Trust Provider** card, next to the Trust Provider that validates your end users.
 
 3. Save and activate the Access Policy.
 
@@ -94,9 +94,9 @@ An Access Policy that carries an OAuth Private Client Trust Provider serves only
 
 ## Keep Aembit pages out of sign-in
 
-By default, Aembit shows its own pages while a user signs in, such as an Identity Provider picker or an error page. Select **Do not show Aembit UI for errors** on the Trust Provider to keep Aembit pages out of that experience. Use it when you offer the MCP client to your own customers. With it on, the user stays in the MCP client and your Identity Provider:
+By default, Aembit shows its own pages while an end user signs in, such as an Identity Provider picker or an error page. Select **Do not show Aembit UI for errors** on the Trust Provider to keep Aembit pages out of that experience. Use it when you offer the MCP client to your own customers. With it on, the end user stays in the MCP client and your Identity Provider:
 
-* Aembit sends the user straight to the Identity Provider, without a picker.
+* Aembit sends the end user straight to the Identity Provider, without a picker.
 * Aembit returns errors to the MCP client’s redirect URI as OAuth `error` and `error_description` parameters. When it has no valid redirect URI, Aembit returns HTTP 400 with a JSON body.
 
 With this setting and the Client Workload’s **Enforce SSO** both on, the Client Workload must select exactly one active Identity Provider. With none or more than one, Aembit rejects the sign-in with an `access_denied` error.

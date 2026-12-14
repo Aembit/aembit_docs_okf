@@ -5,7 +5,7 @@ description: "How CrowdStrike AIDR inspects MCP content as a Content Security Pr
 resource: https://docs.aembit.io/user-guide/access-policies/content-security/crowdstrike-aidr/
 interface: web-ui
 tags: ["crowdstrike-aidr", "content-security", "access-policy"]
-timestamp: 2026-12-01T17:52:44-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # CrowdStrike AIDR Content Security
@@ -90,4 +90,4 @@ These integrations are separate and serve different purposes. Configuring the Cr
 
 ## Data shared for inspection
 
-When a policy includes CrowdStrike AIDR, Aembit sends the inspected MCP content to CrowdStrike AIDR. This content includes the MCP tool listings, MCP tool call inputs, and MCP tool call outputs on the request path. Aembit also sends request metadata that identifies the request, such as the user and agent identifiers and the application and server names involved. Review CrowdStrike’s data handling before you add CrowdStrike AIDR to policies that carry sensitive content.
+When a policy includes CrowdStrike AIDR, Aembit sends the inspected MCP content to CrowdStrike AIDR. This content includes the MCP tool listings, MCP tool call inputs, and MCP tool call outputs on the request path. Aembit also sends request metadata that identifies the request, such as the end-user and AI agent identifiers and the application and server names involved. Review CrowdStrike’s data handling before you add CrowdStrike AIDR to policies that carry sensitive content.

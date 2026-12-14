@@ -1,17 +1,17 @@
 ---
 type: explanation
 title: "About the SSO Access Token Passthrough Credential Provider"
-description: "How the SSO Access Token Passthrough Credential Provider gives an MCP server the user's current OIDC Identity Provider access token, and when Aembit can refresh it"
+description: "How the SSO Access Token Passthrough Credential Provider gives an MCP server the end user's current OIDC Identity Provider access token, and when Aembit can refresh it"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/about-sso-access-token-passthrough/
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # About the SSO Access Token Passthrough Credential Provider
 
-The SSO Access Token Passthrough Credential Provider sends an MCP server the user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-Server Access Policy of [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) when the MCP server accepts access tokens from the Identity Provider your users sign in with.
+The SSO Access Token Passthrough Credential Provider sends an MCP server the end user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-Server Access Policy of [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) when the MCP server accepts access tokens from the Identity Provider your end users sign in with.
 
-Aembit stores the user’s access token at sign-in, and replaces it each time it refreshes the token. MCP Identity Gateway sends the current token to the MCP server with each request, so the user goes through no authorization flow with the MCP server. The Server Workload must use the **Bearer** or **Header** authentication scheme.
+Aembit stores the end user’s access token at sign-in, and replaces it each time it refreshes the token. MCP Identity Gateway sends the current token to the MCP server with each request, so the end user goes through no authorization flow with the MCP server. The Server Workload must use the **Bearer** or **Header** authentication scheme.
 
 Refresh needs the following:
 
@@ -23,13 +23,13 @@ See [Configure SSO Access Token Passthrough](sso-access-token-passthrough.md) to
 
 ## How it works
 
-MCP Identity Gateway sends the MCP server the user’s current access token from your Identity Provider, when the Server Workload uses the **Bearer** or **Header** authentication scheme.
+MCP Identity Gateway sends the MCP server the end user’s current access token from your Identity Provider, when the Server Workload uses the **Bearer** or **Header** authentication scheme.
 
 ![Sequence diagram showing Aembit Cloud storing the Identity Provider's access token at sign-in and MCP Identity Gateway passing it to the MCP server](https://docs.aembit.io/d2/docs/user-guide/access-policies/credential-providers/about-sso-access-token-passthrough-0.svg)
 
-1. **Sign-in.** A user signs in through your OIDC Identity Provider, from an MCP client or the Aembit Tenant UI. Aembit stores the access token that the Identity Provider returns, encrypted, for that user and Identity Provider. When the Identity Provider also returns a refresh token, which needs the `offline_access` scope, Aembit stores it too.
-2. **Access Policy evaluation.** The MCP client sends an MCP request to MCP Identity Gateway, and Aembit Cloud evaluates the Gateway-to-Server Access Policy for the user behind the request.
-3. **Credential retrieval.** The Credential Provider returns the user’s stored access token. When that token is missing or near expiry, Aembit refreshes it first. Without a refresh token, or without `offline_access` in the scopes, the Credential Provider returns no token instead. Aembit sends the refresh request to **Token URL (Optional)**, or to the token endpoint in the discovery document. Expiry here means the earlier of the access token’s expiry and a stored expiry. Aembit sets the stored expiry at sign-in, to the earlier of the ID token’s and access token’s expiry, and updates it on each refresh. Aembit caches the returned token for up to five minutes.
+1. **Sign-in.** An end user signs in through your OIDC Identity Provider, from an MCP client or the Aembit Tenant UI. Aembit stores the access token that the Identity Provider returns, encrypted, for that end user and Identity Provider. When the Identity Provider also returns a refresh token, which needs the `offline_access` scope, Aembit stores it too.
+2. **Access Policy evaluation.** The MCP client sends an MCP request to MCP Identity Gateway, and Aembit Cloud evaluates the Gateway-to-Server Access Policy for the end user behind the request.
+3. **Credential retrieval.** The Credential Provider returns the end user’s stored access token. When that token is missing or near expiry, Aembit refreshes it first. Without a refresh token, or without `offline_access` in the scopes, the Credential Provider returns no token instead. Aembit sends the refresh request to **Token URL (Optional)**, or to the token endpoint in the discovery document. Expiry here means the earlier of the access token’s expiry and a stored expiry. Aembit sets the stored expiry at sign-in, to the earlier of the ID token’s and access token’s expiry, and updates it on each refresh. Aembit caches the returned token for up to five minutes.
 4. **Credential injection.** For a Server Workload that uses the **Bearer** authentication scheme, MCP Identity Gateway forwards the request to the MCP server. The access token goes as a bearer token in the `Authorization` header. For a Server Workload that uses the **Header** authentication scheme, the token goes in the header the Server Workload names. Other authentication schemes receive no token.
 
 The MCP server receives a token from your Identity Provider, so it must validate the token against that Identity Provider. Aembit does not issue the token or change its claims.
@@ -39,8 +39,8 @@ The MCP server receives a token from your Identity Provider, so it must validate
 Use **SSO Access Token Passthrough** when:
 
 * The MCP server accepts access tokens that your OIDC Identity Provider issues, for the audience the server validates.
-* Users must reach the MCP server without an authorization flow or consent screen of the MCP server’s own.
-* Users sign in to Aembit through an OIDC Identity Provider.
+* End users must reach the MCP server without an authorization flow or consent screen of the MCP server’s own.
+* End users sign in to Aembit through an OIDC Identity Provider.
 
 When the MCP server accepts only tokens from its own authorization server, use **MCP User-Based Access Token** instead. Use **MCP Enterprise Managed Access Token** only when that authorization server also supports Enterprise-Managed Authorization and your Identity Provider supports token exchange for it.
 
@@ -63,29 +63,29 @@ Refresh fails, or never starts, in these cases:
 * **No refresh token from the Identity Provider.** Aembit cannot refresh the token without `offline_access` in the scopes, or when the Identity Provider issues no refresh token. The Credential Provider then stops returning the token around the earlier of the sign-in expiry Aembit stored and the access token’s own expiry.
 * **Public Private Keypair authentication.** Aembit sends refresh requests with the client ID and client secret and no client assertion, so refresh works only when the Identity Provider uses **Client Secret**.
 * **The Identity Provider rejects the refresh request.** The Credential Provider returns no token for that request, and Aembit keeps the stored refresh token and retries on the next request.
-* **Users who signed in before you added `offline_access`.** Aembit holds no refresh token for them, so they must sign in again before Aembit can refresh their token.
+* **End users who signed in before you added `offline_access`.** Aembit holds no refresh token for them, so they must sign in again before Aembit can refresh their token.
 * **Removing `offline_access` later.** Aembit deletes every refresh token it stored for that Identity Provider.
-* **Revoked MCP user sessions.** Revoking a user’s MCP user sessions also deletes that user’s stored refresh token for the Identity Provider. See [MCP user sessions](../mcp-identity-gateway/mcp-user-sessions.md).
+* **Revoked MCP user sessions.** Revoking an end user’s MCP user sessions also deletes that end user’s stored refresh token for the Identity Provider. See [MCP user sessions](../mcp-identity-gateway/mcp-user-sessions.md).
 
 When the Credential Provider returns no token, MCP Identity Gateway forwards the request to the MCP server without an `Authorization` header. If the MCP server rejects that request with HTTP 401, the MCP client receives a JSON-RPC error with code `-32603` and `upstreamHttpStatus` set to `401`.
 
-## Users without an email address
+## End users without an email address
 
-The Credential Provider works for users whose Identity Provider tokens carry no `email` claim. Aembit stores each user’s tokens under their email address when the token has one. Otherwise, it uses another identifying claim, such as `sub`, `upn`, or `preferred_username`.
+The Credential Provider works for end users whose Identity Provider tokens carry no `email` claim. Aembit stores each end user’s tokens under their email address when the token has one. Otherwise, it uses another identifying claim, such as `sub`, `upn`, or `preferred_username`.
 
 ## Role in MCP Identity Gateway
 
-[MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) requires a Credential Provider for each of its Gateway-to-Server Access Policies. SSO Access Token Passthrough is one of the per-user options for that policy. Each user’s request carries that user’s own token, while every user shares the same Access Policy.
+[MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) requires a Credential Provider for each of its Gateway-to-Server Access Policies. SSO Access Token Passthrough is one of the options for that policy that obtain credentials for each end user. Each end user’s request carries that end user’s own token, while every end user shares the same Access Policy.
 
 For the full architectural explanation, see [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md).
 
 ## Limitations
 
-* **Refresh needs Client Secret authentication.** Aembit can refresh a user’s token only when the OIDC Identity Provider uses the **Client Secret** authentication method and its application accepts `client_secret_post` for refresh.
+* **Refresh needs Client Secret authentication.** Aembit can refresh an end user’s token only when the OIDC Identity Provider uses the **Client Secret** authentication method and its application accepts `client_secret_post` for refresh.
 * **OIDC only.** The Credential Provider lists only active OIDC Identity Providers. SAML Identity Providers are not supported.
 * **The MCP server must accept the Identity Provider’s token.** Aembit passes the token through unchanged, so the MCP server must trust your Identity Provider and the audience the token carries.
 * **Bearer or Header authentication only.** The token reaches the MCP server only when its Server Workload uses the **Bearer** or **Header** authentication scheme.
-* **One stored token for each user and Identity Provider.** A user who has never signed in through the selected Identity Provider gets no token.
+* **One stored token for each end user and Identity Provider.** An end user who has never signed in through the selected Identity Provider gets no token.
 * **No Terraform support.** The Aembit Terraform provider cannot create this Credential Provider or set **Identity Provider Audience**.
 
 ## Related topics

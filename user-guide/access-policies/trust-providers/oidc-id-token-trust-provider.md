@@ -5,7 +5,7 @@ description: "How to configure an OIDC ID Token Trust Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/trust-providers/oidc-id-token-trust-provider/
 interface: web-ui
 tags: ["trust-provider", "access-policy"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # OIDC ID Token Trust Provider
@@ -46,12 +46,12 @@ The following table describes the match rules available for the OIDC ID Token Tr
 
 The following table describes the attestation methods available for the OIDC ID Token Trust Provider:
 
-| Attestation Method | Description                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| OIDC Discovery     | Aembit uses this address to automatically find the provider’s configuration and locate its public keys. Use this for standard OIDC providers where you want to simplify configuration to a single URL. You must enter the main URL of the identity provider (like `https://gitlab.com`).                                                                                      |
-| Symmetric Key      | A single shared secret key. Your OIDC provider uses this key to sign tokens, and Aembit uses the same key to validate them. Symmetric algorithms like HS256 use this method. Use this attestation method for closed systems or legacy services where a shared secret works better than public key cryptography. You must enter a shared secret key that’s Base64 encoded.     |
-| Upload JWKS        | This is a static, point-in-time snapshot of your provider’s JSON Web Key Set (JWKS), which contains their public signing keys. Use this for any provider that exposes a public JWKS endpoint. This is what enables automatic key rotation for you. You must paste the entire JSON content of the provider’s JWKS into this field.                                             |
-| Upload Public Key  | Your provider’s public key file (such as `.pem` or `.cer`). Use this for providers in private or air-gapped networks that don’t expose a public JWKS endpoint. You must paste the text content of a single public key, typically in PEM format. The Thumbprint is a unique, short identifier for that key that Aembit automatically calculates and displays for verification. |
+| Attestation Method | Description                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| OIDC Discovery     | Aembit uses this address to automatically find the provider’s configuration and locate its public keys. Use this for standard OIDC providers where you want to simplify configuration to a single URL. Enter the issuer URL of the identity provider, including any path it has (like `https://gitlab.com` or `https://your-org.okta.com/oauth2/default`).                     |
+| Symmetric Key      | A single shared secret key. Your OIDC provider uses this key to sign tokens, and Aembit uses the same key to validate them. Symmetric algorithms like HS256 use this method. Use this attestation method for closed systems or legacy services where a shared secret works better than public key cryptography. You must enter a shared secret key that is Base64 encoded.     |
+| Upload JWKS        | This is a static, point-in-time snapshot of your provider’s JSON Web Key Set (JWKS), which contains their public signing keys. Use this for any provider that exposes a public JWKS endpoint. This is what enables automatic key rotation for you. You must paste the entire JSON content of the provider’s JWKS into this field.                                              |
+| Upload Public Key  | Your provider’s public key file (such as `.pem` or `.cer`). Use this for providers in private or air-gapped networks that do not expose a public JWKS endpoint. You must paste the text content of a single public key, typically in PEM format. The Thumbprint is a unique, short identifier for that key that Aembit automatically calculates and displays for verification. |
 
 ## How the OIDC ID Token Trust Provider works
 

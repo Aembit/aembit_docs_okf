@@ -5,14 +5,14 @@ description: "Configure the GitLab MCP Server to work with AI agents through the
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/gitlab/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # GitLab MCP Server
 
 Aembit supports the official [GitLab MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/), which lets AI agents access GitLab project data through MCP tools.
 
-This page describes how to configure GitLab as an MCP server behind the Aembit MCP Identity Gateway. Each user authenticates with their own GitLab identity, and the Gateway injects their token into MCP requests.
+This page describes how to configure GitLab as an MCP server behind the Aembit MCP Identity Gateway. Each end user authenticates with their own GitLab identity, and MCP Identity Gateway injects their token into MCP requests.
 
 This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
@@ -38,7 +38,7 @@ Before you configure GitLab, review these requirements and behaviors specific to
 
 ## Enable the MCP server in GitLab
 
-GitLab turns the MCP server off by default, so a group Owner enables it on the top-level group before users can authenticate.
+GitLab turns the MCP server off by default, so a group Owner enables it on the top-level group before end users can authenticate.
 
 1. In GitLab, open the top-level group and go to **Settings > General**.
 2. Expand **Permissions and group features**.
@@ -84,9 +84,9 @@ When you create the Access Policy that grants MCP Identity Gateway access to Git
 
 For details, see GitLab’s [Create a group-owned application](https://docs.gitlab.com/integration/oauth_provider/#create-a-group-owned-application).
 
-## User authorization
+## End-user authorization
 
-Each user authorizes access to GitLab when they first connect through MCP Identity Gateway. The MCP User-Based Access Token Credential Provider has no administrator **Authorize** step.
+Each end user authorizes access to GitLab when they first connect through MCP Identity Gateway. The MCP User-Based Access Token Credential Provider has no administrator **Authorize** step.
 
 ## Create the Server Workload
 
@@ -110,16 +110,16 @@ Each user authorizes access to GitLab when they first connect through MCP Identi
 
 On the **Select Existing** tab, select the Credential Provider you saved during GitLab setup and click **Use Selected**. The linked setup procedure describes creating a new Credential Provider. Reuse yours so its **Callback URL** matches GitLab’s **Redirect URI**.
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access GitLab on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access GitLab on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for GitLab.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 ## Verify
 
-After a user authorizes access, the Aembit **AI Access Authorized** page lists the GitLab MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call GitLab MCP tools through the Gateway.
+After an end user authorizes access, the Aembit **AI Access Authorized** page lists the GitLab MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call GitLab MCP tools through the Gateway.

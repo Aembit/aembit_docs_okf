@@ -5,12 +5,12 @@ description: "How to review MCP requests that have an error or an exception code
 resource: https://docs.aembit.io/user-guide/audit-report/mcp/access-exceptions/
 interface: web-ui
 tags: ["mcp", "audit-report"]
-timestamp: 2026-11-03T15:14:28-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # How to review MCP Access Exceptions
 
-**MCP Access Exceptions** lists the MCP requests that went through the MCP Identity Gateway with an error or an exception code. It groups requests that share a user, MCP client, MCP server, method, target, and exception, and counts the requests in each group. Requests that reached more than one MCP server share a **Multiple** row, whichever servers they reached. Use it to find which MCP requests had an error or an exception, for whom, and why. To review MCP requests with no error or exception code, use [MCP Access Activities](access-activities.md).
+**MCP Access Exceptions** lists the MCP requests that went through the MCP Identity Gateway with an error or an exception code. It groups requests that share an end user, MCP client, MCP server, method, target, and exception, and counts the requests in each group. Requests that reached more than one MCP server share a **Multiple** row, whichever servers they reached. Use it to find which MCP requests had an error or an exception, for whom, and why. To review MCP requests with no error or exception code, use [MCP Access Activities](access-activities.md).
 
 ## What counts as an exception
 
@@ -27,7 +27,7 @@ Each row holds the requests that share every value from **User** to **Exception 
 | Column             | Description                                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **Time (UTC)**     | The time of the most recent request in the row.                                                                                          |
-| **User**           | The user Aembit recorded for the request.                                                                                                |
+| **User**           | The end user Aembit recorded for the request.                                                                                            |
 | **MCP Client**     | The name of the Client Workload that the MCP Identity Gateway identified as the MCP client. It’s not the name of the MCP client product. |
 | **MCP Server**     | The MCP server the MCP Identity Gateway forwarded the request to.                                                                        |
 | **MCP Method**     | The MCP method, such as `tools/call` or `resources/read`.                                                                                |
@@ -42,7 +42,7 @@ When a column has no value for a request, it shows one of these instead:
 
 | Value              | Column             | Meaning                                                                                                                                         |
 | ------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Unknown**        | **User**           | The request’s events don’t name a user.                                                                                                         |
+| **Unknown**        | **User**           | The request’s events do not name an end user.                                                                                                   |
 | **Unknown**        | **Category**       | The event the row describes carries no exception category.                                                                                      |
 | **Unknown**        | **Exception Code** | The event the row describes carries no exception code.                                                                                          |
 | **Unavailable**    | **MCP Method**     | The request’s events don’t name the MCP method.                                                                                                 |

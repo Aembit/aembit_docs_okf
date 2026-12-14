@@ -5,14 +5,14 @@ description: "Configure the Google Workspace MCP Servers (Drive, Calendar, Peopl
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/google-workspace/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Google Workspace MCP Servers
 
 Aembit supports the official [Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers), which let AI agents read Drive files, calendar events, contacts, and Chat messages through MCP tools.
 
-This page describes how to configure four Google Workspace MCP servers: Google Drive, Calendar, People, and Chat. The Aembit MCP Identity Gateway brokers the connection. Each user authenticates with their own Google identity, and the Gateway injects their token into MCP requests.
+This page describes how to configure four Google Workspace MCP servers: Google Drive, Calendar, People, and Chat. The Aembit MCP Identity Gateway brokers the connection. Each end user authenticates with their own Google identity, and MCP Identity Gateway injects their token into MCP requests.
 
 This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
@@ -78,13 +78,13 @@ Each service uses the same configuration flow but different values. Use the valu
   | **Server Workload host** | `chatmcp.googleapis.com`                                                                                                                                                                                                                                                                   |
   | **URL Path**             | `/mcp/v1`                                                                                                                                                                                                                                                                                  |
 
-## Set up your Google Cloud Platform project
+## Create an OAuth client in GCP
 
 Repeat this section for each Google Workspace service you want to enable. Each service needs its own enabled API and its own OAuth client.
 
 * Drive
 
-  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before users can authenticate.
+  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before end users can authenticate.
 
   1. Enable the Drive API on your GCP project: `gcloud services enable drive.googleapis.com --project=<YOUR_PROJECT>`
   2. In the GCP Console, go to **APIs & Services > OAuth consent screen**. Choose **Internal** for same-org users, or **External** for cross-org testing. Under **Scopes**, add `https://www.googleapis.com/auth/drive`. For read-only access, use `https://www.googleapis.com/auth/drive.readonly` instead.
@@ -93,7 +93,7 @@ Repeat this section for each Google Workspace service you want to enable. Each s
 
 * Calendar
 
-  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before users can authenticate.
+  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before end users can authenticate.
 
   1. Enable the Calendar API on your GCP project: `gcloud services enable calendar-json.googleapis.com --project=<YOUR_PROJECT>`
   2. In the GCP Console, go to **APIs & Services > OAuth consent screen**. Choose **Internal** for same-org users, or **External** for cross-org testing. Under **Scopes**, add `https://www.googleapis.com/auth/calendar`. For read-only access, use `https://www.googleapis.com/auth/calendar.readonly` instead.
@@ -102,7 +102,7 @@ Repeat this section for each Google Workspace service you want to enable. Each s
 
 * People
 
-  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before users can authenticate.
+  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before end users can authenticate.
 
   1. Enable the People API on your GCP project: `gcloud services enable people.googleapis.com --project=<YOUR_PROJECT>`
   2. In the GCP Console, go to **APIs & Services > OAuth consent screen**. Choose **Internal** for same-org users, or **External** for cross-org testing. Under **Scopes**, add the three scopes this server uses: `contacts.readonly` (the user’s personal contacts), `directory.readonly` (the Workspace directory of all users in the organization), and `userinfo.profile` (the authenticated user’s own profile).
@@ -111,7 +111,7 @@ Repeat this section for each Google Workspace service you want to enable. Each s
 
 * Chat
 
-  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before users can authenticate.
+  Google doesn’t support OAuth Dynamic Client Registration, so an administrator must create a GCP OAuth 2.0 client before end users can authenticate.
 
   1. Enable both APIs that Chat requires on your GCP project: `gcloud services enable chat.googleapis.com chatmcp.googleapis.com --project=<YOUR_PROJECT>`
 
@@ -155,7 +155,7 @@ Create an MCP User-Based Access Token Credential Provider in Aembit for the serv
 
 5. Copy the read-only **Callback URL** from the Credential Provider.
 
-## Finish configuring the OAuth client
+## Add the callback URL to the OAuth client in GCP
 
 * Drive
 
@@ -211,16 +211,16 @@ Create an MCP User-Based Access Token Credential Provider in Aembit for the serv
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access each Google Workspace service on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access each Google Workspace service on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for each Google Workspace service.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 ## Verify
 
-After a user authorizes access, the Aembit **AI Access Authorized** page lists each configured Google Workspace MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call the corresponding MCP tools (such as listing Drive files or calendar events) through the Gateway.
+After an end user authorizes access, the Aembit **AI Access Authorized** page lists each configured Google Workspace MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call the corresponding MCP tools (such as listing Drive files or calendar events) through the Gateway.

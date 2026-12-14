@@ -5,7 +5,7 @@ description: "How to identify workloads using the subject claim from an OIDC ID 
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/oidc-id-token-subject/
 interface: web-ui
 tags: ["generic", "identification", "client-workload", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # OIDC ID Token Subject
@@ -16,7 +16,7 @@ This page explains how to use the **OIDC ID Token Subject** identifier to identi
 
 The `sub` (subject) claim in an OIDC ID token uniquely identifies the principal the token represents—typically a user, a CI/CD pipeline run, or a service account. When Aembit evaluates this identifier, it compares the `sub` claim in the token against the value you configure. The value must match exactly.
 
-The subject format varies by identity provider. For CI/CD systems, it typically encodes the pipeline context such as the repository, branch, or run phase. For user-authenticated flows such as the Aembit MCP Identity Gateway, it typically contains the user’s email address or an opaque user identifier.
+The subject format varies by identity provider. For CI/CD systems, it typically encodes the pipeline context such as the repository, branch, or run phase. For flows that authenticate an end user, such as the Aembit MCP Identity Gateway, it typically contains the end user’s email address or an opaque user identifier.
 
 ## Applicable deployment type
 

@@ -5,7 +5,7 @@ description: "Configure the GitHub MCP Server to work with AI agents through the
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/github/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # GitHub MCP Server
@@ -32,18 +32,18 @@ Before you begin, ensure you have the following:
 Before you configure GitHub, review these requirements and behaviors specific to GitHub’s MCP server.
 
 * **Admin-Based Auth requires a GitHub App, not an OAuth App.** GitHub OAuth Apps only issue an access token—no refresh token. Admin-Based Auth requires both, so use a GitHub App and keep the **Expire user authorization tokens** checkbox checked when creating it.
-* **Copilot subscription required.** The GitHub MCP server is part of GitHub Copilot; users need a Copilot subscription (Individual, Business, or Enterprise).
+* **Copilot subscription required.** The GitHub MCP server is part of GitHub Copilot. End users need a Copilot subscription (Individual, Business, or Enterprise).
 
 ## Choose an authentication approach
 
 Aembit supports two authentication approaches for GitHub. The tabs in the following sections stay in sync with the approach you choose.
 
-* **User-Based**: each user authenticates with their own GitHub identity, and the Gateway injects that user’s token into MCP requests. Aembit stores and refreshes each user’s tokens individually.
-* **Admin-Based**: an administrator completes the OAuth flow once during setup, and all users who access GitHub through the Gateway share the resulting tokens.
+* **User-Based** - Each end user authenticates with their own GitHub identity, and MCP Identity Gateway injects that end user’s token into MCP requests. Aembit stores and refreshes each end user’s tokens individually.
+* **Admin-Based** - An administrator completes the OAuth flow once during setup, and all end users who access GitHub through the Gateway share the resulting tokens.
 
 ## Choose a GitHub app type
 
-GitHub doesn’t support OAuth Dynamic Client Registration, so an administrator must register an app before users can authenticate. The two authentication approaches require **different app types**. User-Based Auth uses a GitHub **OAuth App**, while Admin-Based Auth requires a GitHub **App**—OAuth Apps don’t issue the refresh tokens that Admin-Based Auth needs.
+GitHub does not support OAuth Dynamic Client Registration, so an administrator must register an app before end users can authenticate. The two authentication approaches require **different app types**. User-Based Auth uses a GitHub **OAuth App**, while Admin-Based Auth requires a GitHub **App**—OAuth Apps don’t issue the refresh tokens that Admin-Based Auth needs.
 
 Using the GitHub MCP server also requires a GitHub Copilot subscription (Individual, Business, or Enterprise).
 
@@ -125,7 +125,7 @@ Using the GitHub MCP server also requires a GitHub Copilot subscription (Individ
 
 * User-Based
 
-  There’s no administrator authorization step for this credential type. Each user authorizes GitHub with their own GitHub account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
+  There’s no administrator authorization step for this credential type. Each end user authorizes GitHub with their own GitHub account when they sign in to MCP Identity Gateway. Aembit stores each end user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the end user follows, see [End-user authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#end-user-authorization-flow).
 
 * Admin-Based
 
@@ -153,13 +153,13 @@ Using the GitHub MCP server also requires a GitHub Copilot subscription (Individ
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access GitHub on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access GitHub on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for GitHub.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 

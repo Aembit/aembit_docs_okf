@@ -5,7 +5,7 @@ description: "Configure the Salesforce MCP Server to work with AI agents through
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/salesforce/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Salesforce MCP Server
@@ -42,12 +42,12 @@ Before you configure Salesforce, review these requirements and behaviors specifi
 
 Aembit supports two authentication approaches for Salesforce. The tabs in the following sections stay in sync with the approach you choose.
 
-* **User-Based**: each user authenticates with their own Salesforce identity, and the Gateway injects that user’s token into MCP requests. Aembit stores and refreshes each user’s tokens individually.
-* **Admin-Based**: an administrator completes the OAuth flow once during setup, and all users who access Salesforce through the Gateway share the resulting tokens.
+* **User-Based** - Each end user authenticates with their own Salesforce identity, and MCP Identity Gateway injects that end user’s token into MCP requests. Aembit stores and refreshes each end user’s tokens individually.
+* **Admin-Based** - An administrator completes the OAuth flow once during setup, and all end users who access Salesforce through the Gateway share the resulting tokens.
 
-## Create the external client app
+## Create the external client app in Salesforce
 
-Salesforce doesn’t support OAuth Dynamic Client Registration, so an administrator must create one External Client App before users can authenticate. Both authentication approaches share this app: the **Consumer Key** is the Client ID and the **Consumer Secret** is the Client Secret. This setup is once per Salesforce org.
+Salesforce doesn’t support OAuth Dynamic Client Registration, so an administrator must create one External Client App before end users can authenticate. Both authentication approaches share this app: the **Consumer Key** is the Client ID and the **Consumer Secret** is the Client Secret. This setup is once per Salesforce org.
 
 1. In Setup, search for **External Client App Manager**, then click **New External Client App**.
 
@@ -151,7 +151,7 @@ A new External Client App can take up to 30 minutes to become active.
 
 * User-Based
 
-  There’s no administrator authorization step for this credential type. Each user authorizes Salesforce with their own Salesforce account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
+  There’s no administrator authorization step for this credential type. Each end user authorizes Salesforce with their own Salesforce account when they sign in to MCP Identity Gateway. Aembit stores each end user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the end user follows, see [End-user authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#end-user-authorization-flow).
 
 * Admin-Based
 
@@ -179,13 +179,13 @@ A new External Client App can take up to 30 minutes to become active.
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Salesforce on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Salesforce on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for Salesforce.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 

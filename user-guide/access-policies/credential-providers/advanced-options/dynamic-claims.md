@@ -5,7 +5,7 @@ description: "Learn how to use dynamic claims to extract and use values from wor
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/advanced-options/dynamic-claims/
 interface: web-ui
 tags: ["advanced-option", "credential-provider", "access-policy"]
-timestamp: 2026-10-19T14:40:21-07:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Dynamic Claims
@@ -247,11 +247,11 @@ Aembit exposes the following values from the validated assertion. These expressi
 
 | Expression                              | Description                                                |
 | --------------------------------------- | ---------------------------------------------------------- |
-| `${saml.response.subject.nameId}`       | The Subject NameID, which identifies the SAML user.        |
+| `${saml.response.subject.nameId}`       | The Subject NameID, which identifies the end user.         |
 | `${saml.response.issuer}`               | The Identity Provider that issued the assertion.           |
 | `${saml.response.attributes['<name>']}` | A named attribute from the assertion’s AttributeStatement. |
 
-Aembit receives SAML 2.0 responses when users sign in through the MCP Authorization Server or the [MCP Identity Gateway](../../mcp-identity-gateway/setup-mcp-gateway.md#credential-provider). For an Access Policy that authenticates users through SAML, set the [OIDC ID Token Credential Provider](../oidc-id-token.md) Subject to `${saml.response.subject.nameId}`. Each SAML user then receives a credential bound to their own identity rather than one shared identity. For the full procedure, see [Create a Credential Provider](../../mcp-authorization-server/setup-mcp-auth-server.md#create-a-credential-provider) in the MCP Authorization Server setup guide.
+Aembit receives SAML 2.0 responses when end users sign in through the MCP Authorization Server or [MCP Identity Gateway](../../mcp-identity-gateway/setup-mcp-gateway.md#credential-provider). For an Access Policy that authenticates end users through SAML, set the [OIDC ID Token Credential Provider](../oidc-id-token.md) Subject to `${saml.response.subject.nameId}`. Each end user who signs in through SAML then receives a credential bound to their own identity rather than one shared identity. For the full procedure, see [Create a Credential Provider](../../mcp-authorization-server/setup-mcp-auth-server.md#create-a-credential-provider) in the MCP Authorization Server setup guide.
 
 **Adding an attribute as a custom claim**
 
@@ -267,7 +267,7 @@ If a `${saml.response.*}` expression can’t resolve to a value, Aembit denies t
 
 **Keeping subjects unique**
 
-`${saml.response.subject.nameId}` is the normal subject expression, and a bare NameID is unique within one Identity Provider. If you authenticate users from more than one Identity Provider, the same NameID can appear in each. To keep subjects distinct across Identity Providers, qualify the NameID with the issuer, for example `${saml.response.issuer}/${saml.response.subject.nameId}`.
+`${saml.response.subject.nameId}` is the normal subject expression, and a bare NameID is unique within one Identity Provider. If you authenticate end users from more than one Identity Provider, the same NameID can appear in each. To keep subjects distinct across Identity Providers, qualify the NameID with the issuer, for example `${saml.response.issuer}/${saml.response.subject.nameId}`.
 
 ## Behavior and scope
 
@@ -300,9 +300,29 @@ The following best practices help you use dynamic claims in every Credential Pro
 * **Combine values with care** - When combining values, ensure the result remains valid for your target service
 * **Test the result** - Verify dynamic claims work correctly with your specific token structure
 
-### Troubleshooting
+## Troubleshooting
 
-* **Missing claims** - If an expression references a value that the identity evidence doesn’t contain, Aembit denies the request and issues no credential. The error reads `Incorrect dynamic claim configuration`. Check each expression’s source prefix and claim name against the evidence your Trust Provider validates.
+### Missing claims
+
+If an expression references a value that the identity evidence does not contain, Aembit denies the request and issues no credential. Check each expression’s source prefix and claim name against the evidence your Trust Provider validates.
+
+For requests through MCP Identity Gateway or MCP Authorization Server, a custom claim whose expression does not resolve gets an [access authorization event](../../../audit-report/access-authorization-events.md). When the Client Workload enforces SSO, this denial comes after the user signs in to the Identity Provider.
+
+The event shows the failure in two places:
+
+* The outcome reason names the claim, as in `Dynamic claim resolution failed for parameter 'groups'.`
+* The `credentialProvider` entry has the reason `DynamicClaimResolutionFailed` and an `attribute` field that holds the Credential Provider claim name, such as `groups`.
+
+That name can differ from the evidence claim the expression reads, so open that claim’s expression to find what is missing.
+
+For requests from Aembit Edge, such as Agent Proxy, Aembit Cloud denies the request with `Incorrect dynamic claim configuration`.
+
+### Claim issued by a different authorization server
+
+In Okta, a claim you add to a custom authorization server appears only in tokens from that server, at `https://your-org.okta.com/oauth2/<server-id>`. Request the token from that server with the claim set to **ID Token** and **Always**. Enter that server’s URL in the Trust Provider’s OIDC Endpoint and Issuer match rule. For MCP Identity Gateway, the Identity Provider Base URL also needs that server’s URL, as [Trust Provider in Set up MCP Identity Gateway](../../mcp-identity-gateway/setup-mcp-gateway.md#trust-provider) describes.
+
+### Other checks
+
 * **Token format** - Ensure your OIDC token follows proper formatting and contains the expected payload structure
 * **Permissions** - Verify your OIDC provider includes the necessary claims in the token
 * **Environment variable not in the allowlist** - If a Credential Provider references an environment variable that isn’t in [`AEMBIT_ENV_VAR_ALLOWLIST`](../../../../reference/edge-components/edge-component-env-vars.md#aembit_env_var_allowlist) or the [always-available variables](#always-available-variables), Agent Proxy logs a warning. The warning resembles `requested env variable <name> is not in allow list`. Agent Proxy omits the variable from the credential request, so Aembit denies the request. Add the variable name to the allowlist and restart the Agent Proxy or Aembit CLI process so the claim resolves.

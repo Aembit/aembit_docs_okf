@@ -5,7 +5,7 @@ description: "Configure the Kensho MCP Server to work with AI agents through the
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/kensho/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Kensho MCP Server
@@ -27,14 +27,14 @@ Before you begin, ensure you have the following:
 
 Before you configure Kensho, review these requirements and behaviors specific to the Kensho MCP server.
 
-* **Short token lifetime.** Kensho access and refresh tokens expire after 1 week. If the refresh token expires due to inactivity, the user must re-authorize via Aembit.
+* **Short token lifetime.** Kensho access and refresh tokens expire after 1 week. If the refresh token expires due to inactivity, the end user must re-authorize via Aembit.
 
 ## Choose an authentication approach
 
 Aembit supports two authentication approaches for Kensho. The tabs in the following sections stay in sync with the approach you choose.
 
-* **User-Based**: each user authenticates with their own Kensho identity, and the Gateway injects that user’s token into MCP requests. Aembit stores and refreshes each user’s tokens individually.
-* **Admin-Based**: an administrator completes the OAuth flow once during setup, and all users who access Kensho through the Gateway share the resulting tokens.
+* **User-Based** - Each end user authenticates with their own Kensho identity, and MCP Identity Gateway injects that end user’s token into MCP requests. Aembit stores and refreshes each end user’s tokens individually.
+* **Admin-Based** - An administrator completes the OAuth flow once during setup, and all end users who access Kensho through the Gateway share the resulting tokens.
 
 ## Configure the Credential Provider
 
@@ -95,7 +95,7 @@ Aembit supports two authentication approaches for Kensho. The tabs in the follow
 
 * User-Based
 
-  Kensho’s MCP server supports OAuth Dynamic Client Registration, so you don’t need to register an app with Kensho. When you click **Discover** on the Credential Provider, Aembit registers the OAuth client automatically. Kensho grants access when the user completes the OAuth consent flow in the browser.
+  Kensho’s MCP server supports OAuth Dynamic Client Registration, so you don’t need to register an app with Kensho. When you click **Discover** on the Credential Provider, Aembit registers the OAuth client automatically. Kensho grants access when the end user completes the OAuth consent flow in the browser.
 
 * Admin-Based
 
@@ -126,7 +126,7 @@ Aembit supports two authentication approaches for Kensho. The tabs in the follow
 
 * User-Based
 
-  There’s no administrator authorization step for this credential type. Each user authorizes Kensho with their own Kensho account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
+  There’s no administrator authorization step for this credential type. Each end user authorizes Kensho with their own Kensho account when they sign in to MCP Identity Gateway. Aembit stores each end user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the end user follows, see [End-user authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#end-user-authorization-flow).
 
 * Admin-Based
 
@@ -154,13 +154,13 @@ Aembit supports two authentication approaches for Kensho. The tabs in the follow
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Kensho on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Kensho on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for Kensho.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 

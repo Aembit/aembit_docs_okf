@@ -4,7 +4,7 @@ title: "Understanding Blended Identities"
 description: "How Aembit combines user identity and AI agent workload identity into unified access decisions"
 resource: https://docs.aembit.io/user-guide/access-policies/blended-identity/
 tags: ["access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Understanding Blended Identities
@@ -40,29 +40,29 @@ Aembit implements blended identity through its Access Policy model, where polici
 The [MCP Authorization Server](../deploy-install/mcp-authorization-server/overview.md) implements blended identity in a single Access Policy:
 
 * The **Client Workload** identifies the AI agent by its [MCP client identifiers](client-workloads/identification/redirect-uri.md). These are a Redirect URI, a CIMD Client ID, or both, or an OAuth Client ID paired with a Redirect URI
-* The **Trust Provider** validates the user’s identity through your IdP (OIDC or SAML claims)
-* The **Credential Provider** issues a short-lived token scoped to both the user and the AI agent
+* The **Trust Provider** validates the end user’s identity through your IdP (OIDC or SAML claims)
+* The **Credential Provider** issues a short-lived token scoped to both the end user and the AI agent
 
-The user authenticates through your IdP, the Client Workload identifies the AI agent, and the policy evaluates both before issuing a token.
+The end user authenticates through your IdP, the Client Workload identifies the AI agent, and the policy evaluates both before issuing a token.
 
 ### MCP Identity Gateway
 
 [MCP Identity Gateway](../deploy-install/mcp-identity-gateway/overview.md) extends blended identity across two Access Policies:
 
-* **Client-to-Gateway policy** - Validates the AI agent’s identity *and* the user’s identity (IdP claims) together. The Credential Provider embeds the user’s identity into the access token using dynamic claim expressions like `${oidc.identityToken.decode.payload.email}`.
-* **Gateway-to-Server policy** - Uses MCP Identity Gateway’s workload identity plus the embedded user context to obtain credentials for each downstream MCP server.
+* **Client-to-Gateway policy** - Validates the AI agent’s identity *and* the end user’s identity (IdP claims) together. The Credential Provider embeds the end user’s identity into the access token using dynamic claim expressions like `${oidc.identityToken.decode.payload.email}`.
+* **Gateway-to-Server policy** - Uses MCP Identity Gateway’s workload identity plus the embedded end-user context to obtain credentials for each downstream MCP server.
 
-With an MCP User-Based or Enterprise Managed Access Token Credential Provider, this architecture enables per-user credential isolation. Each user’s requests use their own downstream credentials based on their identity, even though all users connect through the same MCP Identity Gateway.
+With an MCP User-Based or Enterprise Managed Access Token Credential Provider, this architecture isolates each end user’s credentials. Each end user’s requests use their own downstream credentials based on their identity, even though all end users connect through the same MCP Identity Gateway.
 
-### Per-user credential isolation
+### Credential isolation for each end user
 
-With an MCP User-Based or Enterprise Managed Access Token Credential Provider, Aembit scopes credentials to individual users, not shared across an AI agent type. When MCP Identity Gateway connects to a downstream MCP server on behalf of a user with an MCP User-Based Access Token Credential Provider:
+With an MCP User-Based or Enterprise Managed Access Token Credential Provider, Aembit scopes credentials to individual end users, not shared across an AI agent type. When MCP Identity Gateway connects to a downstream MCP server on behalf of an end user with an MCP User-Based Access Token Credential Provider:
 
-* Aembit stores OAuth tokens per user, not per AI agent
-* Each user completes their own authorization flow for each MCP server
-* Revoking one user’s access does not affect others
+* Aembit stores OAuth tokens for each end user, not for each AI agent
+* Each end user completes their own authorization flow for each MCP server
+* Revoking one end user’s access does not affect others
 
-This means User A’s Claude Desktop session accesses Jira with User A’s permissions, while User B’s session uses User B’s permissions. Both users connect through the same MCP Identity Gateway with the same policies.
+This means end user A’s Claude Desktop session accesses Jira with end user A’s permissions, while end user B’s session uses end user B’s permissions. Both end users connect through the same MCP Identity Gateway with the same policies.
 
 ## Blended identity and audit
 

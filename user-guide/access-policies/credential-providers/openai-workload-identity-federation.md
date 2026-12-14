@@ -5,7 +5,7 @@ description: "Configure an OpenAI Workload Identity Federation Credential Provid
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/openai-workload-identity-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Configure an OpenAI WIF Credential Provider
@@ -68,7 +68,7 @@ As you configure OpenAI, record the following values, which you’ll enter in Ae
 1. **Workload Identity Provider ID** - OpenAI generates this when you create the Workload Identity Provider. Its ID starts with `idp_`.
 2. **Service Account ID** - the OpenAI service account your mapping authorizes. Its ID starts with `user-`.
 
-## Complete the Credential Provider in the Aembit Tenant
+## Complete the Credential Provider
 
 Return to the Aembit Tenant and complete the **Credential Provider** page with the values from OpenAI. For a field-by-field reference, see [OpenAI and Credential Provider UI value mappings](#openai-and-credential-provider-ui-value-mappings).
 

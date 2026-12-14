@@ -5,12 +5,12 @@ description: "Set up Okta Single Sign-On (SSO) to your Aembit Tenant with the Ae
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/okta/set-up-sso/
 interface: web-ui
 tags: ["okta", "identity-provider", "administration"]
-timestamp: 2026-10-13T13:28:30-07:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # How to set up Okta SSO with your Aembit Tenant
 
-This page sets up Single Sign-On (SSO) from Okta to your Aembit Tenant with the Aembit integration from the [Okta Integration Network (OIN)](overview.md), over OpenID Connect (OIDC) 1.0 or Security Assertion Markup Language (SAML) 2.0. Users of the MCP Authorization Server can sign in with the same Identity Provider.
+This page sets up Single Sign-On (SSO) from Okta to your Aembit Tenant with the Aembit integration from the [Okta Integration Network (OIN)](overview.md), over OpenID Connect (OIDC) 1.0 or Security Assertion Markup Language (SAML) 2.0. End users of the MCP Authorization Server can sign in with the same Identity Provider.
 
 To build a custom Okta application instead, see the Okta tab under [Provider-specific examples](../create-idp-oidc.md#provider-specific-examples).
 
@@ -50,6 +50,8 @@ Setup moves between your Aembit Tenant and the Okta Admin Console in three parts
 
      To find it, click your username in the upper-right corner of the Okta Admin Console. Okta shows the URL without `https://`, so add it.
 
+     The Aembit integration in the Okta app catalog works only with the Okta org authorization server. If an MCP Identity Gateway dynamic claim reads a claim from a custom authorization server, stop here. Use an OIDC app you create in Okta instead, as [Create an OIDC 1.0 Identity Provider](../create-idp-oidc.md) describes.
+
   7. In **Identity Provider Client ID**, enter a placeholder, such as `placeholder`.
 
   8. Leave **Identity Provider Scopes** set to `openid profile email`.
@@ -68,9 +70,9 @@ Setup moves between your Aembit Tenant and the Okta Admin Console in three parts
 
 * SAML 2.0
 
-  SAML 2.0 setup starts in Okta, because the Identity Provider in your Aembit Tenant needs the metadata URL that the Aembit integration in Okta creates. Continue to [Configure the Okta Admin Console](#configure-the-okta-admin-console).
+  SAML 2.0 setup starts in Okta, because the Identity Provider in your Aembit Tenant needs the metadata URL that the Aembit integration in Okta creates. Continue to [Add the Aembit integration in Okta](#add-the-aembit-integration-in-okta).
 
-### Configure the Okta admin console
+### Add the Aembit integration in Okta
 
 * OIDC 1.0
 

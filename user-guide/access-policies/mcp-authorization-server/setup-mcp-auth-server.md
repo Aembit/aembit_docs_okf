@@ -5,7 +5,7 @@ description: "How to configure Access Policies and register MCP clients for the 
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-authorization-server/setup-mcp-auth-server/
 interface: mcp
 tags: ["mcp-authorization-server", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Set up the MCP Authorization Server
@@ -20,7 +20,7 @@ Before you begin, ensure you have:
 
 * An Aembit Tenant with admin access
 
-* If using user authentication (Enforce SSO on), at least one identity provider configured in **Administration > Identity Providers**:
+* If using end-user authentication (Enforce SSO on), at least one identity provider configured in **Administration > Identity Providers**:
 
   * [OIDC 1.0](../../administration/identity-providers/create-idp-oidc.md) - Requires an [OIDC ID Token Trust Provider](../trust-providers/oidc-id-token-trust-provider.md) and a [Credential Provider](../credential-providers/overview.md)
   * [SAML 2.0](../../administration/identity-providers/create-idp-saml.md) - Requires a [SAMLv2 Response Trust Provider](../trust-providers/saml-response-trust-provider.md) and a [Credential Provider](../credential-providers/overview.md)
@@ -77,12 +77,12 @@ For general Client Workload configuration guidance, see [Client Workloads](../cl
      | Claude Desktop | `https://claude.ai/api/mcp/auth_callback`     |
      | Custom web app | `https://your-app.example.com/oauth/callback` |
 
-7. (Optional) Under **Custom Claims**, add any claims your MCP server requires from the authenticated user’s identity. Enter each claim as a key-value pair. Values can be strings or arrays.
+7. (Optional) Under **Custom Claims**, add any claims your MCP server requires from the authenticated end user’s identity. Enter each claim as a key-value pair. Values can be strings or arrays.
 
 8. Under **MCP Authorization Configuration**, configure the **Enforce SSO** option:
 
-   * **On** (default) - Users must authenticate through your configured identity provider during the OAuth flow. Configure a [Trust Provider](#create-a-trust-provider) and [Credential Provider](#create-a-credential-provider) in your Access Policy.
-   * **Off** - The OAuth flow completes without user authentication. You don’t need a Trust Provider, but you must still configure a [Credential Provider](#create-a-credential-provider).
+   * **On** (default) - End users must authenticate through your configured identity provider during the OAuth flow. Configure a [Trust Provider](#create-a-trust-provider) and [Credential Provider](#create-a-credential-provider) in your Access Policy.
+   * **Off** - The OAuth flow completes without end-user authentication. You don’t need a Trust Provider, but you must still configure a [Credential Provider](#create-a-credential-provider).
 
    For architecture diagrams comparing these flows, see [MCP Authorization Server architecture](../../deploy-install/mcp-authorization-server/concepts-mcp-auth-server.md#mcp-authorization-server-architecture).
 
@@ -127,7 +127,7 @@ For general Server Workload configuration guidance, see [Server Workloads](../se
 >
 > A Trust Provider is only required when Enforce SSO is on for your Client Workload. If you turned off Enforce SSO, skip this step.
 
-Create a Trust Provider to validate user identity during the MCP authorization flow. The Trust Provider verifies that incoming identity tokens match your expected claims.
+Create a Trust Provider to validate end-user identity during the MCP authorization flow. The Trust Provider verifies that incoming identity tokens match your expected claims.
 
 For detailed configuration including advanced claim matching, see [OIDC ID Token Trust Provider](../trust-providers/oidc-id-token-trust-provider.md).
 
@@ -165,7 +165,7 @@ Optionally configure Access Conditions to add additional security requirements s
 Create a Credential Provider to configure how Aembit issues tokens that MCP servers use to authenticate requests. Use an OIDC ID Token Credential Provider for either protocol; only the Subject expression differs:
 
 * **OIDC identity providers:** Use an OIDC ID Token Credential Provider. For configuration details, see [Create an OIDC ID Token Credential Provider](../credential-providers/oidc-id-token.md).
-* **SAML identity providers:** Use an OIDC ID Token Credential Provider. Aembit translates the SAML response into an OIDC-compatible token for downstream MCP servers. To carry each user’s identity into that token, set the Subject to `${saml.response.subject.nameId}`. A bare NameID is unique within one Identity Provider. If you authenticate users from more than one, qualify it with the issuer, for example `${saml.response.issuer}/${saml.response.subject.nameId}`. For the expression syntax, see [SAML assertion claims](../credential-providers/advanced-options/dynamic-claims.md#saml-assertion-claims).
+* **SAML identity providers:** Use an OIDC ID Token Credential Provider. Aembit translates the SAML response into an OIDC-compatible token for downstream MCP servers. To carry each end user’s identity into that token, set the Subject to `${saml.response.subject.nameId}`. A bare NameID is unique within one Identity Provider. If you authenticate end users from more than one, qualify it with the issuer, for example `${saml.response.issuer}/${saml.response.subject.nameId}`. For the expression syntax, see [SAML assertion claims](../credential-providers/advanced-options/dynamic-claims.md#saml-assertion-claims).
 
 1. In Aembit, go to **Credential Providers** in the left sidebar.
 

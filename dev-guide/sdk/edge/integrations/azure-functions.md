@@ -5,7 +5,7 @@ description: "Authenticate an Azure Function with an Entra token from its manage
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/azure-functions/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-12T13:18:07-08:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Use the Edge SDK in Azure Functions
@@ -314,7 +314,7 @@ For an OIDC ID Token Trust Provider, the validation in the fourth check covers t
 
 * The **Method** under **Attestation Method** must verify the token’s signature.
 
-  * With **OIDC Discovery**, each **OIDC Endpoint** must be the token issuer’s base URL, without the `.well-known` path.
+  * With **OIDC Discovery**, each **OIDC Endpoint** must be the token issuer’s URL, without the `.well-known` path.
   * With **Upload JWKS** or **Upload Public Key**, the key must be the public key of the token’s signer.
   * With **Symmetric Key**, the key must be the shared secret that signed the token.
   * With **Aembit Tenant OIDC ID Token**, your Aembit Tenant must have issued the token.

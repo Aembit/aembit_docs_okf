@@ -4,7 +4,7 @@ title: "Access Authorization Events"
 description: "This page describes how users can review access authorization event information in Aembit Reporting."
 resource: https://docs.aembit.io/user-guide/audit-report/access-authorization-events/
 tags: ["audit-report"]
-timestamp: 2026-10-16T10:28:13-07:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Access Authorization Events
@@ -158,6 +158,8 @@ During MCP authorization, Aembit records an `access.authorization` event with se
 
 During this step, Aembit matches Client Workloads on redirect URI or client ID. The event shows a `reason` on the entity that failed, and a `matches` list when more than one workload matched, but no `attribute`, `expectedValue`, or `actualValue`.
 
+When a dynamic custom claim in the Credential Provider does not resolve, the `access.authorization` event’s `credentialProvider` entry shows the reason `DynamicClaimResolutionFailed` and an `attribute` with the Credential Provider claim name. [Missing claims](../access-policies/credential-providers/advanced-options/dynamic-claims.md#missing-claims) explains what to check.
+
 ### Content Security
 
 When an Access Policy includes a Content Security Provider, the `access.authorization` event lists the provider that Aembit identified for the Access Policy in the `contentSecurity` element. The element records the provider’s `id` and `name` with a `result` of `Identified`, following the same pattern as the `trustProviders` and `accessConditions` elements. When an Access Policy has no Content Security Provider, `contentSecurity` is an empty array.
@@ -257,7 +259,7 @@ If a credential request fails during the check, the `credentialProvider` entity 
 
 A credential request can fail for different reasons, including:
 
-* **Token expired** - The requested token expired. The reason identifies which token expired and at which step Aembit detected the expiration. The expired token can be the upstream identity provider’s refresh token, the cached access token, or a credential that a Credential Provider issued. This makes it easier to choose between re-authenticating the user, refreshing the credential, or adjusting the Credential Provider configuration.
+* **Token expired** - The requested token expired. The reason identifies which token expired and at which step Aembit detected the expiration. The expired token can be the upstream identity provider’s refresh token, the cached access token, or a credential that a Credential Provider issued. This makes it easier to choose between re-authenticating the end user, refreshing the credential, or adjusting the Credential Provider configuration.
 * **Request failed with BadRequest** - There was a communication error with the Credential Provider with the HTTP status code.
 * **Aembit Internal Error** - There was an internal Aembit error during the credential retrieval.
 * **Unknown error** - An unexpected error occurred during credential retrieval, and Aembit support is investigating.
@@ -365,8 +367,9 @@ In the right side of the information panel, you see the more granular, detailed 
 
 * **Credential Provider** - The Credential Provider used in the access authorization request.
 
-  * Detailed information includes `id,` `name`, `result`, and `maxAge` values.
+  * Detailed information includes `id`, `name`, `result`, and `maxAge` values.
   * If a failure occurs during credential retrieval, the event also includes a `reason` value.
+  * A `DynamicClaimResolutionFailed` failure also includes `attribute`, the Credential Provider claim whose expression did not resolve.
 
 > **Note**
 >

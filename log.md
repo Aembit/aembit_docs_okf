@@ -1,5 +1,31 @@
 # Aembit Changelog
 
+## 2026-12-11
+
+### MCP Identity Gateway 1.36.6582 security updates
+
+MCP Identity Gateway version 1.36.6582 includes security updates, including dependency updates that address published security advisories.
+
+For the latest available versions of these components, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
+
+[Other improvements](https://docs.aembit.io/changelog/entry/2026-12-11-mcp-identity-gateway-1-36-6582-release) also shipped in this build.
+
+### MCP Identity Gateway 1.36.6582 release
+
+Aembit has released version 1.36.6582 of [MCP Identity Gateway](user-guide/deploy-install/mcp-identity-gateway/overview.md). Workload events now record the session handshake with each MCP server and the JSON-RPC error code of an error response. Exception codes tell apart more kinds of JSON-RPC errors from MCP servers.
+
+For the latest available versions of these components, see the [Edge Components Supported Versions](reference/edge-components/edge-component-supported-versions.md) page.
+
+Key Updates:
+
+* **MCP server handshake events** - When MCP Identity Gateway opens a session with an MCP server, it records workload events for each handshake message it sends, such as `initialize`. Expect more workload events from MCP Identity Gateway.
+* **Workload event fields** - When an MCP server rejects a request without a JSON-RPC error, such as with `401`, `429`, or `503`, `httpResponseCode` now holds that HTTP status, where earlier versions recorded `200`. See [Supported protocols and application fields](user-guide/audit-report/workload-events/supported-protocols.md) for this field and the new `jsonRpcErrorCode` field, which holds the JSON-RPC error code of an error response.
+* **More exception codes** - MCP Identity Gateway maps nine JSON-RPC error codes from an MCP server to specific exception codes, such as the new `BAD_REQUEST`, and reports other JSON-RPC errors as `JSONRPC_ERROR`. See [MCP exception codes](user-guide/audit-report/mcp/exception-codes.md) for the other added and removed codes.
+* **MCP clients without sessions** - MCP Identity Gateway reuses MCP server sessions across connections for an MCP client that sends no session ID, while the client keeps the same access token. `subscriptions/listen` streams keep a session of their own.
+* **Task lookup metric** - The `aembit_mcp_gateway_task_tool_cache_lookups_total` metric counts lookups of the tool that created a task, made for `tasks/*` requests. A `miss` leaves the task’s result unchecked against the tool’s output schema.
+
+See [Prometheus metrics](user-guide/deploy-install/mcp-identity-gateway/reference-mcp-gateway.md#prometheus-metrics) for other metrics from MCP Identity Gateway.
+
 ## 2026-12-04
 
 ### Aembit Secrets Operator 1.36.398 security updates

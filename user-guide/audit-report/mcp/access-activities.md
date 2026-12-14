@@ -5,12 +5,12 @@ description: "How to review MCP requests with no error or exception code in the 
 resource: https://docs.aembit.io/user-guide/audit-report/mcp/access-activities/
 interface: web-ui
 tags: ["mcp", "audit-report"]
-timestamp: 2026-11-03T15:14:28-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # How to review MCP Access Activities
 
-**MCP Access Activities** lists the MCP requests that passed through the MCP Identity Gateway without an error or an exception code. Each row is an activity, a group of requests that all have the same user, MCP client, MCP server, MCP method, and target. Requests that reached more than one MCP server share a **Multiple** row, whichever servers they reached.
+**MCP Access Activities** lists the MCP requests that passed through the MCP Identity Gateway without an error or an exception code. Each row is an activity, a group of requests that all have the same end user, MCP client, MCP server, MCP method, and target. Requests that reached more than one MCP server share a **Multiple** row, whichever servers they reached.
 
 MCP Access Activities also leaves out a request with an exception code of `Warning` severity. To review those requests, use [MCP Access Exceptions](access-exceptions.md). Only traffic from MCP Identity Gateway 1.35.6263 or later appears. See [MCP Identity Gateway supported versions](../../../reference/edge-components/edge-component-supported-versions.md#mcp-identity-gateway).
 
@@ -21,7 +21,7 @@ MCP Access Activities shows times in Coordinated Universal Time (UTC). MCP Acces
 | Column              | Description                                                                  |
 | ------------------- | ---------------------------------------------------------------------------- |
 | **Last seen (UTC)** | The time of the most recent request in the activity.                         |
-| **User**            | The user Aembit recorded for the request.                                    |
+| **User**            | The end user Aembit recorded for the request.                                |
 | **MCP client**      | The Client Workload that represents the MCP client.                          |
 | **MCP server**      | The MCP server that the MCP Identity Gateway forwarded the request to.       |
 | **MCP method**      | The MCP method the request called, such as `tools/call` or `resources/read`. |
@@ -38,11 +38,11 @@ When Aembit has no single value for a column, the cell shows one of these values
 | **Not determined** | **MCP client**, **MCP server** | Aembit recorded no MCP client or no MCP server for the request.                                                               |
 | **Not applicable** | **Target**                     | Aembit recorded no tool name, resource URI, prompt name, or task ID for the request.                                          |
 | **Unavailable**    | **MCP method**                 | Aembit recorded no MCP method for the request.                                                                                |
-| **Unknown**        | **User**                       | Aembit recorded no user for the request.                                                                                      |
+| **Unknown**        | **User**                       | Aembit recorded no end user for the request.                                                                                  |
 
 ## Review MCP Access Activities
 
-Open the report and narrow it to the users, MCP clients, or MCP servers you’re investigating. Look for an unexpected MCP client, an MCP server a user shouldn’t reach, or a tool called more often than you expect.
+Open the report and narrow it to the end users, MCP clients, or MCP servers you are investigating. Look for an unexpected MCP client, an MCP server an end user has no reason to reach, or a tool called more often than you expect.
 
 1. Log into your Aembit Tenant.
 
@@ -56,13 +56,13 @@ Open the report and narrow it to the users, MCP clients, or MCP servers you’re
 
 5. To narrow the table, use one or more filters:
 
-   | Filter         | Matches                                                     |
-   | -------------- | ----------------------------------------------------------- |
-   | **User**       | Users whose recorded identifier contains the text you enter |
-   | **MCP Client** | MCP clients whose name contains the text you enter          |
-   | **MCP Server** | MCP servers whose name contains the text you enter          |
-   | **MCP Method** | The MCP methods you select from the list                    |
-   | **Target**     | Targets that contain the text you enter                     |
+   | Filter         | Matches                                                         |
+   | -------------- | --------------------------------------------------------------- |
+   | **User**       | End users whose recorded identifier contains the text you enter |
+   | **MCP Client** | MCP clients whose name contains the text you enter              |
+   | **MCP Server** | MCP servers whose name contains the text you enter              |
+   | **MCP Method** | The MCP methods you select from the list                        |
+   | **Target**     | Targets that contain the text you enter                         |
 
 6. To search the **User**, **MCP client**, **MCP server**, **MCP method**, **Target**, and **Requests** columns at once, enter text in the search box.
 

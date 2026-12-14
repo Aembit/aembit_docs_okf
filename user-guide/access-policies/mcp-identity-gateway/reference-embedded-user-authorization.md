@@ -5,7 +5,7 @@ description: "Request parameters, lifetimes, errors, and events for embedded use
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/reference-embedded-user-authorization/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-11-11T10:31:46-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Embedded user authorization reference
@@ -27,7 +27,7 @@ Aembit treats your application as a public OAuth client, so your application hol
 
 ## Endpoints
 
-Your application uses two Aembit endpoints. It sends the person’s browser to the authorize endpoint to start the flow, and calls the token endpoint directly to exchange the code and refresh tokens. In each URL, replace `<tenant-id>` with your Aembit Tenant ID and `<stack>` with your Aembit Tenant’s stack:
+Your application uses two Aembit endpoints. It sends the end user’s browser to the authorize endpoint to start the flow, and calls the token endpoint directly to exchange the code and refresh tokens. In each URL, replace `<tenant-id>` with your Aembit Tenant ID and `<stack>` with your Aembit Tenant’s stack:
 
 | Endpoint  | URL                                                          |
 | --------- | ------------------------------------------------------------ |
@@ -38,7 +38,7 @@ Your OAuth library can also read both endpoints from the discovery document at `
 
 ## Authorize request
 
-The authorize request starts the flow. Your application must send every parameter except `state`. All are standard OAuth parameters except `mcp_server_url`, which is specific to Aembit. Your application sends the person’s browser to the authorize endpoint with a URL that carries these query parameters:
+The authorize request starts the flow. Your application must send every parameter except `state`. All are standard OAuth parameters except `mcp_server_url`, which is specific to Aembit. Your application sends the end user’s browser to the authorize endpoint with a URL that carries these query parameters:
 
 | Parameter               | Required         | Value                                                                                    |
 | ----------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
@@ -49,7 +49,7 @@ The authorize request starts the flow. Your application must send every paramete
 | `state`                 | No (recommended) | A value your application generates and checks on return. Aembit returns it unchanged     |
 | `code_challenge`        | Yes              | The PKCE challenge                                                                       |
 | `code_challenge_method` | Yes              | `S256`                                                                                   |
-| `mcp_server_url`        | Yes              | The URL of the MCP server the person is authorizing                                      |
+| `mcp_server_url`        | Yes              | The URL of the MCP server the end user is authorizing                                    |
 | `resource`              | Yes              | The MCP Identity Gateway URL that the Client-to-Gateway Policy’s Server Workload matches |
 
 `mcp_server_url` is an Aembit parameter. Neither OAuth nor the MCP authorization specification defines it, so your OAuth client must be able to add it to the authorize request.
@@ -87,7 +87,7 @@ See [Redirect URI](../client-workloads/identification/redirect-uri.md).
 
 ## Consent at the MCP server
 
-Aembit sends the person to the MCP server’s authorization server on every run of the flow. It does so even when Aembit already holds a token for that person and MCP server. The `prompt` value Aembit sends depends on the **Authorization URL** of the MCP User-Based Access Token Credential Provider:
+Aembit sends the end user to the MCP server’s authorization server on every run of the flow. It does so even when Aembit already holds a token for that end user and MCP server. The `prompt` value Aembit sends depends on the **Authorization URL** of the MCP User-Based Access Token Credential Provider:
 
 | When the Authorization URL contains | `prompt` value   | What Aembit asks the authorization server for                |
 | ----------------------------------- | ---------------- | ------------------------------------------------------------ |
@@ -152,7 +152,7 @@ Each refresh token works once.
 | MCP Identity Gateway access token | The lifetime the Client-to-Gateway Policy’s Credential Provider sets         |
 | Refresh token                     | Works once, until the Credential Provider’s **Absolute Token Lifetime** ends |
 
-## User identification
+## End-user identification
 
 Aembit takes the user identifier from the ID token that the Identity Provider returns:
 
@@ -162,7 +162,7 @@ Aembit takes the user identifier from the ID token that the Identity Provider re
 | No claim holds an email address                  | Another identifier claim, such as `sub` or `preferred_username` |
 | None of these claims                             | None; the flow fails with `access_denied`                       |
 
-Aembit expects the user identifier to be an email address, so configure your Identity Provider to include the person’s email address in the ID token.
+Aembit expects the user identifier to be an email address, so configure your Identity Provider to include the end user’s email address in the ID token.
 
 ## Errors
 
@@ -187,7 +187,7 @@ Aembit returns `error=access_denied` for each of these conditions, with the `err
 | No Gateway-to-Server Policy matches `mcp_server_url`                                                                                       | `No access policy found for the specified MCP server.`                                                  |
 | More than one Gateway-to-Server Policy matches `mcp_server_url`                                                                            | `Multiple conflicting access policies found for the specified MCP server.`                              |
 | The matched Access Policy does not have exactly one active MCP User-Based Access Token or SSO Access Token Passthrough Credential Provider | `The access policy for this MCP server is not properly configured.`                                     |
-| The person declines consent at the MCP server                                                                                              | `Failed to authorize credential provider: User declined consent or no authorization code was provided.` |
+| The end user declines consent at the MCP server                                                                                            | `Failed to authorize credential provider: User declined consent or no authorization code was provided.` |
 
 When the MCP server’s authorization server returns an error, Aembit passes it to your application as follows:
 

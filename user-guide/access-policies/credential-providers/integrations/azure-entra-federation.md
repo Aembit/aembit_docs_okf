@@ -5,7 +5,7 @@ description: "How to create a Azure Entra Federation Credential Provider Integra
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/integrations/azure-entra-federation/
 interface: web-ui
 tags: ["integration", "credential-provider", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Create an Azure Entra Federation Credential Provider Integration
@@ -36,7 +36,7 @@ To configure an Azure Entra Federation integration, you must have and do the fol
 
   * You have the [Aembit Terraform Provider](https://registry.terraform.io/providers/Aembit/aembit/latest) configured.
 
-## Create an integration
+## Create an integration in your Aembit Tenant
 
 This section explains how to configure an Azure Entra Federation integration in the Aembit web UI. These steps assume you already have a Microsoft Entra registered application (see [Prerequisites](#prerequisites)).
 
@@ -98,7 +98,7 @@ In the Azure Entra Portal, create a new credential for your registered applicati
 
    Keep the Azure Entra Portal open to use it in the next section.
 
-## Complete the integration in the Aembit web UI
+## Complete the integration in your Aembit Tenant
 
 Go back to the Aembit web UI, and complete the **Integration** form:
 

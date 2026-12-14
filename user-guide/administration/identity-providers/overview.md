@@ -5,7 +5,7 @@ description: "Description of what Identity Providers are and how they work in th
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Identity Providers overview
@@ -15,7 +15,7 @@ An Identity Provider lets users sign in to Aembit with accounts your organizatio
 * **Ready to set up Single Sign-On (SSO)?** See [Creating SAML 2.0 Identity Providers](create-idp-saml.md) or [Creating OIDC 1.0 Identity Providers](create-idp-oidc.md)
 * **Using Okta?** See [How to set up Okta SSO with your Aembit Tenant](okta/set-up-sso.md) to set up SSO with the Aembit integration from the Okta app catalog
 * **Need to configure automatic user creation?** See [Automatic User Creation](automatic-user-creation.md)
-* **Need to revoke a user’s MCP sessions?** The **Sessions** tab on each Identity Provider lists the MCP user sessions of people who signed in through it. See [Manage MCP user sessions](manage-mcp-user-sessions.md)
+* **Need to revoke an end user’s MCP sessions?** The **Sessions** tab on each Identity Provider lists the MCP user sessions of end users who signed in through it. See [Manage MCP user sessions](manage-mcp-user-sessions.md)
 * **Need to limit MCP servers to an IdP group?** Turn on group lookup on an OIDC Identity Provider. See [Configure user group lookup](user-group-lookup.md)
 * **Need user access?** To let users sign in to Aembit Desktop through an Identity Provider, see [Configure Identity Provider user access](configure-user-access.md)
 * **Just exploring?** Keep reading to understand the concepts
@@ -83,7 +83,7 @@ To alleviate these inconsistencies, Aembit allows you to map your IdP’s SAML a
 
 During the SSO authentication process, when Aembit verifies the authentication response, if no user account exists for that user, Aembit initiates the automatic user creation process.
 
-Aembit requires an email address to uniquely identify users of your Aembit Tenant. Aembit looks for it in the NameID, `email`, `upn`, and `sub` claims, in that order. Sign-in to the Aembit Tenant UI fails when none of those claims holds an email address, even for an existing user. Sign-in through the MCP Identity Gateway never creates an Aembit Tenant user, and it works without an email address. When the token carries no email, Aembit identifies the user by another claim, such as `sub`. If it can, Aembit populates the first and last name of the users it automatically creates. If not, Aembit sets the first and last name to the user’s email address.
+Aembit requires an email address to uniquely identify users of your Aembit Tenant. Aembit looks for it in the NameID, `email`, `upn`, and `sub` claims, in that order. Sign-in to the Aembit Tenant UI fails when none of those claims holds an email address, even for an existing user. Sign-in through the MCP Identity Gateway never creates an Aembit Tenant user, and it works without an email address. When the token carries no email, Aembit identifies the end user by another claim, such as `sub`. If it can, Aembit populates the first and last name of the users it automatically creates. If not, Aembit sets the first and last name to the user’s email address.
 
 Aembit extracts user information from authentication response claims including email, name, and group membership. For technical details about specific claim requirements and attribute names, see [Configure automatic user creation](automatic-user-creation.md).
 
@@ -119,6 +119,6 @@ The following pages provide more information about working with Identity Provide
 * [Creating SAML 2.0 Identity Providers](create-idp-saml.md) - Set up SAML 2.0 SSO in your Aembit Tenant
 * [Creating OIDC 1.0 Identity Providers](create-idp-oidc.md) - Set up OIDC 1.0 SSO in your Aembit Tenant
 * [Automatic User Creation](automatic-user-creation.md) - Configure automatic user creation with Identity Providers
-* [Configure user group lookup](user-group-lookup.md) - Let Access Policies match the groups your users belong to in an OIDC Identity Provider
+* [Configure user group lookup](user-group-lookup.md) - Let Access Policies match the groups your end users belong to in an OIDC Identity Provider
 * [How to set up Okta SSO with your Aembit Tenant](okta/set-up-sso.md) - Set up Okta SSO with the Aembit integration from the Okta app catalog
 * [Configure Identity Provider user access](configure-user-access.md) - Let users sign in to Aembit Desktop through an Identity Provider

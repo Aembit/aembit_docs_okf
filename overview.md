@@ -3,7 +3,7 @@ type: reference
 title: "Aembit Docs"
 description: "Attest. Authenticate. Accelerate."
 resource: https://docs.aembit.io/
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Aembit Docs

@@ -5,7 +5,7 @@ description: "Investigate MCP and AI IAM failures end-to-end across Aembit's aut
 resource: https://docs.aembit.io/user-guide/troubleshooting/mcp-ai-iam/
 interface: web-ui
 tags: ["troubleshooting"]
-timestamp: 2026-11-03T15:14:28-05:00
+timestamp: 2026-12-14T08:41:48-08:00
 ---
 
 # Troubleshoot MCP and AI IAM access
@@ -32,7 +32,7 @@ Start with [MCP Access Exceptions](../audit-report/mcp/access-exceptions.md) to 
 
 1. In your Aembit Tenant, click **Reporting**, then select **Reporting ☰ MCP Access Exceptions**.
 2. Set **Timespan** to a period that covers the failure.
-3. If you know which user reported the failure, set **User**.
+3. If you know which end user reported the failure, set **User**.
 4. Hover over the value in **Exception Code** to see its message.
 
 ### MCP Access Activities
@@ -41,7 +41,7 @@ If MCP Access Exceptions shows no row for the failure, check [MCP Access Activit
 
 1. In your Aembit Tenant, click **Reporting**, then select **Reporting ☰ MCP Access Activities**.
 2. Set **Timespan** to a period that covers the failure.
-3. If you know which user reported the failure, set **User**.
+3. If you know which end user reported the failure, set **User**.
 
 ### Access Authorization Events
 
@@ -57,7 +57,7 @@ Use Access Authorization Events to confirm whether the request reached Aembit Cl
 Use Workload Events when Access Authorization Events show a successful authorization but the MCP client still received an error. See what the MCP Identity Gateway forwarded, modified, or rejected.
 
 1. Open [Workload Events](../audit-report/workload-events/overview.md) and filter by the same timespan and `Application Protocol = MCP`.
-2. If you know which user reported the failure, apply the **User (MCP App Protocol only)** filter. MCP Workload Events record user identity as `application.mcp.userId` for flows that involve a human identity.
+2. If you know which end user reported the failure, apply the **User (MCP App Protocol only)** filter. MCP Workload Events record end-user identity as `application.mcp.userId` for flows that involve a human identity.
 3. Narrow by matched Client Workload, Server Workload, or `mcpSessionId` to isolate a specific session.
 4. Look for [`mcp.response`](../audit-report/workload-events/overview.md#workload-response-events) events where `outcome.result` is `Error`. The `outcome.reason` field describes the failure source.
 
@@ -69,7 +69,7 @@ Use Workload Events when Access Authorization Events show a successful authoriza
 
 Use MCP Authorization Tracing when the static event record is ambiguous and you can reproduce the failure on demand.
 
-1. Ask the user to retry the failing operation.
+1. Ask the end user to retry the failing operation.
 2. Watch [MCP Authorization Tracing](../audit-report/mcp/authorization-tracing.md) for the resource URL, redirect URI, and Access Policy match outcome.
 
 ## Error condition matrix
@@ -82,7 +82,7 @@ The following matrix maps MCP failure modes to the event that surfaces them and 
 | Client Workload redirect URI mismatch              | `access.authorization` event, severity Info. A client that registers through DCR hits this earlier, as an `access.registration` event with `reason` `NoMatchingClientWorkload`. | `outcome.result` is `Unauthorized` and `clientWorkload.reason` is `NoClientWorkload`: the redirect URI in the request doesn’t match any registered Client Workload.                                                                                                                                                                                           | Verify the redirect URI on the Client Workload matches the MCP client’s callback URL exactly. See [Redirect URI mismatch](../deploy-install/mcp-authorization-server/troubleshooting-mcp-auth-server.md#redirect-uri-mismatch).                                                                                                                                                         |
 | Server Workload mismatch                           | `access.authorization` event, severity Info                                                                                                                                     | `outcome.result` is `Unauthorized` and `serverWorkload.reason` is `NoServerWorkload`: the resource URL in the request doesn’t match any registered Server Workload.                                                                                                                                                                                           | Verify the resource URL on the Server Workload matches the MCP server URL the client is trying to reach.                                                                                                                                                                                                                                                                                       |
 | Trust Provider attestation failure                 | `access.authorization` event, severity Error                                                                                                                                    | Trust Provider `result` is `Unauthorized` with a `reason` such as `MatchRuleFailed` or `InvalidSignature`.                                                                                                                                                                                                                                                    | Confirm the identity token’s claims match the Trust Provider match rules. See [Authorization failure](../audit-report/access-authorization-events.md#authorization-failure).                                                                                                                                                                                                            |
-| Credential Provider failure                        | `access.credential` event, severity Error                                                                                                                                       | Credential Provider `result` isn’t `Retrieved`. Common reasons include `Token expired` and upstream identity-provider errors.                                                                                                                                                                                                                                 | The expired-credential explanation in the event now describes which token expired and at which step. Re-authenticate the user or refresh the credential.                                                                                                                                                                                                                                       |
+| Credential Provider failure                        | `access.credential` event, severity Error                                                                                                                                       | Credential Provider `result` is not `Retrieved`. Common reasons include `Token expired` and upstream identity-provider errors.                                                                                                                                                                                                                                | The expired-credential explanation in the event now describes which token expired and at which step. Re-authenticate the end user or refresh the credential.                                                                                                                                                                                                                                   |
 | Enterprise-managed token exchange failure          | `access.credential` event, severity Error                                                                                                                                       | Credential Provider `result` is `Error` and `reason` is generic. The event doesn’t say which of the two token requests failed.                                                                                                                                                                                                                                | Work through [Enterprise-managed token exchange failures](#enterprise-managed-token-exchange-failures).                                                                                                                                                                                                                                                                                        |
 | No matching Client Workload                        | `access.discovery` event, severity Error                                                                                                                                        | Discovery enumerates the Client Workloads considered for the Gateway-to-Server Access Policy and indicates that none matched. When a Client Workload matched some of its identifiers but not all, the entry’s `reason`, `attribute`, `expectedValue`, and `actualValue` name the identifier that failed.                                                      | Verify the Client Workload identifying the Gateway is present in the Gateway-to-Server Access Policy.                                                                                                                                                                                                                                                                                          |
 | No matching Server Workload                        | `access.discovery` event, severity Error                                                                                                                                        | Discovery enumerates the Server Workloads considered and indicates that none matched the target MCP server. The entry’s `reason` says no Server Workload matched.                                                                                                                                                                                             | Verify the Server Workload for the target MCP server exists and the Gateway-to-Server Access Policy includes it.                                                                                                                                                                                                                                                                               |
@@ -99,13 +99,13 @@ The following matrix maps MCP failure modes to the event that surfaces them and 
 
 The [MCP Enterprise Managed Access Token](../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md) Credential Provider follows Enterprise-Managed Authorization and obtains a token in two requests. The first is an identity assertion request to the corporate identity provider. The second is an access token request to the MCP server’s authorization server. When either request fails, the `access.credential` event records result `Error` with a generic reason, so the following checklist is the diagnostic path.
 
-* **The `offline_access` scope is missing.** The OIDC Identity Provider’s **Identity Provider Scopes** field must include `offline_access`, or Aembit receives no refresh token for the user.
-* **The user hasn’t signed in since you added the scope.** Aembit captures the refresh token at sign-in. The user signs out of Aembit and signs in again through the Identity Provider.
+* **The `offline_access` scope is missing.** The OIDC Identity Provider’s **Identity Provider Scopes** field must include `offline_access`, or Aembit receives no refresh token for the end user.
+* **The end user has not signed in since you added the scope.** Aembit captures the refresh token at sign-in. The end user signs out of Aembit and signs in again through the Identity Provider.
 * **The identity provider refused the identity assertion request.** Check the application’s grant types, its Cross-app access settings, and the AI agent’s Resource Connection in the identity provider. [Prepare the Identity Provider for enterprise-managed access](../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md) describes each.
 * **The MCP server’s authorization server refused the access token request.** Confirm the Credential Provider’s **OIDC Issuer URL** matches the issuer the identity provider trusts for the server. Also confirm that the **Client ID** is the one the server issued for Aembit.
 * **The MCP server’s endpoints changed after Discover ran.** Endpoints are static after **Discover**. Open the Credential Provider, click **Discover** again, and save.
 
-After you fix the cause, the user sends a new request through the MCP Identity Gateway and the next `access.credential` event shows result `Retrieved`.
+After you fix the cause, the AI agent acting for the end user sends a new request through MCP Identity Gateway and the next `access.credential` event shows result `Retrieved`.
 
 ## Match events across surfaces
 
@@ -125,7 +125,7 @@ To match Access Authorization Events with Workload Events for the same activity,
 | **Connection ID**       | Workload Events (`meta.connectionId`)                                                                                           | A single TCP or HTTP connection through Agent Proxy or the MCP Identity Gateway. All request and response events for the same connection share a Connection ID.                                                                                                                                                                     |
 | **Correlation ID**      | MCP Workload Events (`meta.correlationId`)                                                                                      | A single MCP request from an MCP client. Every Workload Event the MCP Identity Gateway records for the request shares a Correlation ID, including the events for each MCP server the request reaches.                                                                                                                               |
 | **MCP Session ID**      | Workload Events (`application.mcp.mcpSessionId`)                                                                                | The MCP protocol session between an MCP client and the Gateway. Shared across requests and responses in the same session. Useful when an MCP client reconnects mid-session.                                                                                                                                                         |
-| **User identity**       | MCP Workload Events (`application.mcp.userId`)                                                                                  | The user identity associated with the event for MCP flows that involve a human identity, such as MCP Authorization Server flows. Use this with the **User (MCP App Protocol only)** filter to scope investigation to a single user.                                                                                                 |
+| **End-user identity**   | MCP Workload Events (`application.mcp.userId`)                                                                                  | The end-user identity associated with the event for MCP flows that involve a human identity, such as MCP Authorization Server flows. Use this with the **User (MCP App Protocol only)** filter to scope investigation to a single end user.                                                                                         |
 
 ### Trace a request with the authorization chain
 
@@ -177,7 +177,7 @@ Aembit still records the events; correlate them using the other identifiers in t
 
 ## Monitor for failures
 
-Once you know what MCP and AI IAM failures look like, you can monitor for them proactively instead of waiting for a user to report a problem. Forward Aembit events to any destination you already operate—a SIEM, an S3 bucket, or another log store—using [Log Streams](../administration/log-streams/overview.md).
+After you know what MCP and AI IAM failures look like, you can monitor for them proactively instead of waiting for an end user to report a problem. Forward Aembit events to any destination you already operate—a SIEM, an S3 bucket, or another log store—using [Log Streams](../administration/log-streams/overview.md).
 
 ### What to alert on
 
@@ -192,7 +192,7 @@ Once you know what MCP and AI IAM failures look like, you can monitor for them p
 
 ### Event volume
 
-On the single-server path, the MCP Identity Gateway emits two events per request. Fanout requests such as `tools/list` emit more events, and the count grows with the number of MCP servers the request fans out to. On `tools/list`, `resources/list`, and `prompts/list`, these include an `mcp.request` event for each of those MCP servers, and an `mcp.response` event for each one that fails or times out. A server the Gateway skips because it doesn’t support the method still gets its `mcp.request` event. Plan retention and alerting thresholds accordingly.
+On the single-server path, MCP Identity Gateway emits two events per request after its session with the MCP server opens. Fanout requests such as `tools/list` emit more events, and the count grows with the number of MCP servers the request fans out to. On `tools/list`, `resources/list`, and `prompts/list`, these include an `mcp.request` event for each of those MCP servers, and an `mcp.response` event for each one that fails or times out. A server the Gateway skips because it doesn’t support the method still gets its `mcp.request` event. When MCP Identity Gateway opens a session with an MCP server, it also emits an `mcp.request` and an `mcp.response` event for each handshake message it sends, such as `initialize`. Plan retention and alerting thresholds accordingly.
 
 ## Related pages
 

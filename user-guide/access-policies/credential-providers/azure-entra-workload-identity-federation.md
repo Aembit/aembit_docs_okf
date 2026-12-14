@@ -5,7 +5,7 @@ description: "This page describes the Azure Entra Workload Identity Federation (
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/azure-entra-workload-identity-federation/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Configure an Azure Entra WIF Credential Provider
@@ -116,7 +116,7 @@ In the Azure Entra Portal, create a new credential for your registered applicati
 
    Keep the Azure Entra Portal open to use it in the next section.
 
-## Complete the Credential Provider in the Aembit web UI
+## Complete the Credential Provider
 
 Go back to the Aembit web UI, and complete the **Credential Provider** page:
 

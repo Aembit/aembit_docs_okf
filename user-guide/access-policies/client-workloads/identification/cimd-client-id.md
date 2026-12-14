@@ -5,7 +5,7 @@ description: "How to identify MCP client workloads using a Client ID Metadata Do
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/cimd-client-id/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # CIMD Client ID
@@ -79,10 +79,10 @@ To configure a Client Workload using the CIMD Client ID identifier, follow these
 
 6. Under **MCP Authorization Configuration**, configure the **Enforce SSO** option:
 
-   | Setting          | Behavior                                                                              |
-   | ---------------- | ------------------------------------------------------------------------------------- |
-   | **On** (default) | Users must authenticate through a configured identity provider during the OAuth flow. |
-   | **Off**          | The OAuth flow completes without user authentication.                                 |
+   | Setting          | Behavior                                                                             |
+   | ---------------- | ------------------------------------------------------------------------------------ |
+   | **On** (default) | End users must sign in through a configured identity provider during the OAuth flow. |
+   | **Off**          | The OAuth flow completes with no end-user sign-in.                                   |
 
    When Enforce SSO is on, a multi-select dropdown appears listing the active SSO identity providers configured for your Aembit Tenant. By default, Aembit selects every listed identity provider. Deselect any that you do not want to appear on the MCP authentication page for this Client Workload. Keep at least one selected, or Aembit does not save the Client Workload.
 

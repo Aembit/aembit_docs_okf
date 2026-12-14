@@ -5,7 +5,7 @@ description: "This document provides a high-level conceptual overview of auditin
 resource: https://docs.aembit.io/user-guide/audit-report/
 interface: web-ui
 tags: ["audit-report"]
-timestamp: 2026-11-03T15:14:28-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Audit and report on Workload activity
@@ -66,7 +66,7 @@ Use the Global Policy Compliance view to review the compliance status of your Ae
 
 ## MCP reports
 
-The MCP reports cover MCP traffic through the MCP Identity Gateway. MCP Access Activities lists MCP requests with no error or exception code, grouped by user, MCP client, MCP server, method, and target. MCP Access Exceptions lists MCP requests that have an error or an exception code, grouped by user, MCP client, MCP server, method, target, and exception.
+The MCP reports cover MCP traffic through the MCP Identity Gateway. MCP Access Activities lists MCP requests with no error or exception code, grouped by end user, MCP client, MCP server, method, and target. MCP Access Exceptions lists MCP requests that have an error or an exception code, grouped by end user, MCP client, MCP server, method, target, and exception.
 
 MCP Authorization Tracing is a live view of inbound authorization requests at the MCP Identity Gateway. It surfaces the redirect URI, resource, matched Client Workload, and Access Policy outcome for each request as the Gateway receives it, without waiting for the standard event-pipeline delay. Use it to reproduce a failing MCP flow and watch what the Gateway sees in real time.
 

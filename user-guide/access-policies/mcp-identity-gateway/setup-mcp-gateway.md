@@ -5,7 +5,7 @@ description: "Configure your Aembit Tenant for the managed MCP Identity Gateway.
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/setup-mcp-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Set up MCP Identity Gateway
@@ -22,7 +22,7 @@ Before you begin, ensure you have:
 
 * An Aembit Tenant with administrator access
 * A provisioned MCP Identity Gateway endpoint for your Aembit Tenant (`https://<tenant-id>.mcpgateway.aembit.io`). If you do not have one yet, contact your Aembit representative.
-* An identity provider (Okta, Google, Microsoft Entra ID, or similar) for user authentication
+* An identity provider (Okta, Google, Microsoft Entra ID, or similar) for end-user authentication
 * The OAuth redirect URLs of the MCP clients (AI agents) you plan to connect
 * The hostname and OAuth or API key configuration for each MCP server you plan to proxy
 
@@ -68,16 +68,16 @@ An IdP that does not allow the custom-domain URL rejects the redirect, and sign-
 
 ## Configure an Identity Provider
 
-Connect Aembit to your enterprise Identity Provider (IdP) to authenticate the humans behind MCP clients.
+Connect Aembit to your enterprise Identity Provider (IdP) to authenticate the end users behind MCP clients.
 
 Unlike typical Aembit workload-to-workload scenarios, MCP requests involve two identities:
 
 * **MCP client identity** (workload) - The AI agent or application making the request, identified by its redirect URL.
-* **User identity** (human) - The person using the AI agent, identified by claims from your IdP (such as email address).
+* **End-user identity** (human) - The end user the AI agent acts for, identified by claims from your IdP (such as email address).
 
-MCP Identity Gateway needs both: it validates *which* MCP client is connecting and *who* is using it. An MCP User-Based or Enterprise Managed Access Token Credential Provider then ties each user’s MCP server access to their own authorization.
+MCP Identity Gateway needs both: it validates *which* MCP client is connecting and *who* is using it. An MCP User-Based or Enterprise Managed Access Token Credential Provider then ties each end user’s MCP server access to their own authorization.
 
-In this model, you configure identity once at the Aembit Tenant level. Many users can share the same set of Access Policies, while per-user credentials from an MCP User-Based or Enterprise Managed Access Token Credential Provider isolate their individual access.
+In this model, you configure identity once at the Aembit Tenant level. Many end users can share the same set of Access Policies. Each end user’s credentials from an MCP User-Based or Enterprise Managed Access Token Credential Provider isolate their individual access.
 
 In your Aembit Tenant, go to **Administration -> Identity Providers** and configure your IdP using [OIDC](../../administration/identity-providers/create-idp-oidc.md) or [SAML](../../administration/identity-providers/create-idp-saml.md). The MCP Enterprise Managed Access Token Credential Provider requires an OIDC Identity Provider with the `offline_access` scope. See [Prepare the Identity Provider for enterprise-managed access](../credential-providers/mcp-enterprise-managed-access-token-idp.md).
 
@@ -91,7 +91,7 @@ MCP Identity Gateway requires **two Access Policies** to function: one for the c
 
 ![Two Access Policies required for the MCP Identity Gateway: client-to-Gateway and Gateway-to-server](https://docs.aembit.io/d2/docs/user-guide/access-policies/mcp-identity-gateway/setup-mcp-gateway-0.svg)
 
-The first Access Policy governs which MCP clients and users can connect to MCP Identity Gateway. For step-by-step instructions on using the Access Policy Builder interface, see [Create an Access Policy](../create-access-policy.md).
+The first Access Policy governs which MCP clients and end users can connect to MCP Identity Gateway. For step-by-step instructions on using the Access Policy Builder interface, see [Create an Access Policy](../create-access-policy.md).
 
 ### Name the Access Policy
 
@@ -108,11 +108,11 @@ Create a Client Workload that represents the MCP client connecting to MCP Identi
 
 3. Configure the Client Workload with the following settings:
 
-   | Field                 | Value                                                                                                                                                        |
-   | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-   | Name                  | A name your users recognize as their MCP client (for example, `Claude MCP Client`). The **AI Access Authorized** page shows it to users after **Return to**. |
-   | Client Identification | Select **Redirect URL**                                                                                                                                      |
-   | Value                 | The MCP client’s OAuth callback URL (for example, `https://claude.ai/api/mcp/auth_callback`)                                                                 |
+   | Field                 | Value                                                                                                                                                                |
+   | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | Name                  | A name your end users recognize as their MCP client (for example, `Claude MCP Client`). The **AI Access Authorized** page shows it to end users after **Return to**. |
+   | Client Identification | Select **Redirect URL**                                                                                                                                              |
+   | Value                 | The MCP client’s OAuth callback URL (for example, `https://claude.ai/api/mcp/auth_callback`)                                                                         |
 
 4. Click **Save**.
 
@@ -147,7 +147,7 @@ See [Server Workloads](../server-workloads/overview.md) for additional configura
 
 ### Trust Provider
 
-Create a Trust Provider that validates user tokens from your enterprise IdP.
+Create a Trust Provider that validates end-user tokens from your enterprise IdP.
 
 1. In the **Trust Provider** card in the right panel, click **+ Configure**.
 
@@ -155,22 +155,34 @@ Create a Trust Provider that validates user tokens from your enterprise IdP.
 
 3. Configure the Trust Provider with the following settings:
 
-   | Field              | Value                                                                    |
-   | ------------------ | ------------------------------------------------------------------------ |
-   | Name               | A descriptive name (for example, `Okta User Tokens`)                     |
-   | Trust Provider     | Select **OIDC ID Token**                                                 |
-   | OIDC Discovery URL | Your IdP’s discovery endpoint (for example, `https://your-org.okta.com`) |
-   | Match Rules        | Configure issuer validation                                              |
+   | Field          | Value                                                            |
+   | -------------- | ---------------------------------------------------------------- |
+   | Name           | A descriptive name (for example, `Okta User Tokens`)             |
+   | Trust Provider | Select **OIDC ID Token**                                         |
+   | OIDC Endpoint  | Your IdP’s issuer URL (for example, `https://your-org.okta.com`) |
+   | Match Rules    | Configure issuer validation                                      |
 
 4. Configure **Match Rules** to validate identity token claims:
 
-   * **Issuer (`iss`)** - Your IdP’s URL (for example, `https://your-org.okta.com`). This must match the OIDC Discovery URL.
+   * **Issuer (`iss`)** - Your IdP’s issuer URL (for example, `https://your-org.okta.com`). Use the same URL as the OIDC Endpoint.
    * **Audience (`aud`)** - (Optional) The intended recipient identifier.
    * **Subject (`sub`)** - (Optional) User identifier pattern to match.
 
 5. Click **Save**.
 
-Find your IdP’s OIDC discovery URL in your identity provider’s administrator console. Enter only the base URL (for example, `https://your-org.okta.com`). Aembit automatically appends `/.well-known/openid-configuration` to discover the provider’s configuration. See [Trust Providers](../trust-providers/overview.md) for additional configuration options.
+Find your IdP’s issuer URL in your identity provider’s administrator console. Enter the issuer URL without `/.well-known/openid-configuration` (for example, `https://your-org.okta.com`). Aembit automatically appends `/.well-known/openid-configuration` to discover the provider’s configuration. See [Trust Providers](../trust-providers/overview.md) for additional configuration options.
+
+> **Okta custom authorization servers**
+>
+> Okta issues ID tokens from its org authorization server, at `https://your-org.okta.com`, and from each custom authorization server, at `https://your-org.okta.com/oauth2/<server-id>`. Each authorization server is a separate issuer with its own signing keys. A claim you add to a custom authorization server appears only in the tokens that server issues.
+>
+> If a dynamic claim in the Credential Provider reads a claim you added to a custom authorization server, enter that server’s URL, such as `https://your-org.okta.com/oauth2/default`, in all three places:
+>
+> * The **Identity Provider Base URL** of the Identity Provider in your Aembit Tenant.
+> * The **OIDC Endpoint** of this Trust Provider.
+> * The **Issuer (`iss`)** match rule of this Trust Provider.
+>
+> In Okta, set the claim’s **Include in token type** to **ID Token** and **Always**. Make sure a policy on the custom authorization server covers the Okta app your Identity Provider signs in with. Use an OIDC app you create in Okta, because the Aembit integration in the Okta app catalog works only with the org authorization server. Okta offers custom authorization servers through its API Access Management product, and Integrator Free Plan organizations include a `default` custom authorization server. See [Authorization servers](https://developer.okta.com/docs/concepts/auth-servers/) and [Customize tokens returned from Okta](https://developer.okta.com/docs/guides/customize-tokens-returned-from-okta/main/) in the Okta documentation.
 
 ### Credential Provider
 
@@ -198,13 +210,13 @@ Create a Credential Provider that issues tokens for MCP clients to authenticate 
 
 > **Choosing a user identifier claim**
 >
-> Replace `<user-claim>` with a claim from your IdP that uniquely identifies users (for example, `email`, `sub`, or `preferred_username`). The exact claim name depends on your Identity Provider. Check your IdP’s token documentation to find available claims.
+> Replace `<user-claim>` with a claim from your IdP that uniquely identifies end users (for example, `email`, `sub`, or `preferred_username`). The exact claim name depends on your Identity Provider. Check your IdP’s token documentation to find available claims.
 >
 > If your Identity Provider uses SAML, set **Subject** to `${saml.response.subject.nameId}` instead. See [SAML assertion claims](../credential-providers/advanced-options/dynamic-claims.md#saml-assertion-claims).
 >
-> Unlike typical workload-to-workload scenarios, MCP traffic involves a human user. This dynamic claim identifies *who* is using the AI agent, enabling per-user access control. See [User identity in MCP traffic](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md#user-identity-in-mcp-traffic) for details, or [Dynamic Claims](../credential-providers/advanced-options/dynamic-claims.md) for the full syntax reference.
+> Unlike typical workload-to-workload scenarios, MCP traffic involves an end user. This dynamic claim identifies *who* is using the AI agent, enabling access control for each end user. See [End-user identity in MCP traffic](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md#end-user-identity-in-mcp-traffic) for details, or [Dynamic Claims](../credential-providers/advanced-options/dynamic-claims.md) for the full syntax reference.
 
-The token contains the authenticated user’s identity (for example, an email claim) and targets **only** MCP Identity Gateway. See [Credential Providers](../credential-providers/overview.md) for additional configuration options.
+The token contains the authenticated end user’s identity (for example, an email claim) and targets **only** MCP Identity Gateway. See [Credential Providers](../credential-providers/overview.md) for additional configuration options.
 
 ### Save the Access Policy
 
@@ -215,9 +227,9 @@ The token contains the authenticated user’s identity (for example, an email cl
 
 The second Access Policy governs MCP Identity Gateway’s access to each MCP server.
 
-> **Per-user access control**
+> **Access control for each end user**
 >
-> In this Access Policy, the **Client Workload** is MCP Identity Gateway itself, not individual users. The MCP User-Based Access Token and MCP Enterprise Managed Access Token Credential Providers enforce per-user access. With MCP User-Based Access Token, each user completes an OAuth authorization flow once per MCP server, and Aembit stores their tokens individually. With MCP Enterprise Managed Access Token, Aembit exchanges each user’s SSO identity for the MCP server token, and no user sees a consent prompt. An API Key Credential Provider shares one key across every user, so it does not enforce per-user access. Optional Access Conditions can add Time or GeoIP restrictions.
+> In this Access Policy, the **Client Workload** is MCP Identity Gateway itself, not individual end users. The MCP User-Based Access Token and MCP Enterprise Managed Access Token Credential Providers enforce access for each end user. With MCP User-Based Access Token, each end user completes an OAuth authorization flow once per MCP server, and Aembit stores their tokens individually. With MCP Enterprise Managed Access Token, Aembit exchanges each end user’s SSO identity for the MCP server token, and no end user sees a consent prompt. An API Key Credential Provider shares one key across every end user, so it does not enforce access for each end user. Optional Access Conditions can add Time or GeoIP restrictions.
 
 ### Name the Access Policy
 
@@ -248,7 +260,7 @@ MCP Identity Gateway acts as the client when accessing MCP servers. See [Client 
 
 > **Limit an MCP server to a group**
 >
-> To apply this Access Policy only to members of a group in your OIDC Identity Provider, add a [User Group](../client-workloads/identification/user-group.md) identifier to this Client Workload. Another Access Policy that reaches the same MCP server without a User Group identifier still applies to every user.
+> To apply this Access Policy only to members of a group in your OIDC Identity Provider, add a [User Group](../client-workloads/identification/user-group.md) identifier to this Client Workload. Another Access Policy that reaches the same MCP server without a User Group identifier still applies to every end user.
 
 ### Server Workload
 
@@ -288,16 +300,16 @@ Create a Trust Provider that validates Aembit-issued tokens.
 
 3. Configure the Trust Provider with the following settings:
 
-   | Field              | Value                                                                        |
-   | ------------------ | ---------------------------------------------------------------------------- |
-   | Name               | A descriptive name (for example, `Aembit MCP Tokens`)                        |
-   | Trust Provider     | Select **OIDC ID Token**                                                     |
-   | OIDC Discovery URL | Your Aembit Tenant’s base URL (for example, `https://<tenant-id>.aembit.io`) |
+   | Field          | Value                                                                        |
+   | -------------- | ---------------------------------------------------------------------------- |
+   | Name           | A descriptive name (for example, `Aembit MCP Tokens`)                        |
+   | Trust Provider | Select **OIDC ID Token**                                                     |
+   | OIDC Endpoint  | Your Aembit Tenant’s base URL (for example, `https://<tenant-id>.aembit.io`) |
 
 4. Configure **Match Rules** to validate Aembit-issued tokens:
 
    * **Audience (`aud`)** - MCP Identity Gateway’s identifier (for example, `gateway`).
-   * **Issuer (`iss`)** - (Optional) Your Aembit Tenant URL (for example, `https://<tenant-id>.aembit.io`). If you configure this, this must match the OIDC Discovery URL.
+   * **Issuer (`iss`)** - (Optional) Your Aembit Tenant URL (for example, `https://<tenant-id>.aembit.io`). If you configure this, this must match the OIDC Endpoint.
 
 5. Click **Save**.
 
@@ -305,18 +317,18 @@ See [Trust Providers](../trust-providers/overview.md) for additional configurati
 
 ### Credential Provider
 
-Create a Credential Provider that retrieves credentials for the MCP server. An MCP server that accepts only a static API key, such as the self-hosted [CrowdStrike Falcon MCP server](../../deploy-install/mcp-identity-gateway/supported-servers/crowdstrike.md), uses an [API Key](../credential-providers/api-key.md) Credential Provider. Its Server Workload sets **Authentication Method** to **API Key** and **Authentication Scheme** to **Header**. Every user shares that one key, so the Credential Provider does not enforce per-user access. For an MCP server that uses OAuth, MCP Identity Gateway supports the following Credential Provider types for this Access Policy, depending on how the MCP server issues credentials.
+Create a Credential Provider that retrieves credentials for the MCP server. An MCP server that accepts only a static API key, such as the self-hosted [CrowdStrike Falcon MCP server](../../deploy-install/mcp-identity-gateway/supported-servers/crowdstrike.md), uses an [API Key](../credential-providers/api-key.md) Credential Provider. Its Server Workload sets **Authentication Method** to **API Key** and **Authentication Scheme** to **Header**. Every end user shares that one key, so the Credential Provider does not enforce access for each end user. For an MCP server that uses OAuth, MCP Identity Gateway supports the following Credential Provider types for this Access Policy, depending on how the MCP server issues credentials.
 
 #### Choosing a credential type
 
 |                        | MCP User-Based Access Token                                                                     | MCP Enterprise Managed Access Token                                                                                                                               | OAuth 2.0 Authorization Code                                                        |
 | ---------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **Token storage**      | Per user. Aembit stores and refreshes each user’s tokens individually.                          | Per user. Aembit stores each user’s SSO identity at sign-in and caches the exchanged MCP server token for up to five minutes.                                     | Per Credential Provider. One set of tokens, shared across all users.                |
-| **Authorization flow** | Each user authorizes each MCP server themselves when they sign in to MCP Identity Gateway.      | None for the user. The corporate identity provider authorizes the exchange, and no consent prompt appears.                                                        | An administrator clicks **Authorize** in the Aembit UI during setup.                |
-| **Best for**           | SaaS MCP servers that issue credentials scoped to individual users (most common).               | MCP servers that support Enterprise-Managed Authorization, with an OIDC Identity Provider that supports token exchange. Okta is the only one Aembit has verified. | MCP servers that accept a shared service account or administrator-authorized token. |
+| **Token storage**      | Per end user. Aembit stores and refreshes each end user’s tokens individually.                  | Per end user. Aembit stores each end user’s SSO identity at sign-in and caches the exchanged MCP server token for up to five minutes.                             | Per Credential Provider. One set of tokens, shared across all end users.            |
+| **Authorization flow** | Each end user authorizes each MCP server themselves when they sign in to MCP Identity Gateway.  | None for the end user. The corporate identity provider authorizes the exchange, and no consent prompt appears.                                                    | An administrator clicks **Authorize** in the Aembit UI during setup.                |
+| **Best for**           | SaaS MCP servers that issue credentials scoped to individual end users (most common).           | MCP servers that support Enterprise-Managed Authorization, with an OIDC Identity Provider that supports token exchange. Okta is the only one Aembit has verified. | MCP servers that accept a shared service account or administrator-authorized token. |
 | **Discovery**          | **MCP Server URL** field with **Discover** auto-populates OAuth endpoints from server metadata. | **MCP Server URL** field with **Discover** fills the OAuth endpoints and the Client ID from server metadata.                                                      | **OAuth URL** field with **URL Discovery** auto-populates endpoints.                |
 
-Most SaaS MCP servers require per-user credentials. Use **MCP User-Based Access Token** unless the MCP server explicitly accepts shared credentials. When the MCP server and your OIDC Identity Provider both support Enterprise-Managed Authorization, use **MCP Enterprise Managed Access Token** instead, so users never see a consent prompt.
+Most SaaS MCP servers require separate credentials for each end user. Use **MCP User-Based Access Token** unless the MCP server explicitly accepts shared credentials. When the MCP server and your OIDC Identity Provider both support Enterprise-Managed Authorization, use **MCP Enterprise Managed Access Token** instead, so end users never see a consent prompt.
 
 > **Where to find OAuth client settings**
 >
@@ -356,9 +368,9 @@ Most SaaS MCP servers require per-user credentials. Use **MCP User-Based Access 
 
   6. Click **Save**.
 
-  > **Per-user authorization**
+  > **End-user authorization**
   >
-  > Unlike the OAuth 2.0 Authorization Code Credential Provider, this type does not require an administrator to click **Authorize** during setup. Instead, each user authorizes the MCP server themselves when they sign in to MCP Identity Gateway. Aembit stores and refreshes each user’s tokens individually. See [User authorization flow](#user-authorization-flow).
+  > Unlike the OAuth 2.0 Authorization Code Credential Provider, this type does not require an administrator to click **Authorize** during setup. Instead, each end user authorizes the MCP server themselves when they sign in to MCP Identity Gateway. Aembit stores and refreshes each end user’s tokens individually. See [End-user authorization flow](#end-user-authorization-flow).
 
 * MCP Enterprise Managed Access Token
 
@@ -389,7 +401,7 @@ Most SaaS MCP servers require per-user credentials. Use **MCP User-Based Access 
      | Scopes                         | Required scopes, which **Discover** might fill                                                                                                                  |
      | Introspection URL              | (Optional) The MCP server’s token introspection endpoint                                                                                                        |
      | Identity Assertion Issuer Mode | Leave at the default, **Corporate Identity Provider**                                                                                                           |
-     | Corporate Identity Provider    | Select the OIDC Identity Provider your users sign in to Aembit through                                                                                          |
+     | Corporate Identity Provider    | Select the OIDC Identity Provider your end users sign in to Aembit through                                                                                      |
 
   6. If your Corporate Identity Provider is Okta, remove the `email` and `offline_access` scopes from this Credential Provider’s **Scopes** field.
 
@@ -399,9 +411,9 @@ Most SaaS MCP servers require per-user credentials. Use **MCP User-Based Access 
 
   8. Complete [Register the AI agent in Okta](../credential-providers/mcp-enterprise-managed-access-token-idp.md#register-the-ai-agent-in-okta) with the Credential Provider’s **Client ID**.
 
-  > **Per-user authorization without a consent prompt**
+  > **End-user authorization without a consent prompt**
   >
-  > Unlike MCP User-Based Access Token, this type shows no consent prompt to the user. Aembit exchanges the user’s SSO identity for the MCP server token when the user first sends a request through MCP Identity Gateway. Users who signed in to Aembit before you added the `offline_access` scope must sign out and sign in again. See [Configure MCP Enterprise Managed Access Token](../credential-providers/mcp-enterprise-managed-access-token.md) for the full field reference.
+  > Unlike MCP User-Based Access Token, this type shows no consent prompt to the end user. Aembit exchanges the end user’s SSO identity for the MCP server token when the end user first sends a request through MCP Identity Gateway. End users who signed in to Aembit before you added the `offline_access` scope must sign out and sign in again. See [Configure MCP Enterprise Managed Access Token](../credential-providers/mcp-enterprise-managed-access-token.md) for the full field reference.
 
 * OAuth 2.0 Authorization Code
 
@@ -424,18 +436,18 @@ Most SaaS MCP servers require per-user credentials. Use **MCP User-Based Access 
      | Client Secret     | The OAuth client secret, if required                                                                                                                              |
      | Scopes            | Required scopes (for example, `read:all offline_access`)                                                                                                          |
      | OAuth URL         | The base URL of the OAuth endpoints (for example, `https://mcp.example.com/oauth`). Click **URL Discovery** to auto-populate the Authorization URL and Token URL. |
-     | Authorization URL | The endpoint where the user authenticates and grants consent (auto-populated by URL Discovery if available)                                                       |
+     | Authorization URL | The endpoint where an administrator authenticates and grants consent (auto-populated by URL Discovery if available)                                               |
      | Token URL         | The endpoint that exchanges authorization codes for access tokens (auto-populated by URL Discovery if available)                                                  |
      | PKCE Required     | Enable if the MCP server requires Proof Key for Code Exchange (PKCE)                                                                                              |
      | Lifetime          | The expected lifetime of the authorization (for example, `1 year`)                                                                                                |
 
   5. Click **Save**.
 
-  6. After saving, click **Authorize** to complete the OAuth flow. An administrator must authenticate with the MCP server and grant access. All users who access this MCP server through MCP Identity Gateway share the resulting tokens.
+  6. After saving, click **Authorize** to complete the OAuth flow. An administrator must authenticate with the MCP server and grant access. All end users who access this MCP server through MCP Identity Gateway share the resulting tokens.
 
   > **Shared authorization**
   >
-  > With this credential type, an administrator completes the OAuth flow once during setup. All users who access this MCP server through MCP Identity Gateway share the same credentials. If the authorization expires, an administrator must re-authorize in the Aembit UI.
+  > With this credential type, an administrator completes the OAuth flow once during setup. All end users who access this MCP server through MCP Identity Gateway share the same credentials. If the authorization expires, an administrator must re-authorize in the Aembit UI.
 
 > **OAuth endpoint sources**
 >
@@ -456,11 +468,11 @@ Use Access Conditions to add contextual restrictions to the Access Policy. MCP I
 
 To add Access Conditions, click **+ Configure** in the **Access Conditions** card in the right panel. Then configure each condition. See [Access Conditions](../access-conditions/overview.md) for available condition types and configuration options.
 
-> **Per-user access**
+> **Access for each end user**
 >
-> Access Conditions are optional. Without them, any authenticated user routed through MCP Identity Gateway can access the MCP server.
+> Access Conditions are optional. Without them, any authenticated end user routed through MCP Identity Gateway can access the MCP server.
 >
-> With an MCP User-Based or Enterprise Managed Access Token Credential Provider, each user has their own credentials. When MCP Identity Gateway acts on behalf of that user, it retrieves that user’s specific credentials.
+> With an MCP User-Based or Enterprise Managed Access Token Credential Provider, each end user has their own credentials. When MCP Identity Gateway acts on behalf of that end user, it retrieves that end user’s specific credentials.
 
 ### Content Security Optional
 
@@ -477,21 +489,21 @@ For how inspection works in MCP Identity Gateway’s request path, see [Content 
 
 When MCP Identity Gateway connects to the Aembit control plane, it automatically discovers which MCP servers are available based on the Access Policies that apply to it. This policy-driven discovery means you can add or remove MCP servers by updating your Aembit configuration without modifying MCP Identity Gateway itself.
 
-### User authorization flow
+### End-user authorization flow
 
-With MCP User-Based Access Token, each user authorizes each MCP server themselves:
+With MCP User-Based Access Token, each end user authorizes each MCP server themselves:
 
-1. A user’s MCP client signs in to MCP Identity Gateway, and the user signs in with your Identity Provider.
-2. Aembit shows the **AI Access Authorized** page in the user’s browser, listing the MCP servers the user can use.
-3. The user clicks **Authorize** on an MCP server’s row, then signs in to the MCP server and approves access.
-4. Aembit stores the resulting tokens for that user and MCP server, and the row shows **Ready**.
-5. To finish signing in and go back to their MCP client, the user clicks **Return to**.
+1. An end user’s MCP client signs in to MCP Identity Gateway, and the end user signs in with your Identity Provider.
+2. Aembit shows the **AI Access Authorized** page in the end user’s browser, listing the MCP servers the end user can use.
+3. The end user clicks **Authorize** on an MCP server’s row, then signs in to the MCP server and approves access.
+4. Aembit stores the resulting tokens for that end user and MCP server, and the row shows **Ready**.
+5. To finish signing in and go back to their MCP client, the end user clicks **Return to**.
 
-Until the user authorizes an MCP server, their tool calls to it fail. Aembit refreshes the stored tokens when the MCP server’s authorization server issues a refresh token. For what end users see on the page, what each status means, and when Aembit skips the page, see [End-user sign-in and MCP server authorization](end-user-sign-in.md).
+Until the end user authorizes an MCP server, their tool calls to it fail. Aembit refreshes the stored tokens when the MCP server’s authorization server issues a refresh token. For what end users see on the page, what each status means, and when Aembit skips the page, see [End-user sign-in and MCP server authorization](end-user-sign-in.md).
 
-An application that uses [embedded user authorization](embedded-user-authorization.md) collects the person’s consent during its own flow, before its first request for that person through MCP Identity Gateway.
+An application that uses [embedded user authorization](embedded-user-authorization.md) collects the end user’s consent during its own flow, before its first request for that end user through MCP Identity Gateway.
 
-This consent flow applies to MCP User-Based Access Token. With [MCP Enterprise Managed Access Token](../credential-providers/about-mcp-enterprise-managed-access-token.md) no consent flow runs, because Aembit exchanges the user’s SSO identity for the token.
+This consent flow applies to MCP User-Based Access Token. With [MCP Enterprise Managed Access Token](../credential-providers/about-mcp-enterprise-managed-access-token.md) no consent flow runs, because Aembit exchanges the end user’s SSO identity for the token.
 
 ## Verify the connection
 
@@ -511,7 +523,7 @@ After configuration is complete, verify the end-to-end flow:
 
    Expected: TLS handshake succeeds (you get an HTTP response, possibly an error because this is not a valid MCP request). If this fails, check DNS resolution and confirm with your Aembit representative that the MCP Identity Gateway endpoint is active.
 
-2. Confirm the user can authenticate via the IdP and that MCP Identity Gateway receives a valid token. Use your MCP client to initiate a connection. The user signs in with your Identity Provider in their browser. When a Gateway-to-Server Access Policy uses MCP User-Based Access Token, Aembit then shows the **AI Access Authorized** page. There, the user clicks **Authorize** for each MCP server they want and approves access. To finish signing in, the user then clicks **Return to**. See [End-user sign-in and MCP server authorization](end-user-sign-in.md).
+2. Confirm the end user can authenticate via the IdP and that MCP Identity Gateway receives a valid token. Use your MCP client to initiate a connection. The end user signs in with your Identity Provider in their browser. When a Gateway-to-Server Access Policy uses MCP User-Based Access Token, Aembit then shows the **AI Access Authorized** page. There, the end user clicks **Authorize** for each MCP server they want and approves access. To finish signing in, the end user then clicks **Return to**. See [End-user sign-in and MCP server authorization](end-user-sign-in.md).
 
    If this fails, check the Trust Provider configuration in Aembit and verify the IdP endpoints are correct.
 
@@ -530,7 +542,7 @@ After configuration is complete, verify the end-to-end flow:
 
 MCP Identity Gateway uses Aembit’s existing authorization capabilities behind the scenes to:
 
-* Authenticate users via your configured Identity Provider (IdP),
+* Authenticate end users via your configured Identity Provider (IdP),
 * Evaluate Aembit Access Policies, and
 * Orchestrate OAuth 2.0 Authorization Code (3LO) flows to MCP servers.
 
@@ -550,7 +562,7 @@ To use MCP Identity Gateway, you only configure:
 
 * One **Credential Provider** for each MCP server:
 
-  * [MCP User-Based Access Token](../credential-providers/mcp-user-based-access-token.md) when the server requires per-user OAuth credentials
+  * [MCP User-Based Access Token](../credential-providers/mcp-user-based-access-token.md) when the server requires separate OAuth credentials for each end user
   * [MCP Enterprise Managed Access Token](../credential-providers/mcp-enterprise-managed-access-token.md) when the server and your OIDC Identity Provider support Enterprise-Managed Authorization
   * [OAuth 2.0 Authorization Code](../credential-providers/oauth-authorization-code.md) for shared credentials
   * [API Key](../credential-providers/api-key.md) when the server accepts only a static API key, such as the [CrowdStrike Falcon MCP server](../../deploy-install/mcp-identity-gateway/supported-servers/crowdstrike.md)
@@ -560,14 +572,14 @@ Follow the “Set up the MCP Authorization Server” steps only when you are exp
 ## Example end-to-end scenario
 
 1. An administrator configures MCP Identity Gateway and Access Policies in Aembit
-2. A user opens an AI agent (such as Claude), which connects through MCP Identity Gateway
-3. The user queries an MCP server through the AI agent
-4. An auditor reviews logs to see which user and AI agent accessed which MCP server and when
+2. An end user opens an AI agent (such as Claude), which connects through MCP Identity Gateway
+3. The end user queries an MCP server through the AI agent
+4. An auditor reviews logs to see which end user and AI agent accessed which MCP server and when
 
 ## Next steps
 
 * [Connect Microsoft Copilot Studio](../../deploy-install/mcp-identity-gateway/connect-copilot-studio.md) - Connect Copilot Studio agents to your MCP servers through MCP Identity Gateway
 * [MCP Identity Gateway reference](../../deploy-install/mcp-identity-gateway/reference-mcp-gateway.md) - Token formats, proxied MCP methods, session management, connectivity, and workload events
-* [Client Workload identification in MCP Identity Gateway](client-workload-identification.md) - How MCP Identity Gateway identifies users in multi-user deployments
-* [Embedded user authorization](embedded-user-authorization.md) - Let your own application sign people in and authorize MCP servers with no Aembit pages
+* [Client Workload identification in MCP Identity Gateway](client-workload-identification.md) - How MCP Identity Gateway identifies end users in multi-user deployments
+* [Embedded user authorization](embedded-user-authorization.md) - Let your own application sign end users in and authorize MCP servers with no Aembit pages
 * [Audit and report on Workload activity](../../audit-report/overview.md) - Review MCP request and response events for your Aembit Tenant

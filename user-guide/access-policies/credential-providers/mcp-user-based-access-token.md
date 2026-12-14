@@ -1,18 +1,18 @@
 ---
 type: how-to
 title: "Configure MCP User-Based Access Token Credential Provider"
-description: "How to create and use an MCP User-Based Access Token Credential Provider for user-scoped OAuth credentials with MCP servers"
+description: "How to create and use an MCP User-Based Access Token Credential Provider for OAuth credentials scoped to each end user with MCP servers"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-user-based-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Configure MCP User-Based Access Token Credential Provider
 
-The MCP User-Based Access Token Credential Provider retrieves and manages OAuth 2.0 credentials on a per-user basis for [Model Context Protocol (MCP)](../../deploy-install/about-mcp.md) server access. The standard [OAuth 2.0 Authorization Code](oauth-authorization-code.md) Credential Provider stores tokens for the Aembit administrator who authorizes the integration. This type stores tokens for each end user who authenticates through the MCP authorization flow.
+The MCP User-Based Access Token Credential Provider retrieves and manages each end user’s OAuth 2.0 credentials for [Model Context Protocol (MCP)](../../deploy-install/about-mcp.md) server access. The standard [OAuth 2.0 Authorization Code](oauth-authorization-code.md) Credential Provider stores tokens for the Aembit administrator who authorizes the integration. This type stores tokens for each end user who authenticates through the MCP authorization flow.
 
-Use this Credential Provider with the MCP Identity Gateway, where multiple users access MCP servers through a shared MCP Identity Gateway. Each user completes their own OAuth consent flow, and Aembit stores and rotates their tokens individually.
+Use this Credential Provider with the MCP Identity Gateway, where multiple end users access MCP servers through a shared MCP Identity Gateway. Each end user completes their own OAuth consent flow, and Aembit stores and rotates their tokens individually.
 
 For background on how this type works and when to use it, see [About MCP User-Based Access Tokens](about-mcp-user-based-access-token.md).
 
@@ -48,7 +48,7 @@ To create an MCP User-Based Access Token Credential Provider, follow these steps
 
    * **Resource** - (Optional) The resource parameter for the token request, required only if the MCP server cannot use the auto-generated value. Some providers, such as Microsoft, require this field.
 
-   * **Authorization URL** - The endpoint where the user authenticates and grants consent. Auto-populated by **Discover** if the MCP server supports metadata discovery.
+   * **Authorization URL** - The endpoint where the end user authenticates and grants consent. Auto-populated by **Discover** if the MCP server supports metadata discovery.
 
    * **Token URL** - The endpoint that exchanges authorization codes for access tokens. Auto-populated by **Discover**.
 
@@ -80,7 +80,7 @@ To create an MCP User-Based Access Token Credential Provider, follow these steps
 
 * [About MCP User-Based Access Tokens](about-mcp-user-based-access-token.md) - How this Credential Provider works and when to use it
 * [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure Gateway-to-Server Access Policies that use this Credential Provider
-* [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md) - How the MCP Identity Gateway uses per-user credentials
-* [Revoke an MCP server authorization](../mcp-identity-gateway/end-user-sign-in.md#revoke) - How a user revokes their authorization for an MCP server
+* [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md) - How the MCP Identity Gateway uses each end user’s credentials
+* [Revoke an MCP server authorization](../mcp-identity-gateway/end-user-sign-in.md#revoke) - How an end user revokes their authorization for an MCP server
 * [OAuth 2.0 Authorization Code](oauth-authorization-code.md) - The standard OAuth flow for administrator-authorized credentials
 * [Credential Providers overview](overview.md) - All available Credential Provider types

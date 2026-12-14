@@ -5,7 +5,7 @@ description: "Retrieve credentials from a Kubernetes pod using the Edge SDK and 
 resource: https://docs.aembit.io/dev-guide/sdk/edge/integrations/kubernetes/
 interface: sdk
 tags: ["integration", "edge", "sdk"]
-timestamp: 2026-11-12T13:18:07-08:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Use the Edge SDK with a Kubernetes service account
@@ -259,7 +259,7 @@ A `401` status carries the same message whichever check failed. Work through the
 
 For a Kubernetes Service Account Trust Provider, the validation in the fourth check verifies the token’s signature and expiry with the **Method** under **Attestation Method**:
 
-* With **OIDC Discovery**, each **OIDC Endpoint** must be your cluster’s service account issuer base URL, without the `.well-known` path.
+* With **OIDC Discovery**, each **OIDC Endpoint** must be your cluster’s service account issuer URL, without the `.well-known` path.
 * With **Upload JWKS** or **Upload Public Key**, the key must be the public key your cluster signs service account tokens with.
 * **Symmetric Key** accepts only tokens signed with an HMAC algorithm, and Kubernetes signs service account tokens with a private key, so every service account token fails. Switch the **Method** to **OIDC Discovery**, **Upload JWKS**, or **Upload Public Key**.
 * **Aembit Tenant OIDC ID Token** under **Method** cannot attest a pod, because this Trust Provider does not verify service account tokens against your Aembit Tenant’s signing keys. Switch the **Method** to **OIDC Discovery**, **Upload JWKS**, or **Upload Public Key**.

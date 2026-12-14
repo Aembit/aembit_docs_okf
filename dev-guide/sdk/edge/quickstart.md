@@ -5,7 +5,7 @@ description: "Configure Aembit in the console, install the TypeScript or Python 
 resource: https://docs.aembit.io/dev-guide/sdk/edge/quickstart/
 interface: sdk
 tags: ["edge", "sdk"]
-timestamp: 2026-10-15T12:57:18-07:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Get started with the Aembit Edge SDK
@@ -55,7 +55,7 @@ Read the issuer and subject values off a real token rather than guessing them. D
 
    * **Name** - Enter a descriptive name like `Edge SDK Quickstart`.
    * **TRUST PROVIDER** - Select **OIDC ID Token**, which reveals its configuration options.
-   * **Attestation Method** - Select **OIDC Discovery** and enter your identity provider’s main URL, which matches the token’s `iss` claim.
+   * **Attestation Method** - Select **OIDC Discovery** and enter your identity provider’s issuer URL, which matches the token’s `iss` claim.
    * **Match Rules** - Select **`iss`** and enter the same issuer URL as the **Value**.
 
 3. Click **Save**.
@@ -326,7 +326,7 @@ A `401` status carries the same message whichever check failed. Work through the
 For an OIDC ID Token Trust Provider, the validation in the fourth check covers two things:
 
 * The token must be inside the validity window its `exp` and `nbf` claims set, with 5 minutes of clock skew allowed. If it has expired, request a new token and retry.
-* The **Method** under **Attestation Method** must verify the token’s signature. With **OIDC Discovery**, each **OIDC Endpoint** must be the token issuer’s base URL, without the `.well-known` path. With **Upload JWKS** or **Upload Public Key**, the key must be the public key of the token’s signer. With **Symmetric Key**, the key must be the shared secret that signed the token. With **Aembit Tenant OIDC ID Token**, your Aembit Tenant must have issued the token.
+* The **Method** under **Attestation Method** must verify the token’s signature. With **OIDC Discovery**, each **OIDC Endpoint** must be the token issuer’s URL, without the `.well-known` path. With **Upload JWKS** or **Upload Public Key**, the key must be the public key of the token’s signer. With **Symmetric Key**, the key must be the shared secret that signed the token. With **Aembit Tenant OIDC ID Token**, your Aembit Tenant must have issued the token.
 
 Aembit checks the token’s issuer and audience only through match rules. The `sub`, `aud`, and `iss` attributes compare the token’s claims of the same name, and `custom_claim` compares the claim you name in **Key**. Decode a real token and compare each claim with the **Value** of its rule.
 

@@ -5,7 +5,7 @@ description: "Common errors and solutions when configuring the Aembit MCP Author
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-authorization-server/troubleshooting-mcp-auth-server/
 interface: mcp
 tags: ["mcp-authorization-server", "deploy-install"]
-timestamp: 2026-10-15T06:25:14-07:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Troubleshoot the MCP Authorization Server
@@ -226,7 +226,7 @@ Error: invalid_client - JWT signature verification failed
 Error: Required SAML attribute not found
 ```
 
-**Cause:** Your SAML Identity Provider isn’t returning the required user attributes in the SAML assertion.
+**Cause:** Your SAML Identity Provider is not returning the required end-user attributes in the SAML assertion.
 
 **Resolution:**
 

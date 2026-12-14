@@ -4,7 +4,7 @@ title: "MCP Identity Gateway concepts"
 description: "Architecture, token handling, Access Policies, and deployment patterns for MCP Identity Gateway."
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway/
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # MCP Identity Gateway concepts
@@ -18,23 +18,23 @@ The MCP Identity Gateway architecture involves:
 * **AI Agent (MCP Client)** - MCP-capable AI agents (such as Claude) that connect to MCP Identity Gateway
 * **MCP Identity Gateway** - The data-plane proxy. Aembit operates it as a managed service for your Aembit Tenant at `https://<tenant-id>.mcpgateway.aembit.io` (replace `<tenant-id>` with your Aembit Tenant ID), or you [self-host it](self-host-mcp-gateway.md) on your own Linux host.
 * **Aembit Cloud** - Evaluates Access Policies and provides credentials via Credential Providers
-* **Identity Provider (IdP)** - Your IdP (Okta, Google, Entra ID) authenticates users
+* **Identity Provider (IdP)** - Your IdP (Okta, Google, Entra ID) authenticates end users
 * **MCP servers** - The target services providing tools and resources
 
-## User identity in MCP traffic
+## End-user identity in MCP traffic
 
-Unlike typical workload-to-workload scenarios, MCP traffic involves a human user operating an AI agent. This means every MCP request carries **two identities**:
+Unlike typical workload-to-workload scenarios, MCP traffic involves an end user operating an AI agent. This means every MCP request carries **two identities**:
 
 * **MCP client identity (workload)** - The AI agent application making the request, identified by its OAuth redirect URL (for example, `https://claude.ai/api/mcp/auth_callback`)
-* **User identity (human)** - The person using the AI agent, identified by claims from your IdP such as their email address
+* **End-user identity (human)** - The end user the AI agent acts for, identified by claims from your IdP such as their email address
 
-MCP Identity Gateway uses both identities for access control. The MCP client identity determines *which* AI agents can connect, while the user identity determines *who* can access which MCP servers. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, the user identity also keeps each user’s credentials separate.
+MCP Identity Gateway uses both identities for access control. The MCP client identity determines *which* AI agents can connect, while the end-user identity determines *who* can access which MCP servers. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, the end-user identity also keeps each end user’s credentials separate.
 
-In the client-to-Gateway policy, the Credential Provider extracts the user’s identity from their IdP token. You specify this using a dynamic claim expression like `${oidc.identityToken.decode.payload.<user-claim>}`. Replace `<user-claim>` with a claim from your IdP that uniquely identifies users (such as `email`, `sub`, or `preferred_username`). This embeds the user’s identity in the access token, enabling Aembit to:
+In the client-to-Gateway policy, the Credential Provider extracts the end user’s identity from their IdP token. You specify this using a dynamic claim expression like `${oidc.identityToken.decode.payload.<user-claim>}`. Replace `<user-claim>` with a claim from your IdP that uniquely identifies end users (such as `email`, `sub`, or `preferred_username`). This embeds the end user’s identity in the access token, enabling Aembit to:
 
-* Enforce per-user Access Policies
-* Store OAuth tokens for each user in isolation, with an MCP User-Based Access Token Credential Provider
-* Provide user-level audit trails showing who accessed which MCP servers
+* Enforce Access Policies for each end user
+* Store OAuth tokens for each end user in isolation, with an MCP User-Based Access Token Credential Provider
+* Provide audit trails that show which end user accessed which MCP servers
 
 ## MCP Identity Gateway architecture
 
@@ -42,11 +42,11 @@ The following diagram shows how traffic flows through MCP Identity Gateway. The 
 
 * Aembit-managed
 
-  ![Traffic flow from user and AI agent through the Aembit-managed MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway-0.svg)
+  ![Traffic flow from end user and AI agent through the Aembit-managed MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway-0.svg)
 
 * Self-hosted
 
-  ![Traffic flow from user and AI agent through a self-hosted MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway-1.svg)
+  ![Traffic flow from end user and AI agent through a self-hosted MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway-1.svg)
 
 ## Authorization flows
 
@@ -54,7 +54,7 @@ MCP Identity Gateway orchestrates two flows: initial authentication and per-requ
 
 ### Initial authentication
 
-The AI agent initiates an OAuth flow with Aembit’s Authorization Server, which redirects the user to their Identity Provider for authentication. After validating the user’s OIDC token against the Client-to-Gateway policy, Aembit issues a long-lived access token. This token embeds the user’s identity and enables per-user Access Policies. This happens once per AI agent.
+The AI agent initiates an OAuth flow with Aembit’s Authorization Server, which redirects the end user to their Identity Provider for authentication. After validating the end user’s OIDC token against the Client-to-Gateway policy, Aembit issues a long-lived access token. This token embeds the end user’s identity and enables Access Policies for each end user. This happens once per AI agent.
 
 ### Per-request authorization
 
@@ -66,15 +66,15 @@ MCP Identity Gateway evaluates every MCP interaction against Aembit Access Polic
 
 ![Two Access Policies required by the MCP Identity Gateway: client-to-gateway and gateway-to-server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway-2.svg)
 
-You configure one Client-to-Gateway policy per MCP Identity Gateway and one Gateway-to-Server policy per MCP server—not one policy per user. This model supports many users sharing the same policies, and an MCP User-Based or Enterprise Managed Access Token Credential Provider keeps each user’s credentials isolated.
+You configure one Client-to-Gateway policy per MCP Identity Gateway and one Gateway-to-Server policy per MCP server—not one policy per end user. This model supports many end users sharing the same policies, and an MCP User-Based or Enterprise Managed Access Token Credential Provider keeps each end user’s credentials isolated.
 
-**Client-to-Gateway policy** - Validates which MCP client is connecting (by redirect URL) and authenticates the user through your IdP via a Trust Provider.
+**Client-to-Gateway policy** - Validates which MCP client is connecting (by redirect URL) and authenticates the end user through your IdP via a Trust Provider.
 
-This policy handles blended access: both the AI agent identity and the user identity.
+This policy handles blended access: both the AI agent identity and the end-user identity.
 
-**Gateway-to-Server policy** - Authorizes MCP Identity Gateway to access MCP servers on behalf of authenticated users. The Credential Provider manages access to the MCP server, with optional Access Conditions for time or GeoIP restrictions. Use [MCP User-Based Access Token](../../access-policies/credential-providers/about-mcp-user-based-access-token.md) when the MCP server requires per-user OAuth credentials (most SaaS MCP servers). Use [OAuth 2.0 Authorization Code](../../access-policies/credential-providers/oauth-authorization-code.md) when the server accepts a shared, administrator-authorized token. Use [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md) when the MCP server and your OIDC Identity Provider both support Enterprise-Managed Authorization, so users never see a consent prompt for the server. Use [API Key](../../access-policies/credential-providers/api-key.md) when the MCP server accepts only a static API key that every user shares, such as the [CrowdStrike Falcon MCP server](supported-servers/crowdstrike.md).
+**Gateway-to-Server policy** - Authorizes MCP Identity Gateway to access MCP servers on behalf of authenticated end users. The Credential Provider manages access to the MCP server, with optional Access Conditions for time or GeoIP restrictions. Use [MCP User-Based Access Token](../../access-policies/credential-providers/about-mcp-user-based-access-token.md) when the MCP server requires OAuth credentials for each end user (most SaaS MCP servers). Use [OAuth 2.0 Authorization Code](../../access-policies/credential-providers/oauth-authorization-code.md) when the server accepts a shared, administrator-authorized token. Use [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md) when the MCP server and your OIDC Identity Provider both support Enterprise-Managed Authorization, so end users never see a consent prompt for the server. Use [API Key](../../access-policies/credential-providers/api-key.md) when the MCP server accepts only a static API key that every end user shares, such as the [CrowdStrike Falcon MCP server](supported-servers/crowdstrike.md).
 
-With MCP User-Based Access Token, each user completes an OAuth flow once per MCP server. If unauthorized, MCP Identity Gateway denies the request and logs the event.
+With MCP User-Based Access Token, each end user completes an OAuth flow once per MCP server. If unauthorized, MCP Identity Gateway denies the request and logs the event.
 
 ### Left-side and right-side auth
 
@@ -82,17 +82,17 @@ The Client-to-Gateway and Gateway-to-Server policies are also called **left-side
 
 The naming is positional: MCP Identity Gateway sits in the middle of every MCP request. The left side is the inbound connection from MCP clients. The right side is the outbound connection to MCP servers.
 
-* **Left-side auth (Client-to-Gateway)** - Controls who can connect to MCP Identity Gateway: it validates MCP client identity and authenticates users through your IdP. One left-side policy per MCP client and MCP Identity Gateway combination.
+* **Left-side auth (Client-to-Gateway)** - Controls who can connect to MCP Identity Gateway: it validates MCP client identity and authenticates end users through your IdP. One left-side policy per MCP client and MCP Identity Gateway combination.
 * **Right-side auth (Gateway-to-Server)** - Controls where MCP Identity Gateway routes traffic and how it authenticates to each destination. One right-side policy per MCP server, so an MCP Identity Gateway that routes to multiple servers has multiple right-side policies.
 
 ## Token exchange
 
 A central design principle: MCP Identity Gateway scopes each credential to the connection that needs it:
 
-* **AI agent → MCP Identity Gateway** - The AI agent holds a token that identifies the AI agent and user. This token is only valid against MCP Identity Gateway.
+* **AI agent → MCP Identity Gateway** - The AI agent holds a token that identifies the AI agent and end user. This token is only valid against MCP Identity Gateway.
 * **MCP Identity Gateway → MCP server** - MCP Identity Gateway holds a token that is valid against the MCP server. MCP Identity Gateway never exposes this token to the AI agent.
 
-With MCP Enterprise Managed Access Token, Aembit Cloud obtains the server-side token by exchanging the user’s SSO identity. It requests an identity assertion from the corporate identity provider, then an access token from the MCP server’s authorization server. The corporate identity provider must support token exchange, and Okta is the only one Aembit has verified. No user completes a consent flow. See [About the MCP Enterprise Managed Access Token Credential Provider](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md).
+With MCP Enterprise Managed Access Token, Aembit Cloud obtains the server-side token by exchanging the end user’s SSO identity. It requests an identity assertion from the corporate identity provider, then an access token from the MCP server’s authorization server. The corporate identity provider must support token exchange, and Okta is the only one Aembit has verified. No end user completes a consent flow. See [About the MCP Enterprise Managed Access Token Credential Provider](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md).
 
 This separation allows you to:
 
@@ -131,12 +131,12 @@ MCP Identity Gateway proxies MCP resource requests using the same infrastructure
 **Tools** and **resources** are the MCP server capabilities most relevant to MCP Identity Gateway.
 
 * **Tools** are actions that an LLM decides to invoke, such as sending an email or querying a database. The LLM selects which tool to call and provides the required parameters.
-* **Resources** are data that an application or user retrieves for context, such as reading a file, fetching a database schema, or loading documentation. The client application (not the LLM) decides which resources to include.
+* **Resources** are data that an application or end user retrieves for context, such as reading a file, fetching a database schema, or loading documentation. The client application (not the LLM) decides which resources to include.
 
 | Aspect            | Tools                                           | Resources                                             |
 | ----------------- | ----------------------------------------------- | ----------------------------------------------------- |
 | **Purpose**       | Perform actions                                 | Provide context data                                  |
-| **Who initiates** | The LLM decides when to invoke                  | The application or user decides what to include       |
+| **Who initiates** | The LLM decides when to invoke                  | The application or end user decides what to include   |
 | **Input**         | Parameterized (JSON Schema)                     | Single URI                                            |
 | **Output**        | Structured results                              | Raw content (text or binary)                          |
 | **Example**       | `tools/call` with `{"name": "send_email", ...}` | `resources/read` with `{"uri": "file:///schema.sql"}` |
@@ -162,7 +162,7 @@ For more on the distinction between MCP servers and MCP apps, see [MCP servers a
 ### Learn more
 
 * [Content Security in MCP Identity Gateway](../../access-policies/mcp-identity-gateway/content-security-mcp-gateway.md) - How Content Security inspects MCP traffic in MCP Identity Gateway’s request path
-* [Client Workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md) - How MCP Identity Gateway identifies users in multi-user deployments
+* [Client Workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md) - How MCP Identity Gateway identifies end users in multi-user deployments
 * [MCP servers and MCP apps](../about-mcp-servers-and-apps.md) - How Aembit handles different types of MCP services
 * [Environment variables](env-vars-mcp-gateway.md) - Configuration reference
 * [Reference](reference-mcp-gateway.md) - Networking, logging, and operational details

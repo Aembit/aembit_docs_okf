@@ -1,23 +1,23 @@
 ---
 type: how-to
 title: "Set up embedded user authorization"
-description: "Configure your Aembit Tenant so your application can authorize people for MCP servers."
+description: "Configure your Aembit Tenant so your application can authorize end users for MCP servers."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/setup-embedded-user-authorization/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-11-11T10:31:46-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Set up embedded user authorization
 
-Configure embedded user authorization in your Aembit Tenant when your application has its own UI, such as a portal or AI agent platform, so people can connect MCP servers without leaving it.
+Configure embedded user authorization in your Aembit Tenant when your application has its own UI, such as a portal or AI agent platform, so end users can connect MCP servers without leaving it.
 
 Copy an Aembit Client ID from an OIDC Identity Provider, create a Client-to-Gateway Policy for your application, and create a Gateway-to-Server Policy for each MCP server. For a full explanation of the flow, see [Embedded user authorization](embedded-user-authorization.md).
 
 ## Prerequisites
 
 * An MCP Identity Gateway endpoint for your Aembit Tenant. See [Request your MCP Identity Gateway endpoint](setup-mcp-gateway.md#request-your-mcp-identity-gateway-endpoint).
-* An active OIDC 1.0 Identity Provider in your Aembit Tenant, whose ID token includes the person’s email address. See [Create an OIDC 1.0 Identity Provider](../../administration/identity-providers/create-idp-oidc.md).
+* An active OIDC 1.0 Identity Provider in your Aembit Tenant, whose ID token includes the end user’s email address. See [Create an OIDC 1.0 Identity Provider](../../administration/identity-providers/create-idp-oidc.md).
 * An OAuth public client in your application that uses the authorization code flow with PKCE and can add a custom parameter to the authorize request.
 
 ## Copy the Aembit Client ID
@@ -55,11 +55,11 @@ Create a new Client Workload that represents only your application. The **Enforc
 
 3. Under **MCP Authorization Configuration**, leave **Enforce SSO** on.
 
-   With **Enforce SSO** off, the person does not sign in or consent at the MCP server, so your application gets no access to the MCP server for that person.
+   With **Enforce SSO** off, the end user does not sign in or consent at the MCP server, so your application gets no access to the MCP server for them.
 
 4. In the Identity Provider list under **Enforce SSO**, keep only the Identity Provider whose Aembit Client ID your application uses.
 
-   With more than one active Identity Provider in the list, Aembit stops the flow and returns the person’s browser to your application with an error.
+   With more than one active Identity Provider in the list, Aembit stops the flow and returns the end user’s browser to your application with an error.
 
 5. Click **Save**.
 
@@ -69,7 +69,7 @@ Create a new Client Workload that represents only your application. The **Enforc
 2. On the **Select Existing** tab, select the Server Workload that represents MCP Identity Gateway. If none exists, create one on the **Add New** tab as [Server Workload](setup-mcp-gateway.md#server-workload) describes.
 3. Note the Server Workload’s URL, such as `https://<tenant-id>.mcpgateway.aembit.io/mcp`. Your application sends this URL as `resource`.
 
-When the `resource` your application sends does not match this Server Workload, Aembit stops the flow and returns the person’s browser to your application with an error.
+When the `resource` your application sends does not match this Server Workload, Aembit stops the flow and returns the end user’s browser to your application with an error.
 
 ### Trust Provider
 
@@ -84,9 +84,9 @@ In the **Trust Provider** card, select an existing Trust Provider on the **Selec
 
 The access token your application gets at the end of the flow comes from this Credential Provider and lasts for its lifetime.
 
-> **Refresh token support sets how often people go back to the MCP server**
+> **Refresh token support sets how often end users go back to the MCP server**
 >
-> With **Enable Refresh Token Support** turned off, your application gets no refresh token. Each time the access token ends, your application must run the flow again. Aembit then sends the person back to the MCP server.
+> With **Enable Refresh Token Support** turned off, your application gets no refresh token. Each time the access token ends, your application must run the flow again. Aembit then sends the end user back to the MCP server.
 >
 > To let your application refresh the access token instead, turn on **Enable Refresh Token Support** and set **Absolute Token Lifetime**. Your application runs the flow again only after the **Absolute Token Lifetime** ends. See [Consent at the MCP server](reference-embedded-user-authorization.md#consent-at-the-mcp-server).
 
@@ -99,10 +99,10 @@ With an Aembit Access Token Credential Provider, the flow also completes. MCP Id
 
 ## Create a gateway-to-server Access Policy for each MCP server
 
-Each MCP server your application authorizes people for needs a Gateway-to-Server Policy that meets the following requirements. Use an existing Gateway-to-Server Policy that meets them, or create one by following [Create the gateway-to-server Access Policy](setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
+Each MCP server your application authorizes end users for needs a Gateway-to-Server Policy that meets the following requirements. Use an existing Gateway-to-Server Policy that meets them, or create one by following [Create the gateway-to-server Access Policy](setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 * The Server Workload must point to the same MCP server URL your application requests. For how Aembit compares the two, see [MCP server URL rules](reference-embedded-user-authorization.md#mcp_server_url-rules).
-* Only one Gateway-to-Server Policy available to the person can match each MCP server. When more than one matches, Aembit stops the flow and returns the person’s browser to your application with an error.
+* Only one Gateway-to-Server Policy available to the end user can match each MCP server. When more than one matches, Aembit stops the flow and returns the end user’s browser to your application with an error.
 * The Access Policy must have exactly one active MCP User-Based Access Token Credential Provider and no active SSO Access Token Passthrough Credential Provider. MCP Enterprise Managed Access Token and OAuth 2.0 Authorization Code do not work with embedded user authorization.
 
 ## Values your application sends

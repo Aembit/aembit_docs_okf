@@ -5,7 +5,7 @@ description: "Configure the Atlassian MCP Server to work with AI agents through 
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/atlassian/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Atlassian MCP Server
@@ -38,17 +38,17 @@ Before you configure Atlassian, review these requirements and behaviors specific
 
 Aembit supports three authentication approaches for Atlassian. The tabs in the following sections cover the first two and stay in sync with the approach you choose. The third approach has its own section, [Set up enterprise-managed authentication](#set-up-enterprise-managed-authentication).
 
-* **User-Based**: each user authenticates with their own Atlassian identity, and the Gateway injects that user’s token into MCP requests. Aembit stores and refreshes each user’s tokens individually.
-* **Admin-Based**: an administrator completes the OAuth flow once during setup, and all users who access Atlassian through the Gateway share the resulting tokens.
-* **[Enterprise-Managed](../../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md)**: the corporate identity provider vouches for each user, and Aembit exchanges that assertion for the user’s Atlassian token with no consent prompt. Each user still receives their own token.
+* **User-Based** - Each end user authenticates with their own Atlassian identity, and MCP Identity Gateway injects that end user’s token into MCP requests. Aembit stores and refreshes each end user’s tokens individually.
+* **Admin-Based** - An administrator completes the OAuth flow once during setup, and all end users who access Atlassian through the Gateway share the resulting tokens.
+* **[Enterprise-Managed](../../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md)**: the corporate identity provider vouches for each end user, and Aembit exchanges that assertion for the end user’s Atlassian token with no consent prompt. Each end user still receives their own token.
 
 ## Set up enterprise-managed authentication
 
-Atlassian supports Enterprise-Managed Authorization for its MCP server, and Okta is the identity provider Atlassian names for it. Okta is also the only OIDC Identity Provider Aembit has verified for this flow. With this approach, the MCP Identity Gateway obtains each user’s Atlassian token through the corporate identity provider. No user sees an Atlassian consent prompt, and this Credential Provider type has no administrator authorization step.
+Atlassian supports Enterprise-Managed Authorization for its MCP server, and Okta is the identity provider Atlassian names for it. Okta is also the only OIDC Identity Provider Aembit has verified for this flow. With this approach, MCP Identity Gateway obtains each end user’s Atlassian token through the corporate identity provider. No end user sees an Atlassian consent prompt, and this Credential Provider type has no administrator authorization step.
 
 1. In Atlassian Administration, select your organization if you have more than one, then select **Rovo** and **Rovo MCP server**, and open the **Authentication** tab.
 
-2. Select **Edit URL** and enter your Okta issuer as the **trusted identity provider URL**. This is the same issuer your Aembit OIDC Identity Provider uses to sign users in. The [Atlassian enterprise-managed authentication documentation](https://support.atlassian.com/security-and-access-policies/docs/configuring-enterprise-managed-authentication/) covers this step in detail.
+2. Select **Edit URL** and enter your Okta issuer as the **trusted identity provider URL**. This is the same issuer your Aembit OIDC Identity Provider uses to sign end users in. The [Atlassian enterprise-managed authentication documentation](https://support.atlassian.com/security-and-access-policies/docs/configuring-enterprise-managed-authentication/) covers this step in detail.
 
 3. Complete the [`offline_access` scope](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md#add-the-offline_access-scope-in-aembit) and [token exchange](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md#enable-token-exchange-on-the-okta-application) sections of [Prepare the Identity Provider for enterprise-managed access](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md).
 
@@ -56,7 +56,7 @@ Atlassian supports Enterprise-Managed Authorization for its MCP server, and Okta
 
 5. Create the Credential Provider by following [Configure MCP Enterprise Managed Access Token](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token.md). Enter `https://mcp.atlassian.com/v1/mcp/authv2` as the **MCP Server URL**, click **Discover**, and select the Okta Identity Provider as the **Corporate Identity Provider**.
 
-6. Complete [Register the AI agent in Okta](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md#register-the-ai-agent-in-okta) with the Credential Provider’s **Client ID**, and then follow [Have users sign in again](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md#have-users-sign-in-again).
+6. Complete [Register the AI agent in Okta](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md#register-the-ai-agent-in-okta) with the Credential Provider’s **Client ID**, and then follow [Have end users sign in again](../../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md#have-end-users-sign-in-again).
 
 7. Continue with the following sections, [Create the Server Workload](#create-the-server-workload) and [Create an Access Policy](#create-an-access-policy), and attach this Credential Provider to the Access Policy.
 
@@ -130,7 +130,7 @@ Before OAuth works, an Atlassian organization administrator must add your Aembit
 
 * User-Based
 
-  Atlassian’s MCP server supports OAuth Dynamic Client Registration, so you don’t need to register an app in an Atlassian console. When you click **Discover** on the Credential Provider, Aembit registers the OAuth client automatically. Atlassian grants access when the user completes the OAuth consent flow in the browser.
+  Atlassian’s MCP server supports OAuth Dynamic Client Registration, so you don’t need to register an app in an Atlassian console. When you click **Discover** on the Credential Provider, Aembit registers the OAuth client automatically. Atlassian grants access when the end user completes the OAuth consent flow in the browser.
 
 * Admin-Based
 
@@ -161,7 +161,7 @@ Before OAuth works, an Atlassian organization administrator must add your Aembit
 
 * User-Based
 
-  There’s no administrator authorization step for this credential type. Each user authorizes Atlassian with their own Atlassian account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
+  There’s no administrator authorization step for this credential type. Each end user authorizes Atlassian with their own Atlassian account when they sign in to MCP Identity Gateway. Aembit stores each end user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the end user follows, see [End-user authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#end-user-authorization-flow).
 
 * Admin-Based
 
@@ -191,13 +191,13 @@ Before OAuth works, an Atlassian organization administrator must add your Aembit
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Atlassian on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Atlassian on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for Atlassian.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 

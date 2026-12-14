@@ -5,14 +5,14 @@ description: "Configure the Slack MCP Server to work with AI agents through the 
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/slack/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Slack MCP Server
 
 Aembit supports the official [Slack MCP server](https://docs.slack.dev/ai/slack-mcp-server/), which lets AI agents search and read workspace content through MCP tools.
 
-This page describes how to configure Slack as an MCP server behind the Aembit MCP Identity Gateway. Each user authenticates with their own Slack identity, and the Gateway injects their token into MCP requests.
+This page describes how to configure Slack as an MCP server behind the Aembit MCP Identity Gateway. Each end user authenticates with their own Slack identity, and MCP Identity Gateway injects their token into MCP requests.
 
 This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
@@ -35,9 +35,9 @@ Before you configure Slack, review these requirements and behaviors specific to 
 * **No SSE transport.** Slack’s MCP server supports only the Streamable HTTP transport, not Server-Sent Events (SSE).
 * **Use User-Based Auth.** Aembit supports User-Based Auth for Slack.
 
-## Create the app
+## Create the app in Slack
 
-Slack doesn’t support OAuth Dynamic Client Registration, so an administrator must register a Slack app before users can authenticate.
+Slack does not support OAuth Dynamic Client Registration, so an administrator must register a Slack app before end users can authenticate.
 
 1. Go to [Slack API: Your Apps](https://api.slack.com/apps), click **Create New App**, then choose **From Scratch**.
 2. Enter an app name, select your workspace, then click **Create**.
@@ -71,7 +71,7 @@ Create an MCP User-Based Access Token Credential Provider in Aembit.
 
 5. Copy the read-only **Callback URL** from the Credential Provider.
 
-## Finish configuring the app
+## Finish configuring the app in Slack
 
 After you create the Credential Provider, copy its read-only **Callback URL** and return to the Slack app’s **OAuth & Permissions** page.
 
@@ -105,16 +105,16 @@ After you create the Credential Provider, copy its read-only **Callback URL** an
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Slack on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Slack on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for Slack.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 ## Verify
 
-After a user authorizes access, the Aembit **AI Access Authorized** page lists the Slack MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call Slack MCP tools through the Gateway.
+After an end user authorizes access, the Aembit **AI Access Authorized** page lists the Slack MCP Server as **Ready**. For what each status on that page means, see [End-user sign-in and MCP server authorization](../../../access-policies/mcp-identity-gateway/end-user-sign-in.md). The AI agent can then call Slack MCP tools through the Gateway.

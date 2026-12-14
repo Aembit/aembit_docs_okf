@@ -5,7 +5,7 @@ description: "How to configure a SAMLv2 Response Trust Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/trust-providers/saml-response-trust-provider/
 interface: web-ui
 tags: ["trust-provider", "access-policy"]
-timestamp: 2026-10-15T06:25:14-07:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # SAMLv2 Response Trust Provider
@@ -37,17 +37,17 @@ The SAMLv2 Response Trust Provider validates SAML 2.0 responses using your IdP�
 
 ## How the SAMLv2 Response Trust Provider works
 
-The authentication process involves your identity provider, the user’s browser, and Aembit.
+The authentication process involves your identity provider, the end user’s browser, and Aembit.
 
-1. A user authenticates with your SAML 2.0 identity provider through their browser. The IdP generates a signed SAML 2.0 response containing assertions about the user’s identity.
+1. An end user authenticates with your SAML 2.0 identity provider through their browser. The IdP generates a signed SAML 2.0 response containing assertions about the end user’s identity.
 
-2. The user’s browser presents the SAML 2.0 response to Aembit as part of the MCP Authorization Server authentication flow.
+2. The end user’s browser presents the SAML 2.0 response to Aembit as part of the MCP Authorization Server authentication flow.
 
 3. Aembit validates the SAML 2.0 response’s signature using the signing certificate from the configured metadata (fetched from the Metadata URL or extracted from the Metadata XML). If the signature is invalid, Aembit rejects the request.
 
 4. If the signature is valid, Aembit validates the response’s claims. Aembit compares the audience, issuer, and subject values in the SAML 2.0 response against the match rules you configured.
 
-5. If the signature and all claims are valid, Aembit authenticates the user and applies the relevant Access Policies. If any check fails, Aembit denies the request.
+5. If the signature and all claims are valid, Aembit authenticates the end user and applies the relevant Access Policies. If any check fails, Aembit denies the request.
 
 ## Related
 

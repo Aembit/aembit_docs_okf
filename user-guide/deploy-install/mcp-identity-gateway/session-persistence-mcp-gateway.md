@@ -4,7 +4,7 @@ title: "Session persistence in the MCP Identity Gateway"
 description: "How the MCP Identity Gateway stores MCP sessions, and how to persist them across restarts with Valkey."
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/session-persistence-mcp-gateway/
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-10-28T15:13:06-07:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Session persistence in the MCP Identity Gateway
@@ -23,13 +23,13 @@ An MCP session is protocol state. When a client sends `initialize`, the Gateway 
 
 A session isn’t authentication state. The Gateway validates the caller’s access token on every request and evaluates Access Policy decisions per request, so a persisted session never extends anyone’s access. Revoking access takes effect on the next request whether a session exists. For how the Gateway identifies the caller, see [Client workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md).
 
-The Gateway keys each session by Aembit Tenant, user, and session ID together, so only the user who created a session ID can use it.
+MCP Identity Gateway keys each session by Aembit Tenant, end user, and session ID together, so only the end user who created a session ID can use it.
 
 ## The default in-memory store
 
 With no session store configured, the Gateway keeps sessions in process memory. This needs no external dependency and is the right choice for a single Gateway where an occasional reconnect is acceptable.
 
-Sessions don’t survive the process. Restarting the service, as you do after a configuration change or an upgrade, ends every open session. Each client’s next request returns `404 Not Found`, and the client starts a new session. Clients that follow the MCP specification re-initialize on their own. The visible effect is a pause and a fresh handshake rather than an error the user has to act on.
+Sessions don’t survive the process. Restarting the service, as you do after a configuration change or an upgrade, ends every open session. Each client’s next request returns `404 Not Found`, and the client starts a new session. Clients that follow the MCP specification re-initialize on their own. The visible effect is a pause and a fresh handshake rather than an error the end user has to act on.
 
 An in-memory store is also per-process, so it can’t back more than one Gateway instance. Two instances behind a load balancer each see only their own sessions, and a client whose requests land on the other instance gets `404 Not Found`.
 
@@ -75,7 +75,7 @@ Raising the timeout keeps idle clients from re-initializing, at the cost of more
 The Gateway treats Valkey as a dependency it doesn’t manage. A few operational choices matter more than the rest:
 
 * **Manage Valkey independently of the Gateway.** The point of the session store is to outlive the Gateway process. Running Valkey where a Gateway upgrade can restart or replace it removes that benefit.
-* **Require TLS and authentication.** Session records name the Aembit Tenant, the user, and the upstream servers a client has open.
+* **Require TLS and authentication.** Session records name the Aembit Tenant, the end user, and the upstream servers a client has open.
 * **Decide whether session loss is acceptable.** Sessions are recoverable state, so Valkey persistence to disk is optional. Enable it when you want sessions to survive a Valkey restart as well as a Gateway restart.
 * **Keep Valkey reachable.** The Gateway doesn’t fall back to its in-memory store if Valkey becomes unreachable, so plan for the same availability you expect from the Gateway itself.
 

@@ -5,14 +5,14 @@ description: "Configuration guides for connecting third-party MCP servers to AI 
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Supported MCP Servers
 
 The Aembit MCP Identity Gateway brokers AI agent access to third-party MCP servers. It enforces Access Policies and injects credentials, so AI agents never hold credentials directly.
 
-Most of the following guides configure one MCP server with the **MCP User-Based Access Token** credential type, so each user gets their own credentials. The Atlassian guide also covers the **MCP Enterprise Managed Access Token** credential type, which the Atlassian MCP server supports. The CrowdStrike Falcon guide uses the **API Key** credential type instead, because the Falcon MCP server accepts one static API key that every user shares.
+Most of the following guides configure one MCP server with the **MCP User-Based Access Token** credential type, so each end user gets their own credentials. The Atlassian guide also covers the **MCP Enterprise Managed Access Token** credential type, which the Atlassian MCP server supports. The CrowdStrike Falcon guide uses the **API Key** credential type instead, because the Falcon MCP server accepts one static API key that every end user shares.
 
 > **MCP access vs. direct API access**
 >

@@ -1,16 +1,16 @@
 ---
 type: how-to
 title: "Configure MCP Enterprise Managed Access Token"
-description: "Create an MCP Enterprise Managed Access Token Credential Provider so the MCP Identity Gateway can obtain per-user MCP server tokens from your corporate identity provider"
+description: "Create an MCP Enterprise Managed Access Token Credential Provider so MCP Identity Gateway can obtain each end user's MCP server tokens from your corporate identity provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-enterprise-managed-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Configure MCP Enterprise Managed Access Token
 
-The MCP Enterprise Managed Access Token Credential Provider gives the [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) a per-user access token for a [Model Context Protocol (MCP)](../../deploy-install/about-mcp.md) server. Aembit exchanges the user’s corporate single sign-on (SSO) identity for the MCP server token. The exchange follows the MCP specification’s Enterprise-Managed Authorization flow. The corporate identity provider decides which users and AI agents reach which MCP servers, and users never see a consent prompt for the server.
+The MCP Enterprise Managed Access Token Credential Provider gives the [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) each end user’s access token for a [Model Context Protocol (MCP)](../../deploy-install/about-mcp.md) server. Aembit exchanges the end user’s corporate single sign-on (SSO) identity for the MCP server token. The exchange follows the MCP specification’s Enterprise-Managed Authorization flow. The corporate identity provider decides which end users and AI agents reach which MCP servers, and end users never see a consent prompt for the server.
 
 Use this Credential Provider with the MCP Identity Gateway when both the MCP server and your OpenID Connect (OIDC) identity provider support Enterprise-Managed Authorization.
 
@@ -55,13 +55,13 @@ To create an MCP Enterprise Managed Access Token Credential Provider, follow the
 
    8. Leave **Identity Assertion Issuer Mode** at its default, **Corporate Identity Provider**.
 
-   9. **Corporate Identity Provider** - Select the OIDC Identity Provider that your users sign in to Aembit through. The list shows only active OIDC Identity Providers.
+   9. **Corporate Identity Provider** - Select the OIDC Identity Provider that your end users sign in to Aembit through. The list shows only active OIDC Identity Providers.
 
 7. Click **Save**.
 
    Aembit displays the new Credential Provider in the list of Credential Providers.
 
-This Credential Provider type has no **Verify** option. Aembit obtains each access token for the user behind a request, so there is no token to verify at setup time.
+This Credential Provider type has no **Verify** option. Aembit obtains each access token for the end user behind a request, so there is no token to verify at setup time.
 
 > **Using Discover**
 >
@@ -88,6 +88,6 @@ Attach the Credential Provider to the Gateway-to-Server Access Policy that front
 * [About the MCP Enterprise Managed Access Token Credential Provider](about-mcp-enterprise-managed-access-token.md) - How this Credential Provider works and when to use it
 * [Prepare the Identity Provider for enterprise-managed access](mcp-enterprise-managed-access-token-idp.md) - Identity Provider changes that come before the Credential Provider
 * [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure Gateway-to-Server Access Policies that use this Credential Provider
-* [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md) - How the MCP Identity Gateway uses per-user credentials
-* [About MCP User-Based Access Tokens](about-mcp-user-based-access-token.md) - The per-user alternative that uses each user’s own consent
+* [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md) - How the MCP Identity Gateway uses each end user’s credentials
+* [About MCP User-Based Access Tokens](about-mcp-user-based-access-token.md) - The alternative that uses each end user’s own consent
 * [Credential Providers overview](overview.md) - All available Credential Provider types

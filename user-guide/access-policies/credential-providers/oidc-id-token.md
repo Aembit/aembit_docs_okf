@@ -5,7 +5,7 @@ description: "How to create an OIDC ID Token Credential Provider"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/oidc-id-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Create an OIDC ID Token Credential Provider
@@ -63,7 +63,7 @@ To create an OIDC ID Token Credential Provider, follow these steps:
 
    Set the **Absolute Token Lifetime** to control how long refresh tokens remain valid for exchanging for new access tokens after initial issuance. This value must be greater than the **Lifetime** value. The absolute token lifetime doesn’t reset with each refresh token exchange. Once it expires, the client must complete a new authorization flow.
 
-   With refresh token support on, each user sign-in through the MCP Identity Gateway creates an [MCP user session](../mcp-identity-gateway/mcp-user-sessions.md) that an administrator can revoke. With it off, Aembit creates no sessions. Turning it off on an existing Credential Provider opens a **Disable Refresh Token Support?** confirmation, which warns that active sessions can no longer refresh their tokens.
+   With refresh token support on, each end-user sign-in through MCP Identity Gateway creates an [MCP user session](../mcp-identity-gateway/mcp-user-sessions.md) that an administrator can revoke. With it off, Aembit creates no sessions. Turning it off on an existing Credential Provider opens a **Disable Refresh Token Support?** confirmation, which warns that active sessions can no longer refresh their tokens.
 
 8. (Optional) For **Custom Claims**, click **New Claim**.
 

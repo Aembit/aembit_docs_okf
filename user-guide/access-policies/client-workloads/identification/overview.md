@@ -5,7 +5,7 @@ description: "A high-level description of Client Workload Identifiers in Aembit.
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Client Workload Identifiers overview
@@ -240,7 +240,7 @@ The following sections are the different identification methods available:
 
 ![Client Workload Icon](https://docs.aembit.io/aembit-icons/client-workload.svg)
 
-[User Group](user-group.md)Identify MCP Identity Gateway users by their groups in an OIDC Identity Provider.
+[User Group](user-group.md)Identify MCP Identity Gateway end users by their groups in an OIDC Identity Provider.
 
 →
 

@@ -5,7 +5,7 @@ description: "Connect Microsoft Copilot Studio agents to enterprise MCP servers 
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/connect-copilot-studio/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Connect Microsoft Copilot Studio
@@ -20,7 +20,7 @@ The following diagram shows the high-level flow from a Copilot Studio agent thro
 
 ![Copilot Studio agent connecting through the Aembit MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/connect-copilot-studio-0.svg)
 
-1. A Copilot Studio agent connects to MCP Identity Gateway over Streamable HTTP transport and presents an OAuth 2.0 access token that identifies the Copilot Studio agent and user.
+1. A Copilot Studio agent connects to MCP Identity Gateway over Streamable HTTP transport and presents an OAuth 2.0 access token that identifies the Copilot Studio agent and end user.
 2. MCP Identity Gateway validates the token, requests policy evaluation from Aembit Cloud, and proxies the request to the target MCP server using credentials that Aembit manages.
 3. The MCP server processes the request and returns a response.
 4. MCP Identity Gateway relays the response back to the Copilot Studio agent.

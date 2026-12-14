@@ -4,7 +4,7 @@ title: "Securing AI agent access to your resources"
 description: "How Aembit secures AI agent access to enterprise resources through the Model Context Protocol (MCP)"
 resource: https://docs.aembit.io/get-started/use-cases/ai-agents/
 tags: ["use-case"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Securing AI agent access to your resources
@@ -29,17 +29,17 @@ The rest of this page focuses on user-driven AI agents, the most mature category
 
 Organizations want to deploy AI agents, but security and compliance requirements block progress. Without centralized identity controls, teams wait on security reviews, AI agents lack access to internal systems, and long-lived API keys distributed as workarounds create unmonitored risk.
 
-Aembit’s Model Context Protocol (MCP) integrations bring identity-based access control to AI agents through [blended identity](../../user-guide/access-policies/blended-identity.md), combining the user’s identity with the AI agent’s workload identity in every access decision. Instead of distributing static credentials to each AI agent, Aembit authenticates the user behind the AI agent and identifies which AI agent they are using. It then issues short-lived tokens based on your Access Policies.
+Aembit’s Model Context Protocol (MCP) integrations bring identity-based access control to AI agents through [blended identity](../../user-guide/access-policies/blended-identity.md), combining the end user’s identity with the AI agent’s workload identity in every access decision. Instead of distributing static credentials to each AI agent, Aembit authenticates the end user behind the AI agent and identifies which AI agent they are using. It then issues short-lived tokens based on your Access Policies.
 
 Static API keys cannot scope access per AI agent or revoke access without rotation. Virtual Private Network (VPN)-based access does not distinguish AI agents from users. AI vendor built-in auth is provider-specific and not unified across systems. Aembit treats AI agents as workload identities with the same attestation, policy, and audit capabilities used for any other workload.
 
 With Aembit, you get:
 
-* Blended identity access control that evaluates both the user (through your IdP) and the AI agent (through workload identity) in a single access decision, not just “who is this user?” but “who is this user, using which AI agent?”
+* Blended identity access control that evaluates both the end user (through your IdP) and the AI agent (through workload identity) in a single access decision
 * Credential isolation, so AI agents never see the actual credentials for backend systems
-* Per-user credential scoping with an MCP User-Based or Enterprise Managed Access Token Credential Provider behind MCP Identity Gateway. Each user’s requests use their own downstream credentials, even when all users share one AI agent.
-* A centralized audit trail that logs every AI agent request with both user identity and AI agent identity
-* Instant revocation by disabling access for a specific user, AI agent type, or user-agent combination through policy changes, not credential rotation
+* Credential scoping for each end user with an MCP User-Based or Enterprise Managed Access Token Credential Provider behind MCP Identity Gateway. Each end user’s requests use their own downstream credentials, even when all end users share one AI agent.
+* A centralized audit trail that logs every AI agent request with both end-user identity and AI agent identity
+* Instant revocation by disabling access for a specific end user, an AI agent type, or one end user’s use of one AI agent through policy changes, not credential rotation
 
 ## Real example: securing Claude Desktop access
 
@@ -52,11 +52,11 @@ Your team wants to use Claude Desktop to query Jira issues and search Confluence
 
 With Aembit, this flow looks different:
 
-![Claude Desktop MCP authorization flow showing user authentication through identity provider, policy evaluation in Aembit, and token-based access to enterprise resources](https://docs.aembit.io/d2/docs/get-started/use-cases/ai-agents-1.svg)
+![Claude Desktop MCP authorization flow showing end-user authentication through identity provider, policy evaluation in Aembit, and token-based access to enterprise resources](https://docs.aembit.io/d2/docs/get-started/use-cases/ai-agents-1.svg)
 
-When a user opens Claude Desktop and connects to your MCP server, the [MCP Authorization Server](../../user-guide/deploy-install/mcp-authorization-server/overview.md) intercepts the connection. Aembit redirects the user to your identity provider to authenticate. After the user authenticates, Aembit evaluates your [Access Policies](../concepts/access-policies.md) to determine whether this user, at this time, from this location, gets access.
+When an end user opens Claude Desktop and connects to your MCP server, the [MCP Authorization Server](../../user-guide/deploy-install/mcp-authorization-server/overview.md) intercepts the connection. Aembit redirects the end user to your identity provider to authenticate. After the end user authenticates, Aembit evaluates your [Access Policies](../concepts/access-policies.md) to determine whether this end user, at this time, from this location, gets access.
 
-If approved, Aembit issues a short-lived token that the MCP server validates. The user’s Claude Desktop session can now access Jira and Confluence through MCP. The actual API credentials never leave Aembit’s control.
+If approved, Aembit issues a short-lived token that the MCP server validates. The end user’s Claude Desktop session can now access Jira and Confluence through MCP. The actual API credentials never leave Aembit’s control.
 
 How MCP OAuth 2.1 authorization works
 
@@ -64,17 +64,17 @@ The [Model Context Protocol (MCP) specification](https://spec.modelcontextprotoc
 
 * AI agent clients do not need static credentials to authenticate to the MCP Authorization Server (no pre-shared secrets)
 * The AI agent registers itself at runtime, receives a client ID, and uses Proof Key for Code Exchange (PKCE) to complete the OAuth flow
-* After user authentication, the MCP Authorization Server issues a token with a limited lifetime (default 1 hour), which the AI agent uses to access the MCP server
+* After end-user authentication, the MCP Authorization Server issues a token with a limited lifetime (default 1 hour), which the AI agent uses to access the MCP server
 
-This differs from traditional OAuth 2.0 by eliminating client secrets, since AI agents running on user devices cannot protect stored secrets. It also requires PKCE for all clients, not just public clients.
+This differs from traditional OAuth 2.0 by eliminating client secrets, since AI agents running on end-user devices cannot protect stored secrets. It also requires PKCE for all clients, not just public clients.
 
 MCP Authorization Server vs. MCP Identity Gateway
 
 Aembit offers two components for securing MCP traffic:
 
-**MCP Authorization Server** Issues short-lived tokens to AI agents after user authentication. The AI agent holds the token and presents it to the MCP server on each request. Implements blended identity through a single Access Policy that evaluates both user and AI agent.
+**MCP Authorization Server** Issues short-lived tokens to AI agents after end-user authentication. The AI agent holds the token and presents it to the MCP server on each request. Implements blended identity through a single Access Policy that evaluates both the end user and the AI agent.
 
-**MCP Identity Gateway** Proxies all MCP traffic through Aembit, so the AI agent never holds any credential, not even the short-lived token. Every MCP request flows through MCP Identity Gateway, which validates the user’s identity and injects credentials for each request. Extends blended identity across two Access Policies. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, each user’s credentials stay isolated for each downstream MCP server.
+**MCP Identity Gateway** Proxies all MCP traffic through Aembit, so the AI agent never holds any credential, not even the short-lived token. Every MCP request flows through MCP Identity Gateway, which validates the end user’s identity and injects credentials for each request. Extends blended identity across two Access Policies. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, each end user’s credentials stay isolated for each downstream MCP server.
 
 MCP Identity Gateway provides the strongest security but introduces latency and a single point of failure. It gives zero credential exposure to the AI agent. The authorization server model is simpler and sufficient for most use cases, as the short-lived tokens expire fast and scope to specific resources. Both models implement [blended identity](../../user-guide/access-policies/blended-identity.md), combining user and workload identity in every access decision.
 
@@ -84,9 +84,9 @@ AI agents introduce security challenges that traditional secret management does 
 
 Unlike scripts or applications, AI agents make decisions about what to access and when. An AI agent might query your entire Jira backlog or search Confluence for sensitive keywords. Blended identity policies let you scope access based on both the user and the AI agent. You can allow your security team to use Claude Desktop for vulnerability data while restricting engineering to Jira and Confluence only.
 
-As AI assistants become standard developer tools, every employee needs access to backend systems. Distributing static credentials to hundreds of AI agent configurations creates significant risk. Blended identity eliminates this problem. With an MCP User-Based or Enterprise Managed Access Token Credential Provider behind MCP Identity Gateway, each user’s requests use their own downstream credentials, which Aembit never shares across users.
+As AI assistants become standard developer tools, every employee needs access to backend systems. Distributing static credentials to hundreds of AI agent configurations creates significant risk. Blended identity eliminates this problem. With an MCP User-Based or Enterprise Managed Access Token Credential Provider behind MCP Identity Gateway, each end user’s requests use their own downstream credentials. Aembit never shares those credentials across end users.
 
-When an AI agent takes an action on behalf of a user, compliance teams need to know who was responsible. Aembit’s logging ties every MCP request to both a verified user identity and the specific AI agent that made the request.
+When an AI agent acts for an end user, compliance teams need to know who was responsible. Aembit’s logging ties every MCP request to both a verified end-user identity and the specific AI agent that made the request.
 
 Aembit’s AI agent security is not a separate product. It leverages the same [Trust Providers](../concepts/trust-providers.md), [Credential Providers](../concepts/credential-providers.md), and [Access Policies](../concepts/access-policies.md) you use for securing service-to-service communication. The MCP Authorization Server is an integration layer on top of Aembit’s workload IAM foundation, and it extends to new AI agent types without rebuilding the security model.
 

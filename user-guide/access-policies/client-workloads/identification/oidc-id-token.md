@@ -5,7 +5,7 @@ description: "How to identify workloads using a custom claim from an OIDC ID tok
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/oidc-id-token/
 interface: web-ui
 tags: ["generic", "identification", "client-workload", "access-policy"]
-timestamp: 2026-11-12T11:50:23-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # OIDC ID Token
@@ -20,7 +20,7 @@ Use this identifier to restrict access based on custom or non-standard token att
 
 > **Array-valued claims are not supported**
 >
-> This identifier matches scalar string values only. If the claim you specify contains an array of values (for example, `"groups": ["engineering", "platform"]`), the match fails. Use a claim that contains a single string value. To match a user’s identity provider groups, use the [User Group](user-group.md) identifier instead.
+> This identifier matches scalar string values only. If the claim you specify contains an array of values (for example, `"groups": ["engineering", "platform"]`), the match fails. Use a claim that contains a single string value. To match an end user’s identity provider groups, use the [User Group](user-group.md) identifier instead.
 
 ## Applicable deployment type
 

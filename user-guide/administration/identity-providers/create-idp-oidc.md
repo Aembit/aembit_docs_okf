@@ -5,7 +5,7 @@ description: "How to create an OIDC 1.0 Identity Provider for Single Sign-On"
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/create-idp-oidc/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-10T14:41:12-08:00
 ---
 
 # Create an OIDC 1.0 Identity Provider
@@ -26,7 +26,7 @@ Before you configure an OIDC 1.0 Identity Provider, ensure:
 
 * You have registered Aembit as an OIDC application in your Identity Provider and have the necessary credentials (such as Client ID and, if applicable, Client Secret) available.
 
-* You have your Identity Provider’s base URL (also called the issuer URL or OIDC discovery endpoint).
+* You have your Identity Provider’s issuer URL.
 
 * You have your OIDC application’s Client ID from your Identity Provider.
 
@@ -40,7 +40,7 @@ Before you configure an OIDC 1.0 Identity Provider, ensure:
 >
 > Aembit recommends using Public Private Keypair when your IdP supports it.
 >
-> **Limitation**: The SSO Access Token Passthrough Credential Provider refreshes user tokens only with Client Secret. To use that Credential Provider, choose Client Secret, and set your IdP to accept `client_secret_post` for refresh.
+> **Limitation**: The SSO Access Token Passthrough Credential Provider refreshes end-user tokens only with Client Secret. To use that Credential Provider, choose Client Secret, and set your IdP to accept `client_secret_post` for refresh.
 
 ## Configure an OIDC 1.0 Identity Provider
 
@@ -66,7 +66,7 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
    * **Identity Provider Type** - Select **OIDC 1.0** from the dropdown.
 
-   * **Identity Provider Base URL** - The OIDC base URL of your Identity Provider, typically the issuer URL or OIDC discovery endpoint. See [Provider-specific examples](#provider-specific-examples) to find this URL, then click **URL Discovery** to fill **Authorization Server Issuer** and **Token URL (Optional)** from its discovery document.
+   * **Identity Provider Base URL** - The issuer URL of your Identity Provider, including any path. See [Provider-specific examples](#provider-specific-examples) to find this URL, then click **URL Discovery** to fill **Authorization Server Issuer** and **Token URL (Optional)** from its discovery document.
 
    * **Token URL (Optional)** - Leave it empty to use the token endpoint from your IdP’s discovery document. When that document lists the wrong one, click **URL Discovery** first, then enter an HTTPS token endpoint for Aembit to use instead, because **URL Discovery** overwrites this field.
 
@@ -80,7 +80,7 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
      * If your IdP sends group names only for a requested scope, add that scope when Access Policies match user groups. See [Configure user group lookup](user-group-lookup.md).
 
-     * Add `offline_access` if you use the [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/mcp-enterprise-managed-access-token.md) Credential Provider, so that Aembit receives a refresh token for each user. See [Prepare the Identity Provider for enterprise-managed access](../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md).
+     * Add `offline_access` if you use the [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/mcp-enterprise-managed-access-token.md) Credential Provider, so that Aembit receives a refresh token for each end user. See [Prepare the Identity Provider for enterprise-managed access](../../access-policies/credential-providers/mcp-enterprise-managed-access-token-idp.md).
 
      * Add `offline_access` if you use the SSO Access Token Passthrough Credential Provider, and configure your IdP application to issue refresh tokens.
 
@@ -104,7 +104,7 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
    See [Configure automatic user creation](automatic-user-creation.md) for more information.
 
-7. Optionally, on the **Details** tab, turn on **User Groups & MCP Policy Access** so Aembit can read your users’ groups from UserInfo and keep them current for Access Policies. See [Configure user group lookup](user-group-lookup.md).
+7. Optionally, on the **Details** tab, turn on **User Groups & MCP Policy Access** so Aembit can read your end users’ groups from UserInfo and keep them current for Access Policies. See [Configure user group lookup](user-group-lookup.md).
 
 8. Click **Save**.
 
@@ -194,7 +194,9 @@ When a Dynamic value does not resolve, Aembit stops before it sends the authoriz
 
   2. Copy the **Client ID** from the application’s settings.
 
-  3. For the **Identity Provider Base URL**, use your Okta domain in this format: `https://your-domain.okta.com`
+  3. For the **Identity Provider Base URL**, use your Okta domain in this format: `https://your-org.okta.com`
+
+     If an MCP Identity Gateway dynamic claim reads a claim you added to an Okta custom authorization server, use that server’s URL instead, such as `https://your-org.okta.com/oauth2/default`. See [Trust Provider in Set up MCP Identity Gateway](../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#trust-provider).
 
   4. If using **Public Private Keypair**:
 
@@ -316,5 +318,5 @@ The following sections describe common issues you might encounter when setting u
 * [Automatic User Creation](automatic-user-creation.md) - Configure automatic user creation with Identity Providers
 * [How to set up Okta SSO with your Aembit Tenant](okta/set-up-sso.md) - Set up Okta SSO with the Aembit integration from the Okta app catalog
 * [Sign-On Policy](../sign-on-policy/overview.md) - Configure Sign-On policies including SSO requirements
-* [Configure user group lookup](user-group-lookup.md) - Let Access Policies match the groups your users belong to
-* [Set up embedded user authorization](../../access-policies/mcp-identity-gateway/setup-embedded-user-authorization.md) - Let your application authorize people for MCP servers through this Identity Provider
+* [Configure user group lookup](user-group-lookup.md) - Let Access Policies match the groups your end users belong to
+* [Set up embedded user authorization](../../access-policies/mcp-identity-gateway/setup-embedded-user-authorization.md) - Let your application authorize end users for MCP servers through this Identity Provider

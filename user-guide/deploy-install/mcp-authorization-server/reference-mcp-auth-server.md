@@ -5,7 +5,7 @@ description: "Configuration options, endpoints, and error codes for the Aembit M
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-authorization-server/reference-mcp-auth-server/
 interface: mcp
 tags: ["mcp-authorization-server", "deploy-install"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # MCP Authorization Server reference
@@ -223,14 +223,14 @@ MCP resource servers validate access tokens using standard OAuth practices:
 
 Tokens issued by the MCP Authorization Server include these standard claims:
 
-| Claim   | Description                                              |
-| ------- | -------------------------------------------------------- |
-| `iss`   | Token issuer - your Aembit tenant’s `.id.` subdomain     |
-| `aud`   | Intended audience - your MCP resource server URL         |
-| `sub`   | Authenticated user identifier from the identity provider |
-| `scope` | Authorized scopes for the request                        |
-| `exp`   | Token expiration timestamp                               |
-| `iat`   | Token issuance timestamp                                 |
+| Claim   | Description                                                    |
+| ------- | -------------------------------------------------------------- |
+| `iss`   | Token issuer - your Aembit Tenant’s `.id.` subdomain           |
+| `aud`   | Intended audience - your MCP resource server URL               |
+| `sub`   | Authenticated end user’s identifier from the identity provider |
+| `scope` | Authorized scopes for the request                              |
+| `exp`   | Token expiration timestamp                                     |
+| `iat`   | Token issuance timestamp                                       |
 
 ### JWKS endpoint
 

@@ -4,7 +4,7 @@ title: "MCP Authorization Server concepts"
 description: "Conceptual deep-dive of Aembit's MCP Authorization Server including access control, client authentication, token handling, and URL configuration."
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-authorization-server/concepts-mcp-auth-server/
 tags: ["mcp-authorization-server", "deploy-install"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # MCP Authorization Server concepts
@@ -19,9 +19,9 @@ Aembit’s MCP Authorization Server uses Aembit Access Policies to control acces
 
 * **Server Workload** - Identifies which MCP server the client wants to access. The Server Workload configuration (host, port, path) must align with your MCP server’s URL and the `resource` parameter. See [URL configuration alignment](#url-configuration-alignment) for details.
 
-* **Trust Provider** - Validates user identity during the authorization flow. For MCP with human authentication, the OIDC ID Token Trust Provider matches claims (issuer, audience, subject) from your identity provider to verify the user. When [Enforce SSO is off](#how-no-user-auth-authorization-works) on the Client Workload, the policy needs no Trust Provider.
+* **Trust Provider** - For MCP with human authentication, the OIDC ID Token Trust Provider validates end-user identity by matching claims (issuer, audience, subject) from your identity provider. When [Enforce SSO is off](#how-authorization-works-with-enforce-sso-off) on the Client Workload, the policy needs no Trust Provider.
 
-* **Access Conditions** - Adds context-based restrictions such as time-of-day or geolocation. For geolocation conditions, both the MCP client’s IP and the user’s browser IP must satisfy the restriction.
+* **Access Conditions** - Adds context-based restrictions such as time-of-day or geolocation. For geolocation conditions, both the MCP client’s IP and the end user’s browser IP must satisfy the restriction.
 
 * **Credential Provider** - Generates the access token that the MCP client uses to authenticate with the MCP server. The token includes an audience claim matching the Server Workload and uses the configured signing algorithm (ES256 (default) or RSA).
 
@@ -31,14 +31,14 @@ For step-by-step configuration, see [Set up the MCP Authorization Server](../../
 
 The Access Policy components are also described using **left-side** and **right-side** terminology. These are terms you’ll encounter in Aembit documentation and support conversations.
 
-* **Left-side auth** - the inbound authentication side. The Trust Provider validates user identity, and the Client Workload identifies which MCP client application is requesting access.
+* **Left-side auth** - the inbound authentication side. The Trust Provider validates end-user identity, and the Client Workload identifies which MCP client application is requesting access.
 * **Right-side auth** - the outbound credential side. The Credential Provider generates the access token, and the Server Workload defines the MCP server the token targets.
 
 ## MCP Authorization Server architecture
 
 This diagram shows how Aembit’s MCP Authorization Server fits into the MCP ecosystem. Aembit sits between MCP clients and MCP servers, applying Access Policy controls to authorization flows.
 
-The authorization flow differs depending on your configuration. When **Enforce SSO** is on for your Client Workload (the default), users authenticate through your identity provider. Select your protocol to see the flow. When **Enforce SSO** is off, the flow skips user authentication entirely.
+The authorization flow differs depending on your configuration. When **Enforce SSO** is on for your Client Workload (the default), end users authenticate through your identity provider. Select your protocol to see the flow. When **Enforce SSO** is off, the flow skips end-user authentication entirely.
 
 * OIDC
 
@@ -48,16 +48,16 @@ The authorization flow differs depending on your configuration. When **Enforce S
 
   ![MCP Authorization Server architecture with SAML identity provider](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-authorization-server/concepts-mcp-auth-server-1.svg)
 
-* No user auth
+* Enforce SSO off
 
-  ![MCP Authorization Server architecture without user authentication (Enforce SSO disabled)](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-authorization-server/concepts-mcp-auth-server-2.svg)
+  ![MCP Authorization Server architecture with Enforce SSO off](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-authorization-server/concepts-mcp-auth-server-2.svg)
 
 ### How OIDC authorization works
 
-1. **Initiate command** - The user runs a command in their MCP client (like Gemini CLI)
+1. **Initiate command** - The end user runs a command in their MCP client (like Gemini CLI)
 2. **Register and request auth** - The MCP client registers with Aembit and requests authorization
-3. **Redirect to IdP** - Aembit redirects the user’s browser to the OIDC identity provider
-4. **Authenticate** - The user signs in with their corporate credentials
+3. **Redirect to IdP** - Aembit redirects the end user’s browser to the OIDC identity provider
+4. **Authenticate** - The end user signs in with their corporate credentials
 5. **Return ID token** - The identity provider returns an OIDC ID token to Aembit’s Trust Provider
 6. **Verify** - The Trust Provider validates the ID token claims (issuer, audience, subject)
 7. **Check** - Access Conditions check contextual factors (time, location)
@@ -66,27 +66,26 @@ The authorization flow differs depending on your configuration. When **Enforce S
 
 ### How SAML authorization works
 
-1. **Initiate command** - The user runs a command in their MCP client (like Gemini CLI)
+1. **Initiate command** - The end user runs a command in their MCP client (like Gemini CLI)
 2. **Register and request auth** - The MCP client registers with Aembit and requests authorization
-3. **Redirect to IdP** - Aembit redirects the user’s browser to the SAML identity provider
-4. **Authenticate** - The user signs in with their corporate credentials
+3. **Redirect to IdP** - Aembit redirects the end user’s browser to the SAML identity provider
+4. **Authenticate** - The end user signs in with their corporate credentials
 5. **Return SAML assertion** - The identity provider returns a SAML assertion to Aembit’s Trust Provider
 6. **Verify** - The SAMLv2 Response Trust Provider validates the SAML assertion
 7. **Check** - Access Conditions check contextual factors (time, location)
 8. **Issue access token** - The Credential Provider generates a JWT access token
 9. **Access with bearer token** - The MCP client uses the token to access the protected MCP server
 
-### How no-user-auth authorization works
+### How authorization works with Enforce SSO off
 
-1. **Initiate command** - The user runs a command in their MCP client (like Gemini CLI)
-2. **Register and request auth** - The MCP client registers with Aembit and requests authorization
-3. **Check** - Access Conditions check contextual factors (time, location) using the MCP client’s IP address
-4. **Issue access token** - The Credential Provider generates a JWT access token
-5. **Access with bearer token** - The MCP client uses the token to access the protected MCP server
+1. **Register and request auth** - The MCP client registers with Aembit and requests authorization
+2. **Check** - Access Conditions check contextual factors (time, location) using the MCP client’s IP address
+3. **Issue access token** - The Credential Provider generates a JWT access token
+4. **Access with bearer token** - The MCP client uses the token to access the protected MCP server
 
-> **No user authentication or Trust Provider**
+> **No end-user sign-in or Trust Provider**
 >
-> When Enforce SSO is off on the Client Workload, the MCP Authorization Server skips user authentication entirely. The flow includes no browser redirect, no identity provider interaction, and no Trust Provider validation. The Credential Provider still generates the access token, and Access Conditions still apply.
+> When Enforce SSO is off on the Client Workload, the MCP Authorization Server skips end-user sign-in entirely. The flow includes no browser redirect, no identity provider interaction, and no Trust Provider validation. The Credential Provider still generates the access token, and Access Conditions still apply.
 
 For guidance on choosing between OIDC and SAML, see [MCP Authorization Server overview](overview.md#choosing-between-oidc-and-saml).
 
@@ -108,7 +107,9 @@ To configure a Client Workload that uses CIMD, see [CIMD Client ID](../../access
 
 ### Redirect URIs
 
-In OAuth 2.1, a redirect URI is the callback URL where the Authorization Server sends users after they authenticate. When an MCP client registers through Dynamic Client Registration, it provides its redirect URI, which tells the Authorization Server where to send the authorization code after successful authentication.
+In OAuth 2.1, a redirect URI is the callback URL where the Authorization Server sends users after they authenticate.
+
+When an MCP client registers through Dynamic Client Registration, it provides its redirect URI, which tells the Authorization Server where to send the authorization code after successful authentication.
 
 For details on the OAuth 2.1 redirect flow, see [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-3.1.2).
 
@@ -171,7 +172,7 @@ Key behaviors:
 * **Lifetime constraint** - The Absolute Token Lifetime must be greater than the access token Lifetime to allow at least one token exchange.
 * **MCP-only** - The MCP Authorization Server only returns refresh tokens for MCP flows. Agent Proxy flows don’t return refresh tokens, even when you enable this option on the Credential Provider.
 
-An OIDC ID Token Credential Provider with **Enable Refresh Token Support** turned on creates an [MCP user session](../../access-policies/mcp-identity-gateway/mcp-user-sessions.md) for each user sign-in through the MCP Identity Gateway. An administrator can revoke a session, and its refresh tokens then stop working.
+An OIDC ID Token Credential Provider with **Enable Refresh Token Support** turned on creates an [MCP user session](../../access-policies/mcp-identity-gateway/mcp-user-sessions.md) for each end-user sign-in through MCP Identity Gateway. An administrator can revoke a session, and its refresh tokens then stop working.
 
 To configure refresh token support, see [OIDC ID Token](../../access-policies/credential-providers/oidc-id-token.md) or [Aembit Access Token](../../access-policies/credential-providers/aembit-access-token.md).
 

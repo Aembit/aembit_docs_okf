@@ -3,7 +3,7 @@ type: explanation
 title: "How Aembit works"
 description: "A simplified description of how Aembit works, including its architecture and components"
 resource: https://docs.aembit.io/get-started/how-aembit-works/
-timestamp: 2026-11-05T18:18:07-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # How Aembit works
@@ -326,7 +326,7 @@ The following diagram is a simplified illustration of the Access Policy evaluati
 
 ![End-to-end Access Policy evaluation flow from Client Workload request through Aembit Edge and Cloud to authenticated Server Workload access](https://docs.aembit.io/d2/docs/get-started/how-aembit-works-8.svg)
 
-AI-agent and MCP access follows this same policy model, with one addition. Before issuing a credential, the Access Policy evaluates both the agent’s workload identity and the user’s identity. The agent-specific flow is already diagrammed in [securing AI agent access](use-cases/ai-agents.md) and the [MCP Identity Gateway concepts](../user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md).
+AI-agent and MCP access follows this same policy model, with one addition. Before issuing a credential, the Access Policy evaluates both the AI agent’s workload identity and the end user’s identity. The agent-specific flow is already diagrammed in [securing AI agent access](use-cases/ai-agents.md) and the [MCP Identity Gateway concepts](../user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md).
 
 ## Additional resources
 

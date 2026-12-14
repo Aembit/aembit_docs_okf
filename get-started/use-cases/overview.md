@@ -4,7 +4,7 @@ title: "Aembit use cases"
 description: "Find the right starting point for your Aembit implementation"
 resource: https://docs.aembit.io/get-started/use-cases/
 tags: ["use-case"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Aembit use cases
@@ -19,11 +19,11 @@ Aembit replaces static secrets with identity-based access. It secures two kinds 
 
 Aembit secures AI access in both directions: AI agents reaching into your systems (directly or through MCP servers), and your own applications reaching out to LLM APIs. All three use cases share the same identity-first model.
 
-[Securing AI agent access to your resources](ai-agents.md)Secure Claude Desktop, Gemini CLI, and other MCP clients with user-level access control and full audit trails.
+[Securing AI agent access to your resources](ai-agents.md)Secure Claude Desktop, Gemini CLI, and other MCP clients with access control for each end user and full audit trails.
 
 →
 
-[Securing MCP server access](mcp-server-access.md)Front your MCP servers with the Identity Gateway so AI agents hold no credentials and every request is audited per user.
+[Securing MCP server access](mcp-server-access.md)Front your MCP servers with the Identity Gateway so AI agents hold no credentials and every request is audited per end user.
 
 →
 

@@ -3,7 +3,7 @@ type: reference
 title: "What is Aembit?"
 description: "An overview of Aembit, its core principles, and key capabilities"
 resource: https://docs.aembit.io/get-started/
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # What is Aembit?
@@ -105,7 +105,7 @@ This helps implement Zero Trust principles for workloads and reduces risk by:
 * Reducing attack surface by eliminating long-lived static credentials.
 * Providing standardized logging of all access attempts for troubleshooting and audit trails.
 * Enabling identity-based security without requiring deep security expertise from application developers.
-* Applying the same conditional-access controls (time, location, security posture) to AI agent access, and revoking a specific user, user-agent combination, or all AI agents through policy, without rotating credentials.
+* Applying the same conditional-access controls (time, location, security posture) to AI agent access, and revoking a specific end user, an end user’s access through one AI agent, or all AI agents through policy, without rotating credentials.
 
 ![](https://docs.aembit.io/aembit-icons/lightbulb-light.svg)
 
@@ -136,19 +136,19 @@ The following sections detail Aembit’s primary capabilities, each with an exam
 
 ### Blended identity for AI agents
 
-For user-driven AI agents, Aembit evaluates a blended identity in a single Access Policy: the human user’s identity (from your identity provider) together with the AI agent’s workload identity.
+For AI agents that act for end users, Aembit evaluates a blended identity in a single Access Policy. It combines the end user’s identity from your identity provider with the AI agent’s workload identity.
 
-For example, an employee uses Claude Desktop to query Jira and search Confluence through an MCP server. Aembit authenticates the user through your IdP, identifies the AI agent by its workload identity, and issues a short-lived token scoped to both. The security team can then use an AI agent to reach the vulnerability scanner while engineering reaches only Jira and Confluence.
+For example, an employee uses Claude Desktop to query Jira and search Confluence through an MCP server. Aembit authenticates the end user through your IdP, identifies the AI agent by its workload identity, and issues a short-lived token scoped to both. The security team can then use an AI agent to reach the vulnerability scanner while engineering reaches only Jira and Confluence.
 
-Every access event carries both the user and the AI agent (dual attribution), and you enforce least privilege at the AI agent layer. You can revoke a specific user, user-agent combination, or all AI agents through policy, without rotating credentials.
+Every access event carries both the end user and the AI agent (dual attribution), and you enforce least privilege at the AI agent layer. You can revoke a specific end user, an end user’s access through one AI agent, or all AI agents through policy, without rotating credentials.
 
 ### Zero-credential MCP access
 
 For AI agents and MCP clients, Aembit’s MCP Identity Gateway sits in front of your MCP servers as a transparent proxy. It enforces Access Policies and injects per-request credentials that Aembit manages, so the AI agent never holds credentials for the MCP servers it reaches.
 
-For example, an engineering team points Claude Desktop at MCP Identity Gateway instead of connecting to MCP servers directly. Aembit authenticates each user, applies your Access Policies, and injects credentials per request, so the AI agent holds none of them. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, each user gets their own credentials. Each user’s access then stays isolated from the rest.
+For example, an engineering team points Claude Desktop at MCP Identity Gateway instead of connecting to MCP servers directly. Aembit authenticates each end user, applies your Access Policies, and injects credentials per request, so the AI agent holds none of them. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, each end user gets their own credentials. Each end user’s access then stays isolated from the rest.
 
-AI agents hold no downstream credentials, access follows the policies you define, and every request is attributable to a specific user, AI agent, and target MCP server.
+AI agents hold no downstream credentials, access follows the policies you define, and every request is attributable to a specific end user, AI agent, and target MCP server.
 
 ### Secretless workload authentication
 

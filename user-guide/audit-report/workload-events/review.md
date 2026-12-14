@@ -5,7 +5,7 @@ description: "How to view and filter Workload Events in the Aembit Reporting Das
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/review/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-09-08T23:32:41-07:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Review Workload Events
@@ -26,14 +26,14 @@ To see detailed information about workload events, follow these steps:
 
 The following filters are available:
 
-| Filter                           | Description                                                                                                                                               |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Timespan**                     | The period of time you would like to have event data displayed.                                                                                           |
-| **Application Protocols**        | The application protocol type to filter by.                                                                                                               |
-| **Severity**                     | Filter by event severity: `Error`, `Warning`, or `Info`.                                                                                                  |
-| **Server Workload Name**         | Filter by a specific Server Workload.                                                                                                                     |
-| **Client Workload Name**         | Filter by a specific Client Workload.                                                                                                                     |
-| **User (MCP App Protocol only)** | Filter MCP Workload Events to a specific user. Available only when filtering by `Application Protocol = MCP`. Matches the `application.mcp.userId` field. |
+| Filter                           | Description                                                                                                                                                   |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Timespan**                     | The period of time you would like to have event data displayed.                                                                                               |
+| **Application Protocols**        | The application protocol type to filter by.                                                                                                                   |
+| **Severity**                     | Filter by event severity: `Error`, `Warning`, or `Info`.                                                                                                      |
+| **Server Workload Name**         | Filter by a specific Server Workload.                                                                                                                         |
+| **Client Workload Name**         | Filter by a specific Client Workload.                                                                                                                         |
+| **User (MCP App Protocol only)** | Filter MCP Workload Events to a specific end user. Available only when filtering by `Application Protocol = MCP`. Matches the `application.mcp.userId` field. |
 
 > **Event timing**
 >

@@ -1,14 +1,14 @@
 ---
 type: definition
 title: "MCP Client"
-description: "An application (such as Claude Desktop, Claude Code, or Gemini CLI) that connects to MCP servers to access tools and resources on behalf of users."
+description: "An application (such as Claude Desktop, Claude Code, or Gemini CLI) that connects to MCP servers to access tools and resources on behalf of end users."
 tags: ["core-concepts"]
-timestamp: 2026-09-15T18:18:13-07:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # MCP Client
 
-An application (such as Claude Desktop, Claude Code, or Gemini CLI) that connects to MCP servers to access tools and resources on behalf of users.
+An application (such as Claude Desktop, Claude Code, or Gemini CLI) that connects to MCP servers to access tools and resources on behalf of end users.
 
 Learn more: [MCP Client](../user-guide/access-policies/mcp-authorization-server/setup-mcp-auth-server.md)
 

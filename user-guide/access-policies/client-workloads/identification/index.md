@@ -36,5 +36,5 @@
 * [Terraform Cloud Organization ID](terraform-cloud-id-token-organization-id.md) - How to identify Terraform Cloud Workloads using the organization ID from a Terraform Cloud Identity Token in Aembit
 * [Terraform Cloud Project ID](terraform-cloud-id-token-project-id.md) - How to identify Terraform Cloud Workloads using the project ID from a Terraform Cloud Identity Token in Aembit
 * [Terraform Cloud Workspace ID](terraform-cloud-id-token-workspace-id.md) - How to identify Terraform Cloud Workloads using the workspace ID from a Terraform Cloud Identity Token in Aembit
-* [User Group](user-group.md) - How to identify MCP Identity Gateway users by the groups they belong to in an OIDC Identity Provider
+* [User Group](user-group.md) - How to identify MCP Identity Gateway end users by the groups they belong to in an OIDC Identity Provider
 * [Using multiple Client Workload identifiers](client-workload-multiple-ids.md) - How to use multiple Client Workload identifiers to increase uniqueness across Client Workloads

@@ -5,7 +5,7 @@ description: "Reference for the MCP Identity Gateway—token formats, proxied me
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/reference-mcp-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-01T17:52:44-08:00
+timestamp: 2026-12-14T08:41:48-08:00
 ---
 
 # MCP Identity Gateway reference
@@ -20,11 +20,17 @@ The tokens and credentials used in each hop have different formats and purposes:
 
 | Token / Credential | Format                                     | Source                                                                                                                |
 | ------------------ | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Agent-to-Gateway   | Aembit-issued access token (typically JWT) | Issued by the Aembit Authorization Server after the user authenticates via a configured IdP                           |
+| Client-to-Gateway  | Aembit-issued access token (typically JWT) | Issued by the Aembit Authorization Server after the end user authenticates via a configured IdP                       |
 | Gateway-to-Server  | Varies by MCP server                       | Determined by the Credential Provider configuration (for example, OAuth 2.0 access token via Authorization Code flow) |
 
-* **Agent-to-Gateway tokens** - The Aembit Authorization Server issues these tokens after it authenticates the user via an external identity provider (such as Google, Okta, or Microsoft Entra ID). The MCP Identity Gateway validates these tokens using Aembit’s signing keys, whether the keys sign with RS256 or ES256. A token’s audience must be the MCP Identity Gateway’s `/mcp` endpoint URL or the MCP Identity Gateway URL itself, either with or without a trailing slash. The MCP Identity Gateway accepts a token for up to 3 seconds after it expires.
+* **Client-to-Gateway tokens** - The Aembit Authorization Server issues these tokens after it authenticates the end user via an external identity provider (such as Google, Okta, or Microsoft Entra ID).
+
+  * MCP Identity Gateway validates these tokens using Aembit’s signing keys, whether the keys sign with RS256 or ES256.
+  * A token’s audience must be MCP Identity Gateway’s `/mcp` endpoint URL or the MCP Identity Gateway URL itself, either with or without a trailing slash.
+  * MCP Identity Gateway accepts a token for up to 3 seconds after it expires.
+
 * **Gateway-to-Server credentials** - Aembit manages these via Credential Providers. For modern SaaS MCP servers, these are typically OAuth 2.0 access tokens obtained via the Authorization Code (3-legged OAuth) flow. Aembit may support other methods depending on how the MCP server authenticates.
+
 * **Credential caching** - The MCP Identity Gateway caches downstream MCP server credentials and configuration in memory to reduce latency. Cached credentials are short-lived and refreshed as needed; the MCP Identity Gateway doesn’t persist them to disk.
 
 ### Authentication sent to the MCP server
@@ -193,14 +199,14 @@ The MCP Identity Gateway also ends a session that stays idle, and a self-hosted 
 
 ## Connectivity requirements
 
-Aembit operates the MCP Identity Gateway endpoint at `https://<tenantId>.mcpgateway.aembit.io` (replace `<tenantId>` with your Aembit Tenant ID). For MCP clients to reach the MCP Identity Gateway, the network paths from your AI agent hosts must allow outbound HTTPS on port `443` to this hostname.
+Aembit operates the MCP Identity Gateway endpoint at `https://<tenant-id>.mcpgateway.aembit.io` (replace `<tenant-id>` with your Aembit Tenant ID). For MCP clients to reach the MCP Identity Gateway, the network paths from your AI agent hosts must allow outbound HTTPS on port `443` to this hostname.
 
-| Source                  | Destination                               | Port | Purpose                                           |
-| ----------------------- | ----------------------------------------- | ---- | ------------------------------------------------- |
-| MCP clients / AI agents | `https://<tenantId>.mcpgateway.aembit.io` | 443  | MCP requests over TLS                             |
-| MCP clients / AI agents | Your IdP (Okta, Google, Entra ID, etc.)   | 443  | User authentication during the initial OAuth flow |
+| Source                  | Destination                                | Port | Purpose                                               |
+| ----------------------- | ------------------------------------------ | ---- | ----------------------------------------------------- |
+| MCP clients / AI agents | `https://<tenant-id>.mcpgateway.aembit.io` | 443  | MCP requests over TLS                                 |
+| MCP clients / AI agents | Your IdP (Okta, Google, Entra ID, etc.)    | 443  | End-user authentication during the initial OAuth flow |
 
-MCP clients authenticate using access tokens (JWTs) issued by the Aembit Authorization Server after the user authenticates through your configured IdP. The MCP Identity Gateway validates tokens against the configured Trust Provider and uses streamable HTTP transport for server-to-client streaming.
+MCP clients authenticate using access tokens (JWTs) issued by the Aembit Authorization Server after the end user authenticates through your configured IdP. The MCP Identity Gateway validates tokens against the configured Trust Provider and uses streamable HTTP transport for server-to-client streaming.
 
 Aembit manages the MCP Identity Gateway’s outbound paths to the Aembit Cloud control plane, MCP servers, and IdP discovery endpoints, so these don’t require customer configuration. The Aembit-managed MCP Identity Gateway connects only to MCP servers at publicly reachable addresses.
 
@@ -230,12 +236,13 @@ Workload events in Aembit Cloud capture access patterns for audit and observabil
 > * Resource requests forwarded to upstream MCP servers
 > * Credential injection events
 > * Access Policy evaluation results for server access
+> * Handshake messages sent when MCP Identity Gateway opens a session with an upstream MCP server
 >
 > A request the Gateway rejects before it can trust the access token produces no workload event. That includes an access token whose signature doesn’t verify, and one that has expired or isn’t valid yet. The Gateway logs each access token it rejects. If you self-host the MCP Identity Gateway, check its [logs](#logs) for those requests.
 
 #### The `userId` field
 
-When an [identity provider](../../access-policies/trust-providers/overview.md) authenticates the MCP client, `mcp.request` and `mcp.response` workload events include a `userId` field containing the subject of the user’s OAuth or OIDC access token. This lets you attribute MCP activity to the specific authenticated user in audit reports.
+When an [identity provider](../../access-policies/trust-providers/overview.md) authenticates the MCP client, `mcp.request` and `mcp.response` workload events include a `userId` field containing the subject of the end user’s OAuth or OIDC access token. This lets you attribute MCP activity to the specific authenticated end user in audit reports.
 
 The `userId` field is absent when Aembit can’t identify the MCP client, such as when client workload identification fails.
 
@@ -243,7 +250,7 @@ The `userId` field is absent when Aembit can’t identify the MCP client, such a
 
 MCP Identity Gateway records workload events in Aembit Cloud that help you:
 
-* Answer “who did what” questions—which user and AI agent accessed which MCP server and tools, and when
+* Answer “who did what” questions—which end user and AI agent accessed which MCP server and tools, and when
 * Trace Access Policy decisions—which Access Policy allowed or denied a given request
 * Monitor behavior—connection patterns and error rates between AI agents and MCP servers
 
@@ -281,7 +288,7 @@ MCP Identity Gateway versions earlier than 1.35.6263 do not include the `aembit_
 
 ## Deployment model
 
-Aembit operates the MCP Identity Gateway as a managed service. Each Aembit Tenant has a per-Tenant MCP Identity Gateway endpoint at `https://<tenantId>.mcpgateway.aembit.io`.
+Aembit operates the MCP Identity Gateway as a managed service. Each Aembit Tenant has a per-Tenant MCP Identity Gateway endpoint at `https://<tenant-id>.mcpgateway.aembit.io`.
 
 * Aembit provisions, operates, and upgrades the MCP Identity Gateway.
 * Aembit handles TLS termination, certificate management, and runtime operations.
@@ -334,12 +341,12 @@ Open the following network paths for the host running a self-hosted MCP Identity
 
 #### Outbound
 
-| Port | Target           | Destination                    | Purpose                                       |
-| ---- | ---------------- | ------------------------------ | --------------------------------------------- |
-| 443  | Aembit Cloud     | `https://<tenantId>.aembit.io` | Authorization, Access Policy, and credentials |
-| 443  | MCP servers      | `https://<mcp-server-host>`    | Proxied MCP traffic                           |
-| 443  | IdP endpoints    | `https://<idp-host>/...`       | OAuth/OIDC user authentication                |
-| 5000 | Agent Controller | `http://localhost:5000`        | Registration (localhost only)                 |
+| Port | Target           | Destination                     | Purpose                                       |
+| ---- | ---------------- | ------------------------------- | --------------------------------------------- |
+| 443  | Aembit Cloud     | `https://<tenant-id>.aembit.io` | Authorization, Access Policy, and credentials |
+| 443  | MCP servers      | `https://<mcp-server-host>`     | Proxied MCP traffic                           |
+| 443  | IdP endpoints    | `https://<idp-host>/...`        | OAuth/OIDC end-user authentication            |
+| 5000 | Agent Controller | `http://localhost:5000`         | Registration (localhost only)                 |
 
 To limit a self-hosted MCP Identity Gateway to MCP servers at publicly reachable addresses, set [`AEMBIT_NETWORK_ACCESS_POLICY`](env-vars-mcp-gateway.md#aembit_network_access_policy) to `public`.
 
@@ -403,6 +410,7 @@ The default port is 9091 to avoid a collision with the Agent Controller, which e
 | `aembit_mcp_gateway_mcp_requests_processed_total`         | `counter`   | `tenant_id`, `method`, `outcome` | MCP requests the Gateway processed                                                                                                                                                |
 | `aembit_mcp_gateway_mcp_request_duration_seconds`         | `histogram` | `tenant_id`, `method`            | Time the Gateway spent processing an MCP request, excluding time spent waiting on MCP servers                                                                                     |
 | `aembit_mcp_gateway_tool_output_schema_validations_total` | `counter`   | `tenant_id`, `outcome`           | Completed tool results, by the result of the output schema check. `blocked` means the result didn’t match its tool’s output schema and the client received error `-32004` instead |
+| `aembit_mcp_gateway_task_tool_cache_lookups_total`        | `counter`   | `tenant_id`, `outcome`           | Lookups of the tool that created a task, made for `tasks/*` requests. A `miss` leaves the task’s result unchecked against the tool’s output schema                                |
 
 Fanout requests always report success here
 
@@ -452,6 +460,7 @@ For a request the Gateway fans out to your MCP servers, it builds the client res
 | `outcome`          | `aembit_mcp_gateway_aidr_guard_decisions_total`                                               | `scanned`, `fail_open`, or `fail_closed`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `outcome`          | `aembit_mcp_gateway_upstream_mcp_server_fanout_timeouts_total`                                | `timeout`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `outcome`          | `aembit_mcp_gateway_tool_output_schema_validations_total`                                     | `valid`, `blocked`, or `unchecked`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `outcome`          | `aembit_mcp_gateway_task_tool_cache_lookups_total`                                            | `hit` or `miss`. `miss` means the MCP Identity Gateway instance that received the `tasks/*` request has no record of the `tools/call` that created the task, such as when another instance handled it or the record expired                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `outcome`          | `aembit_mcp_gateway_upstream_mcp_server_http_requests_total`                                  | `success`, `auth_error`, `http_client_error`, `http_server_error`, `unreachable`, `blocked_request`, `blocked_response`, `timeout`, or `other_error`. `success` means the MCP server answered, including with an MCP error. `auth_error` means the MCP server returned HTTP `401`, `403`, or `407`, `http_client_error` means any other HTTP `4xx`, and `http_server_error` means HTTP `5xx`. `unreachable` means MCP Identity Gateway could not resolve or connect to the MCP server. `blocked_request` means MCP Identity Gateway refused to send the request. `blocked_response` means it refused the response, such as a response over its size limit or one that failed a Content Security or output schema check. `timeout` means the MCP server did not answer in time |
 | `outcome`          | `aembit_mcp_gateway_upstream_mcp_server_mcp_responses_total`                                  | `success`, `execution_error`, `handshake_error`, or `protocol_error`. `execution_error` means the MCP server accepted the request and the work failed, such as a tool call that returned an error or a task that failed. `handshake_error` means MCP Identity Gateway could not open an MCP session with the MCP server, including when the MCP server supports no compatible protocol version. `protocol_error` means any other MCP error, such as a JSON-RPC error                                                                                                                                                                                                                                                                                                          |
 | `protocol_version` | `aembit_mcp_gateway_upstream_mcp_server_mcp_responses_total`                                  | The MCP protocol version the session negotiated, such as `2025-11-25`. `other` means a version MCP Identity Gateway does not recognize, and `not_available` means no session negotiated one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |

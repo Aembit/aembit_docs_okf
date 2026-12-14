@@ -5,7 +5,7 @@ description: "How to identify an MCP client that authenticates as an OAuth confi
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/oauth-client-id/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # OAuth Client ID
@@ -47,7 +47,7 @@ Create the OAuth Private Client Trust Provider first, and copy the value of its 
 
 6. Click **+ Additional Client Identifier**, select **Redirect URI**, and enter the redirect URI that the MCP client uses for OAuth callbacks.
 
-7. Under **MCP Authorization Configuration**, leave **Enforce SSO** on, and select the Identity Providers your users sign in through.
+7. Under **MCP Authorization Configuration**, leave **Enforce SSO** on, and select the Identity Providers your end users sign in through.
 
    If the OAuth Private Client Trust Provider has **Do not show Aembit UI for errors** selected, select exactly one Identity Provider.
 

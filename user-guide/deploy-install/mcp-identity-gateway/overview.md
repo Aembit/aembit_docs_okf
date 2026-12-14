@@ -5,7 +5,7 @@ description: "Identity federation for MCP clients connecting to MCP servers thro
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-09T14:11:42-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # MCP Identity Gateway
@@ -20,7 +20,7 @@ AI agents connect to MCP Identity Gateway as if it were an MCP server. MCP Ident
 
 ### Enforces identity-aware policies
 
-MCP Identity Gateway validates the AI agent’s access token on every MCP request. It then asks Aembit Cloud to evaluate the Gateway-to-Server Access Policy for the target MCP server. Aembit Cloud evaluates the Client-to-Gateway Access Policy when the AI agent initially connects and obtains an access token. A Trust Provider validates user identity, and Credential Providers manage MCP server credentials, per user for the MCP User-Based and Enterprise Managed Access Token types.
+MCP Identity Gateway validates the AI agent’s access token on every MCP request. It then asks Aembit Cloud to evaluate the Gateway-to-Server Access Policy for the target MCP server. Aembit Cloud evaluates the Client-to-Gateway Access Policy when the AI agent initially connects and obtains an access token. A Trust Provider validates end-user identity, and Credential Providers manage MCP server credentials, for each end user under the MCP User-Based and Enterprise Managed Access Token types.
 
 ### Performs secure token exchange
 
@@ -36,17 +36,17 @@ AI agents connect to the MCP Identity Gateway endpoint instead of connecting dir
 
 ### Provides auditability
 
-MCP Identity Gateway produces structured logs that capture AI agent identity, user identity, target MCP server, and policy decisions. These logs integrate with [Log Streams](../../administration/log-streams/overview.md) for centralized observability.
+MCP Identity Gateway produces structured logs that capture AI agent identity, end-user identity, target MCP server, and policy decisions. These logs integrate with [Log Streams](../../administration/log-streams/overview.md) for centralized observability.
 
 ## When to use it
 
 Use MCP Identity Gateway when you need:
 
 * Centralized policy enforcement for all MCP traffic from AI agents, including both tool invocations and resource access
-* Auditability for which user and AI agent accessed which MCP server, tools, and resources
+* Auditability for which end user and AI agent accessed which MCP server, tools, and resources
 * Guarantees that AI agents never hold reusable credentials to critical systems
 
-MCP Identity Gateway targets those who need to secure, control, and audit access from AI agents to third-party and custom-built MCP servers. A single MCP Identity Gateway instance can route traffic to multiple MCP servers while sharing centralized policies across many users. Under an MCP User-Based or Enterprise Managed Access Token Credential Provider, each user’s own credentials isolate their access.
+MCP Identity Gateway targets those who need to secure, control, and audit access from AI agents to third-party and custom-built MCP servers. A single MCP Identity Gateway instance can route traffic to multiple MCP servers while sharing centralized policies across many end users. Under an MCP User-Based or Enterprise Managed Access Token Credential Provider, each end user’s own credentials isolate their access.
 
 ## Deployment options
 
@@ -62,12 +62,12 @@ You run MCP Identity Gateway as a service on a Linux host you provision and main
 
 ## How it works
 
-The following diagram shows the request flow from a user through MCP Identity Gateway:
+The following diagram shows the request flow from an end user through MCP Identity Gateway:
 
-![Request flow from a user through the MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/index-0.svg)
+![Request flow from an end user through the MCP Identity Gateway to an MCP server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/index-0.svg)
 
-1. A user sends a prompt to their large language model (LLM) client (AI agent).
-2. The AI agent connects to MCP Identity Gateway and presents a signed JSON Web Token (JWT) that identifies the AI agent and user.
+1. An end user sends a prompt to their large language model (LLM) client (AI agent).
+2. The AI agent connects to MCP Identity Gateway and presents a signed JSON Web Token (JWT) that identifies the AI agent and end user.
 3. MCP Identity Gateway validates the token, requests policy evaluation from Aembit Cloud, and proxies the request to the MCP server using credentials that Aembit manages. If token validation or policy evaluation fails, MCP Identity Gateway rejects the request (fail-closed).
 4. The MCP server processes the request and returns a response.
 5. MCP Identity Gateway relays the response back to the AI agent.
@@ -84,8 +84,8 @@ MCP Identity Gateway validates identity through three distinct processes: initia
 
 Before an AI agent can make MCP requests, it must obtain credentials through a one-time authentication flow:
 
-1. **User authentication** - The user authenticates to their identity provider (such as Google, Okta, or Microsoft Entra ID) through single sign-on (SSO).
-2. **Access token issuance** - The identity provider issues a signed access token containing the user’s identity claims (`iss`, `sub`, `aud`, `email`).
+1. **End-user authentication** - The end user authenticates to their identity provider (such as Google, Okta, or Microsoft Entra ID) through single sign-on (SSO).
+2. **Access token issuance** - The identity provider issues a signed access token containing the end user’s identity claims (`iss`, `sub`, `aud`, `email`).
 3. **Aembit access token issuance** - The Aembit Authorization Server validates the access token and issues an Aembit-signed access token (an OAuth 2.0 access token in JWT format).
 4. **Token storage** - The AI agent stores the Aembit access token for subsequent MCP requests.
 
@@ -98,7 +98,7 @@ On every MCP request, MCP Identity Gateway validates the token before processing
 1. **JWT format** - The AI agent presents an access token (a signed JWT) with each request.
 2. **Signature validation** - MCP Identity Gateway validates the token signature using Aembit’s signing keys (JWKS).
 3. **Audience check** - The token `aud` claim must match the MCP Identity Gateway URL.
-4. **Claims extraction** - MCP Identity Gateway extracts user identity and AI agent identity from the token.
+4. **Claims extraction** - MCP Identity Gateway extracts end-user identity and AI agent identity from the token.
 5. **Trust Provider validation** - The configured Trust Provider validates the token issuer, audience, and key material for your identity provider.
 
 If token validation fails, MCP Identity Gateway rejects the request immediately.
@@ -107,9 +107,9 @@ If token validation fails, MCP Identity Gateway rejects the request immediately.
 
 After token validation succeeds, MCP Identity Gateway requests policy evaluation from Aembit Cloud:
 
-1. **Client-to-Gateway policy** - Validates which MCP client is connecting and which user it represents.
+1. **Client-to-Gateway policy** - Validates which MCP client is connecting and which end user it represents.
 2. **Gateway-to-Server policy** - Authorizes access to the target MCP server. Optional Access Conditions can enforce time-based or geographic restrictions.
-3. **Credential retrieval** - The Credential Provider retrieves the user’s OAuth tokens for the target MCP server, or the shared key for an API Key Credential Provider.
+3. **Credential retrieval** - The Credential Provider retrieves the end user’s OAuth tokens for the target MCP server, or the shared key for an API Key Credential Provider.
 
 If policy evaluation fails, MCP Identity Gateway rejects the request and logs the decision.
 
@@ -121,7 +121,7 @@ MCP Identity Gateway provides the following security guarantees:
 
 * **Credential isolation** - AI agents never receive credentials for MCP servers. MCP Identity Gateway obtains and manages credentials on their behalf.
 * **Fail-closed behavior** - If token validation or policy evaluation fails, MCP Identity Gateway rejects the request. MCP Identity Gateway denies requests by default unless a policy explicitly allows them.
-* **Audit trail** - MCP Identity Gateway logs MCP traffic with AI agent identity, user identity, target server, and policy decision. Use it to see which AI agents and users accessed which MCP servers and when.
+* **Audit trail** - MCP Identity Gateway logs MCP traffic with AI agent identity, end-user identity, target server, and policy decision. Use it to see which AI agents and end users accessed which MCP servers and when.
 * **Centralized policy** - Aembit policies govern access, not scattered configurations in individual AI agents.
 
 ### What MCP Identity Gateway does not do
@@ -139,7 +139,7 @@ MCP Identity Gateway provides the following security guarantees:
 
 * [Concepts](concepts-mcp-gateway.md) - Architecture, security model, token handling, Access Policies, deployment patterns, and operational considerations
 * [Content Security](../../access-policies/mcp-identity-gateway/content-security-mcp-gateway.md) - How Content Security inspects MCP traffic in MCP Identity Gateway’s request path
-* [Client Workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md) - How MCP Identity Gateway identifies users in multi-user deployments
+* [Client Workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md) - How MCP Identity Gateway identifies end users in multi-user deployments
 * [Setup](../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md) - Configure your Aembit Tenant for managed MCP Identity Gateway, with validation steps
 * [Connect Microsoft Copilot Studio](connect-copilot-studio.md) - Connect Copilot Studio agents to enterprise MCP servers through MCP Identity Gateway
 * [Self-host](self-host-mcp-gateway.md) - Deploy and operate MCP Identity Gateway on your own Linux host (secondary option)

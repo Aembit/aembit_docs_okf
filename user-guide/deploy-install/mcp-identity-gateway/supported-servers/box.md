@@ -5,7 +5,7 @@ description: "Configure the Box MCP Server to work with AI agents through the Ae
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/supported-servers/box/
 interface: mcp
 tags: ["supported-server", "mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-04T14:26:04-05:00
+timestamp: 2026-12-10T14:37:57-08:00
 ---
 
 # Box MCP Server
@@ -27,7 +27,7 @@ Before you begin, ensure you have the following:
 * A Box account with access to the Box Developer Console (a free developer account is sufficient)
 * A configured [Aembit MCP Identity Gateway](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md)
 
-Box doesn’t support OAuth Dynamic Client Registration, so you also create a Box custom app in the Box Developer Console. This guide walks through that in [Create the Box custom app](#create-the-box-custom-app), before you configure the Credential Provider.
+Box doesn’t support OAuth Dynamic Client Registration, so you also create a Box custom app in the Box Developer Console. You create it in [Create a custom app in Box](#create-a-custom-app-in-box), before you configure the Credential Provider.
 
 ## Requirements and considerations
 
@@ -37,9 +37,9 @@ Before you configure Box, review these requirements and behaviors specific to Bo
 * **No Dynamic Client Registration.** Box needs the OAuth app you create in the Box Developer Console.
 * **User-Based Auth requires PKCE turned off.** Unlike most servers, Box’s User-Based flow fails with PKCE enabled. Set **PKCE Required** to **Off** on the MCP User-Based Access Token Credential Provider.
 
-## Create the Box custom app
+## Create a custom app in Box
 
-Box doesn’t support OAuth Dynamic Client Registration, so an administrator must create one custom app before users can authenticate. You do this setup once per Box account.
+Box does not support OAuth Dynamic Client Registration, so an administrator must create one custom app before end users can authenticate. You do this setup once per Box account.
 
 1. Go to the [Box Developer Console](https://app.box.com/developers/console) and click **New Custom App**.
 2. Select **User Authentication (OAuth 2.0)** as the authentication method, then name the app and create it.
@@ -76,7 +76,7 @@ Create an MCP User-Based Access Token Credential Provider in Aembit.
 
 5. Copy the read-only **Callback URL** from the Credential Provider.
 
-## Finish configuring the Box app
+## Add the callback URL to the custom app in Box
 
 This step uses the custom app you create in the prerequisites.
 
@@ -86,7 +86,7 @@ This step uses the custom app you create in the prerequisites.
 
 ## Authorize the Credential Provider
 
-There’s no administrator authorization step for this credential type. Each user authorizes Box with their own Box account when they sign in to MCP Identity Gateway. Aembit stores each user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the user follows, see [User authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#user-authorization-flow).
+There’s no administrator authorization step for this credential type. Each end user authorizes Box with their own Box account when they sign in to MCP Identity Gateway. Aembit stores each end user’s tokens individually. Aembit refreshes them when the MCP server’s authorization server issues a refresh token. For the steps the end user follows, see [End-user authorization flow](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#end-user-authorization-flow).
 
 ## Create the Server Workload
 
@@ -108,13 +108,13 @@ There’s no administrator authorization step for this credential type. Each use
 
 ## Create an Access Policy
 
-This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Box on behalf of authenticated users.
+This section creates the Gateway-to-Server Access Policy, which authorizes MCP Identity Gateway to access Box on behalf of authenticated end users.
 
 Create an Access Policy linking MCP Identity Gateway (as the Client Workload), the Credential Provider you created, and the Server Workload for Box.
 
 > **The Gateway is the Client Workload**
 >
-> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces per-user access.
+> In this policy, the Client Workload is MCP Identity Gateway itself—not the AI agent or individual end users. The AI agent connects through the separate Client-to-Gateway policy, and the Credential Provider enforces access for each end user.
 
 For step-by-step instructions, including the Client Workload settings that identify MCP Identity Gateway, see [Create the gateway-to-server Access Policy](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 

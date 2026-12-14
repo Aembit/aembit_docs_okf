@@ -5,7 +5,7 @@ description: "Deploy and operate the Aembit MCP Identity Gateway on your own Lin
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/self-host-mcp-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-11-10T23:01:24-08:00
+timestamp: 2026-12-08T14:26:39-05:00
 ---
 
 # Self-host the MCP Identity Gateway
@@ -251,4 +251,4 @@ For connectivity, log, and metrics details, see the [MCP Identity Gateway refere
 * [MCP Identity Gateway environment variables](env-vars-mcp-gateway.md) - Every variable the Gateway and its Agent Controller accept at install time
 * [Session persistence](session-persistence-mcp-gateway.md) - How to keep MCP sessions across restarts with Valkey
 * [MCP Identity Gateway reference](reference-mcp-gateway.md) - Token formats, proxied MCP methods, connectivity, and workload events
-* [Client workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md) - How the Gateway identifies users in multi-user deployments
+* [Client workload identification](../../access-policies/mcp-identity-gateway/client-workload-identification.md) - How MCP Identity Gateway identifies end users in multi-user deployments
