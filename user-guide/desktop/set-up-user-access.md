@@ -12,7 +12,7 @@ timestamp: 2026-11-04T14:15:50-08:00
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 Setting up user access is the Aembit Tenant administrator’s half of Aembit Desktop, and you do it once for each Identity Provider that people sign in through. It ends with a deployed Access Policy and an **Aembit Client ID** that you hand to everyone running Aembit Desktop. That value identifies the Identity Provider for Aembit Desktop sign-in. A Client Workload’s Aembit Client ID is a different value. [Install Aembit Desktop and sign in](install.md) covers the other half, which happens on each person’s own machine.
 

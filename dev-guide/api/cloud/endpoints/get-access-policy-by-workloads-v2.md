@@ -5,7 +5,7 @@ description: "Get the identified Access Policy"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
 tags: ["access-policy-v2"]
-timestamp: 2026-12-04T16:43:07-08:00
+timestamp: 2026-12-16T00:04:49-08:00
 ---
 
 # GET /api/v2/access-policies/getByWorkloadIds/{clientWorkloadId}/{serverWorkloadId}

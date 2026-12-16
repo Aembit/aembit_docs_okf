@@ -5,7 +5,7 @@ description: "How to create an OIDC 1.0 Identity Provider for Single Sign-On"
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/create-idp-oidc/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-12-10T14:41:12-08:00
+timestamp: 2026-12-15T13:52:30-08:00
 ---
 
 # Create an OIDC 1.0 Identity Provider
@@ -56,7 +56,7 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
 4. Click **+ New**, revealing the **Identity Provider** pop out menu.
 
-   ![Adding a Identity Provider page](https://docs.aembit.io/_astro/identity-providers-create-oidc.CZxKY6Yz_vrNo4.webp)
+   ![Adding a Identity Provider page](https://docs.aembit.io/_astro/identity-providers-create-oidc.DjRSLhFm_27bElo.webp)
 
 5. On the **Details** tab, fill out the following fields:
 
@@ -98,23 +98,27 @@ To configure an OIDC 1.0 IdP to work with Aembit, follow these steps:
 
    * **Additional Parameters** - (Optional) Parameters that Aembit adds to the authorization request it sends to your IdP. Click **New Parameter** to add one, as [Add additional parameters](#add-additional-parameters) describes.
 
-6. Optionally, in the **Mappings** tab of the **Identity Provider** page you can specify mapping information between group claims configured in your IdP and user roles available in your Aembit Tenant.
+6. Optionally, to reduce the refresh requests your IdP receives, turn off **Automatic Background Token Refresh** on the **Details** tab.
+
+   The setting is on by default. Aembit then refreshes the stored OIDC ID tokens and SSO passthrough access tokens of every end user it holds a refresh token for, on a schedule, before they expire. With the setting off, Aembit refreshes an end user’s tokens only when a request needs them. See [Token refresh](../../access-policies/credential-providers/about-sso-access-token-passthrough.md#token-refresh) and [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md).
+
+7. Optionally, on the **Details** tab, turn on **User Groups & MCP Policy Access** so Aembit can read your end users’ groups from UserInfo and keep them current for Access Policies. See [Configure user group lookup](user-group-lookup.md).
+
+8. Optionally, in the **Mappings** tab of the **Identity Provider** page you can specify mapping information between group claims configured in your IdP and user roles available in your Aembit Tenant.
 
    Adding this information enables automatic user creation based on the information in the OIDC ID token sent by your IdP.
 
    See [Configure automatic user creation](automatic-user-creation.md) for more information.
 
-7. Optionally, on the **Details** tab, turn on **User Groups & MCP Policy Access** so Aembit can read your end users’ groups from UserInfo and keep them current for Access Policies. See [Configure user group lookup](user-group-lookup.md).
-
-8. Click **Save**.
+9. Click **Save**.
 
    Aembit displays the newly created OIDC IdP on the **Identity Provider** page. Now, when users log in to your Aembit Tenant, the login UI displays the available OIDC SSO option.
 
-9. Click the new Identity Provider to open it, and copy its **Aembit Redirect URL**.
+10. Click the new Identity Provider to open it, and copy its **Aembit Redirect URL**.
 
-   Aembit displays the **Aembit Redirect URL** only after you save the Identity Provider. Configure this URL in your third-party IdP as the redirect URI or callback URL of your OIDC application.
+    Aembit displays the **Aembit Redirect URL** only after you save the Identity Provider. Configure this URL in your third-party IdP as the redirect URI or callback URL of your OIDC application.
 
-   After **Aembit Redirect URL**, the **Details** tab also shows a read-only **Aembit Client ID**. An application sends this value as its Client ID in [embedded user authorization](../../access-policies/mcp-identity-gateway/embedded-user-authorization.md).
+    After **Aembit Redirect URL**, the **Details** tab also shows a read-only **Aembit Client ID**. An application sends this value as its Client ID in [embedded user authorization](../../access-policies/mcp-identity-gateway/embedded-user-authorization.md).
 
 During sign-in, if your IdP’s UserInfo endpoint fails with an HTTP error or a network error, sign-in continues with the claims from the ID token. Sign-in still fails when the UserInfo response names a different subject (`sub`) than the ID token.
 

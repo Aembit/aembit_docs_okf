@@ -4,12 +4,12 @@ title: "About the SSO Access Token Passthrough Credential Provider"
 description: "How the SSO Access Token Passthrough Credential Provider gives an MCP server the end user's current OIDC Identity Provider access token, and when Aembit can refresh it"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/about-sso-access-token-passthrough/
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # About the SSO Access Token Passthrough Credential Provider
 
-The SSO Access Token Passthrough Credential Provider sends an MCP server the end user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-Server Access Policy of [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) when the MCP server accepts access tokens from the Identity Provider your end users sign in with.
+The SSO Access Token Passthrough Credential Provider sends an MCP server the end user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-server Access Policy of [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) when the MCP server accepts access tokens from the Identity Provider your end users sign in with.
 
 Aembit stores the end user’s access token at sign-in, and replaces it each time it refreshes the token. MCP Identity Gateway sends the current token to the MCP server with each request, so the end user goes through no authorization flow with the MCP server. The Server Workload must use the **Bearer** or **Header** authentication scheme.
 
@@ -28,7 +28,7 @@ MCP Identity Gateway sends the MCP server the end user’s current access token 
 ![Sequence diagram showing Aembit Cloud storing the Identity Provider's access token at sign-in and MCP Identity Gateway passing it to the MCP server](https://docs.aembit.io/d2/docs/user-guide/access-policies/credential-providers/about-sso-access-token-passthrough-0.svg)
 
 1. **Sign-in.** An end user signs in through your OIDC Identity Provider, from an MCP client or the Aembit Tenant UI. Aembit stores the access token that the Identity Provider returns, encrypted, for that end user and Identity Provider. When the Identity Provider also returns a refresh token, which needs the `offline_access` scope, Aembit stores it too.
-2. **Access Policy evaluation.** The MCP client sends an MCP request to MCP Identity Gateway, and Aembit Cloud evaluates the Gateway-to-Server Access Policy for the end user behind the request.
+2. **Access Policy evaluation.** The MCP client sends an MCP request to MCP Identity Gateway, and Aembit Cloud evaluates the Gateway-to-server Access Policy for the end user behind the request.
 3. **Credential retrieval.** The Credential Provider returns the end user’s stored access token. When that token is missing or near expiry, Aembit refreshes it first. Without a refresh token, or without `offline_access` in the scopes, the Credential Provider returns no token instead. Aembit sends the refresh request to **Token URL (Optional)**, or to the token endpoint in the discovery document. Expiry here means the earlier of the access token’s expiry and a stored expiry. Aembit sets the stored expiry at sign-in, to the earlier of the ID token’s and access token’s expiry, and updates it on each refresh. Aembit caches the returned token for up to five minutes.
 4. **Credential injection.** For a Server Workload that uses the **Bearer** authentication scheme, MCP Identity Gateway forwards the request to the MCP server. The access token goes as a bearer token in the `Authorization` header. For a Server Workload that uses the **Header** authentication scheme, the token goes in the header the Server Workload names. Other authentication schemes receive no token.
 
@@ -54,7 +54,14 @@ Three settings on the [OIDC Identity Provider](../../administration/identity-pro
 
 ## Token refresh
 
-Besides the refresh during credential retrieval, Aembit refreshes stored tokens in the background before they expire. When the Identity Provider returns a new refresh token with the new access token, Aembit stores the new refresh token in place of the old one.
+Aembit refreshes an end user’s stored token at two points:
+
+* **During credential retrieval.** When the stored access token expires within 60 seconds, Aembit refreshes it before it returns the token.
+* **In the background.** Every 5 minutes, Aembit refreshes the stored tokens that expire within the next 20 minutes. It does so even for end users who send no requests.
+
+Background refresh is on by default. It refreshes tokens before end users’ requests need them. To reduce the refresh requests your Identity Provider receives, turn background refresh off. To do so, turn off **Automatic Background Token Refresh** on the OIDC Identity Provider’s **Details** tab. The setting does not affect refresh during credential retrieval. Aembit then refreshes a token only when an end user’s request needs it: during credential retrieval or during [group lookup](../../administration/identity-providers/user-group-lookup.md). Your Identity Provider then receives refresh requests only for end users who send requests. Aembit keeps the stored refresh tokens.
+
+When the Identity Provider returns a new refresh token with the new access token, Aembit stores the new refresh token in place of the old one.
 
 ### When refresh fails
 
@@ -75,7 +82,7 @@ The Credential Provider works for end users whose Identity Provider tokens carry
 
 ## Role in MCP Identity Gateway
 
-[MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) requires a Credential Provider for each of its Gateway-to-Server Access Policies. SSO Access Token Passthrough is one of the options for that policy that obtain credentials for each end user. Each end user’s request carries that end user’s own token, while every end user shares the same Access Policy.
+[MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) requires a Credential Provider for each of its Gateway-to-server Access Policies. SSO Access Token Passthrough is one of the options for that policy that obtain credentials for each end user. Each end user’s request carries that end user’s own token, while every end user shares the same Access Policy.
 
 For the full architectural explanation, see [MCP Identity Gateway concepts](../../deploy-install/mcp-identity-gateway/concepts-mcp-gateway.md).
 
@@ -92,4 +99,4 @@ For the full architectural explanation, see [MCP Identity Gateway concepts](../.
 
 * [Configure SSO Access Token Passthrough](sso-access-token-passthrough.md) - Step-by-step configuration guide
 * [Create an OIDC 1.0 Identity Provider](../../administration/identity-providers/create-idp-oidc.md) - Identity Provider settings that shape the token
-* [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure Gateway-to-Server Access Policies that use this Credential Provider
+* [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure Gateway-to-server Access Policies that use this Credential Provider

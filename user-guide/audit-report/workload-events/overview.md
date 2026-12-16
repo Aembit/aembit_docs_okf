@@ -5,7 +5,7 @@ description: "Understand what Workload Events are, how they're structured, and h
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-10-16T10:28:13-07:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Workload Events

@@ -5,7 +5,7 @@ description: "The application fields that Workload Events record for each suppor
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/supported-protocols/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-12-14T08:41:48-08:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Supported protocols and application fields

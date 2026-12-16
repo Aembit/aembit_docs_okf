@@ -4,7 +4,7 @@ title: "PolicyNoteDTO"
 description: "Individual Note created for an Access Policy"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
-timestamp: 2026-12-04T16:43:07-08:00
+timestamp: 2026-12-16T00:04:49-08:00
 ---
 
 # PolicyNoteDTO
@@ -17,4 +17,4 @@ Individual Note created for an Access Policy
 
 - **note** *(required)*: string - Note added to an Access Policy by a User
 - **createdAt** *(optional)*: string (date-time) - Timestamp the Note was created
-- **createdBy** *(optional)*: null,string - Email address of the User who created the Access Policy Note
+- **createdBy** *(optional)*: null,string - Email address of the User or identifier of the Credential Provider that created the Access Policy Note

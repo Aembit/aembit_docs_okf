@@ -4,7 +4,7 @@ title: "Client Workload identification in MCP Identity Gateway"
 description: "How MCP Identity Gateway identifies which end user makes each request when multiple end users share it."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/client-workload-identification/
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Client Workload identification in MCP Identity Gateway
@@ -56,9 +56,9 @@ End-user identification affects three areas of MCP Identity Gateway:
 
 ### Access Policies
 
-The Client-to-Gateway policy uses the end user’s identity to determine whether to allow the request. The Trust Provider validates that a trusted IdP issued the token and that the end user’s claims meet the policy requirements.
+The client-to-Gateway Access Policy uses the end user’s identity to determine whether to allow the request. The Trust Provider validates that a trusted IdP issued the token and that the end user’s claims meet the policy requirements.
 
-The Gateway-to-Server policy authorizes MCP Identity Gateway to access MCP servers on behalf of the authenticated end user. The end user’s identity determines which credentials an MCP User-Based or Enterprise Managed Access Token Credential Provider retrieves.
+The Gateway-to-server Access Policy authorizes MCP Identity Gateway to access MCP servers on behalf of the authenticated end user. The end user’s identity determines which credentials an MCP User-Based or Enterprise Managed Access Token Credential Provider retrieves.
 
 ### Credential isolation
 

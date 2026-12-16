@@ -5,12 +5,12 @@ description: "Revoke user sessions for an SSO Identity Provider"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
 tags: ["sso-identity-provider"]
-timestamp: 2026-12-04T16:43:07-08:00
+timestamp: 2026-12-16T00:04:49-08:00
 ---
 
 # POST /api/v1/sso-idps/{id}/user-sessions/revoke
 
-Revoke a single user session by grantKey, all sessions for a user by idpUserId, all sessions for an MCP client by clientWorkloadId, or all sessions for the IdP.
+Revoke a single user session by grantKey, all sessions for a user by idpUserId (exact, case-insensitive match), all sessions for an MCP client by clientWorkloadId, or all sessions for the IdP.
 
 **Operation ID:** `revoke-sso-idp-user-sessions`
 

@@ -4,7 +4,7 @@ title: "About the MCP User-Based Access Token Credential Provider"
 description: "How the MCP User-Based Access Token Credential Provider manages each end user's OAuth credentials for MCP server access"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/about-mcp-user-based-access-token/
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:34:22-08:00
 ---
 
 # About the MCP User-Based Access Token Credential Provider
@@ -26,7 +26,7 @@ When an end user signs in to MCP Identity Gateway from an MCP client:
 
 With [embedded user authorization](../mcp-identity-gateway/embedded-user-authorization.md), any consent at the MCP server happens during the authorization flow your application starts, not when the end user first accesses the MCP server.
 
-An end user can revoke their authorization for an MCP server while they sign in from an MCP client. Aembit then deletes the end user’s stored tokens, and retrieves no credentials for that end user and MCP server until they authorize again. See [Revoke an MCP server authorization](../mcp-identity-gateway/end-user-sign-in.md#revoke).
+An end user can revoke their authorization for an MCP server while they sign in from an MCP client. Aembit then deletes the end user’s stored tokens, and retrieves no credentials for that end user and MCP server until they authorize again. If the Credential Provider has a **Revocation URL**, Aembit also asks the MCP server’s authorization server to revoke the tokens. See [Revoke an MCP server authorization](../mcp-identity-gateway/end-user-sign-in.md#revoke).
 
 ### Auto-populate fields from server metadata
 
@@ -38,6 +38,7 @@ After you enter the **MCP Server URL**, click **Discover** to auto-populate fiel
 * **Authorization URL**
 * **Token URL**
 * **Introspection URL**
+* **Revocation URL**
 * **Issuer URL**
 
 **Discover** replaces any values already in these fields, and clears each field the metadata has no value for. If the metadata lists an endpoint that does not use HTTPS, **Discover** shows an error and changes no fields.
@@ -50,7 +51,7 @@ After you enter the **MCP Server URL**, click **Discover** to auto-populate fiel
 * The MCP server requires OAuth credentials for each end user (most SaaS MCP servers)
 * Multiple end users share the same Access Policy but each end user must authenticate individually
 
-This is the standard Credential Provider type for Gateway-to-Server policies. Most MCP Identity Gateway deployments require it because SaaS MCP servers issue credentials scoped to individual end users.
+This is the standard Credential Provider type for Gateway-to-server Access Policies. Most MCP Identity Gateway deployments require it because SaaS MCP servers issue credentials scoped to individual end users.
 
 **Not required** - Use **[OAuth 2.0 Authorization Code](oauth-authorization-code.md)** instead when:
 

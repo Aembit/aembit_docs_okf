@@ -5,7 +5,7 @@ description: "Request parameters, lifetimes, errors, and events for embedded use
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/reference-embedded-user-authorization/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Embedded user authorization reference
@@ -40,17 +40,17 @@ Your OAuth library can also read both endpoints from the discovery document at `
 
 The authorize request starts the flow. Your application must send every parameter except `state`. All are standard OAuth parameters except `mcp_server_url`, which is specific to Aembit. Your application sends the end user’s browser to the authorize endpoint with a URL that carries these query parameters:
 
-| Parameter               | Required         | Value                                                                                    |
-| ----------------------- | ---------------- | ---------------------------------------------------------------------------------------- |
-| `client_id`             | Yes              | The **Aembit Client ID** from the Identity Provider’s page in the Aembit Tenant UI       |
-| `redirect_uri`          | Yes              | Your application’s callback URL, matching a **Redirect URI** identifier                  |
-| `response_type`         | Yes              | `code`                                                                                   |
-| `scope`                 | Yes              | `openid`                                                                                 |
-| `state`                 | No (recommended) | A value your application generates and checks on return. Aembit returns it unchanged     |
-| `code_challenge`        | Yes              | The PKCE challenge                                                                       |
-| `code_challenge_method` | Yes              | `S256`                                                                                   |
-| `mcp_server_url`        | Yes              | The URL of the MCP server the end user is authorizing                                    |
-| `resource`              | Yes              | The MCP Identity Gateway URL that the Client-to-Gateway Policy’s Server Workload matches |
+| Parameter               | Required         | Value                                                                                           |
+| ----------------------- | ---------------- | ----------------------------------------------------------------------------------------------- |
+| `client_id`             | Yes              | The **Aembit Client ID** from the Identity Provider’s page in the Aembit Tenant UI              |
+| `redirect_uri`          | Yes              | Your application’s callback URL, matching a **Redirect URI** identifier                         |
+| `response_type`         | Yes              | `code`                                                                                          |
+| `scope`                 | Yes              | `openid`                                                                                        |
+| `state`                 | No (recommended) | A value your application generates and checks on return. Aembit returns it unchanged            |
+| `code_challenge`        | Yes              | The PKCE challenge                                                                              |
+| `code_challenge_method` | Yes              | `S256`                                                                                          |
+| `mcp_server_url`        | Yes              | The URL of the MCP server the end user is authorizing                                           |
+| `resource`              | Yes              | The MCP Identity Gateway URL that the client-to-Gateway Access Policy’s Server Workload matches |
 
 `mcp_server_url` is an Aembit parameter. Neither OAuth nor the MCP authorization specification defines it, so your OAuth client must be able to add it to the authorize request.
 
@@ -65,7 +65,7 @@ The authorize request starts the flow. Your application must send every paramete
 * No user information and no fragment
 * A host that is not internal
 
-Aembit then matches `mcp_server_url` to the Server Workload of one Gateway-to-Server Policy. Aembit ignores letter case in the scheme and host, a default port, and a trailing slash, and compares the path and query exactly.
+Aembit then matches `mcp_server_url` to the Server Workload of one Gateway-to-server Access Policy. Aembit ignores letter case in the scheme and host, a default port, and a trailing slash, and compares the path and query exactly.
 
 ### `redirect_uri` matching
 
@@ -118,10 +118,10 @@ Your application exchanges the code at the token endpoint with a `POST` request 
 
 The response holds these fields:
 
-| Field           | Value                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| `access_token`  | An MCP Identity Gateway access token from the Client-to-Gateway Policy’s Credential Provider |
-| `refresh_token` | Present when that Credential Provider has **Enable Refresh Token Support** turned on         |
+| Field           | Value                                                                                               |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| `access_token`  | An MCP Identity Gateway access token from the client-to-Gateway Access Policy’s Credential Provider |
+| `refresh_token` | Present when that Credential Provider has **Enable Refresh Token Support** turned on                |
 
 With an OIDC ID Token Credential Provider, the access token carries the user identifier in its `idp_user_id` claim.
 
@@ -149,7 +149,7 @@ Each refresh token works once.
 | Item                              | Lifetime                                                                     |
 | --------------------------------- | ---------------------------------------------------------------------------- |
 | Authorization code                | 5 minutes, and it works once                                                 |
-| MCP Identity Gateway access token | The lifetime the Client-to-Gateway Policy’s Credential Provider sets         |
+| MCP Identity Gateway access token | The lifetime the client-to-Gateway Access Policy’s Credential Provider sets  |
 | Refresh token                     | Works once, until the Credential Provider’s **Absolute Token Lifetime** ends |
 
 ## End-user identification
@@ -180,12 +180,12 @@ Aembit returns `error=access_denied` for each of these conditions, with the `err
 
 | Condition                                                                                                                                  | `error_description`                                                                                     |
 | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| The Client-to-Gateway Policy fails                                                                                                         | `Aembit Access Policy validation failed`, followed by an authorization event ID                         |
+| The client-to-Gateway Access Policy fails                                                                                                  | `Aembit Access Policy validation failed`, followed by an authorization event ID                         |
 | The Client Workload’s **Enforce SSO** list holds more than one active Identity Provider                                                    | `Multiple Identity Providers matched for Zero-UI authorization`                                         |
 | The Client Workload’s **Enforce SSO** list holds no active Identity Provider                                                               | `No active Identity Provider found for Zero-UI authorization`                                           |
 | The ID token holds no user identifier                                                                                                      | `Unable to determine user identity from identity provider.`                                             |
-| No Gateway-to-Server Policy matches `mcp_server_url`                                                                                       | `No access policy found for the specified MCP server.`                                                  |
-| More than one Gateway-to-Server Policy matches `mcp_server_url`                                                                            | `Multiple conflicting access policies found for the specified MCP server.`                              |
+| No Gateway-to-server Access Policy matches `mcp_server_url`                                                                                | `No access policy found for the specified MCP server.`                                                  |
+| More than one Gateway-to-server Access Policy matches `mcp_server_url`                                                                     | `Multiple conflicting access policies found for the specified MCP server.`                              |
 | The matched Access Policy does not have exactly one active MCP User-Based Access Token or SSO Access Token Passthrough Credential Provider | `The access policy for this MCP server is not properly configured.`                                     |
 | The end user declines consent at the MCP server                                                                                            | `Failed to authorize credential provider: User declined consent or no authorization code was provided.` |
 
@@ -200,8 +200,8 @@ When the MCP server’s authorization server returns an error, Aembit passes it 
 
 When Aembit has no safe redirect for an error from the MCP server’s authorization server, it returns HTTP 400 with a JSON body instead.
 
-At the token endpoint, a wrong `code_verifier` or a code that was already used returns `invalid_grant`. When the Client-to-Gateway Policy’s Credential Provider is an MCP User-Based Access Token, the token request returns `invalid_request`.
+At the token endpoint, a wrong `code_verifier` or a code that was already used returns `invalid_grant`. When the client-to-Gateway Access Policy’s Credential Provider is an MCP User-Based Access Token, the token request returns `invalid_request`.
 
 ## Events
 
-Aembit records an access authorization event for the Client-to-Gateway Policy when it evaluates the authorize request. The event ID in an `Aembit Access Policy validation failed` error points to that event. See [Audit and report on Workload activity](../../audit-report/overview.md).
+Aembit records an access authorization event for the client-to-Gateway Access Policy when it evaluates the authorize request. The event ID in an `Aembit Access Policy validation failed` error points to that event. See [Audit and report on Workload activity](../../audit-report/overview.md).

@@ -5,7 +5,7 @@ description: "Configure your OIDC Identity Provider and Okta so Aembit can excha
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-enterprise-managed-access-token-idp/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Prepare the Identity Provider for enterprise-managed access
@@ -75,12 +75,12 @@ Aembit captures the refresh token when an end user signs in. An end user who sig
 
 ## Verify the setup
 
-Attach the Credential Provider to a Gateway-to-Server Access Policy, as described in [Create the gateway-to-server Access Policy](../mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy). Have an end user make a request through MCP Identity Gateway, and then open Reporting and find the [`access.credential` event](../../audit-report/access-authorization-events.md#access-credential-events) for that request. A result of `Retrieved` means that both the identity assertion request and the access token request succeeded. For a result of Error, see [Troubleshoot MCP and AI IAM access](../../troubleshooting/mcp-ai-iam.md).
+Attach the Credential Provider to a Gateway-to-server Access Policy, as described in [Create the Gateway-to-server Access Policy](../mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy). Have an end user make a request through MCP Identity Gateway, and then open Reporting and find the [`access.credential` event](../../audit-report/access-authorization-events.md#access-credential-events) for that request. A result of `Retrieved` means that both the identity assertion request and the access token request succeeded. For a result of Error, see [Troubleshoot MCP and AI IAM access](../../troubleshooting/mcp-ai-iam.md).
 
 ## Related topics
 
 * [About the MCP Enterprise Managed Access Token Credential Provider](about-mcp-enterprise-managed-access-token.md) - How this Credential Provider works and when to use it
 * [Configure MCP Enterprise Managed Access Token](mcp-enterprise-managed-access-token.md) - How to create the Credential Provider that these changes support
 * [How to create an OIDC 1.0 Identity Provider](../../administration/identity-providers/create-idp-oidc.md) - How to add the OIDC Identity Provider that your end users sign in through
-* [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure the Gateway-to-Server Access Policy that uses this Credential Provider
+* [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure the Gateway-to-server Access Policy that uses this Credential Provider
 * [Troubleshoot MCP and AI IAM access](../../troubleshooting/mcp-ai-iam.md) - How to investigate a failed credential retrieval

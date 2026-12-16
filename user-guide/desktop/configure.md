@@ -5,14 +5,14 @@ description: "Deliver Aembit Desktop settings to Windows 11 machines through sys
 resource: https://docs.aembit.io/user-guide/desktop/configure/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-15T22:59:25-08:00
 ---
 
 # Configure Aembit Desktop settings
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 Deliver Aembit Desktop settings to people’s Windows 11 machines as JSON files, so nobody types the Aembit Client ID or the tenant ID by hand. A managed settings file also fixes a value, such as the proxy port, so that nothing on the person’s side overrides it.
 
@@ -76,7 +76,7 @@ Check each key name against that list. Aembit Desktop ignores a key it doesn’t
 
 ## Deliver the file
 
-1. Create the `C:\Program Files\Aembit\Desktop\Config\` folder on each machine if it doesn’t exist.
+1. If the `C:\Program Files\Aembit\Desktop\Config\` folder does not exist on a machine, create it.
 
    The installer doesn’t create it.
 

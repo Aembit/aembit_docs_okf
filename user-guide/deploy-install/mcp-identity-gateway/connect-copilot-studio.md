@@ -5,7 +5,7 @@ description: "Connect Microsoft Copilot Studio agents to enterprise MCP servers 
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/connect-copilot-studio/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Connect Microsoft Copilot Studio
@@ -35,7 +35,7 @@ Before you begin, ensure you have:
 * Both Access Policies from [Set up MCP Identity Gateway](../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md) configured and active: client-to-Gateway and Gateway-to-server.
 * A Microsoft Copilot Studio tenant with licensing that allows custom Copilot Studio agents and tools.
 * Permission in Copilot Studio to create Copilot Studio agents, add tools, and create connections.
-* An Aembit role that can edit the Client Workload for the client-to-Gateway policy, so you can add the Copilot Studio redirect URI.
+* An Aembit role that can edit the Client Workload for the client-to-Gateway Access Policy, so you can add the Copilot Studio redirect URI.
 
 ## Create a Copilot Studio agent
 

@@ -4,7 +4,7 @@ title: "Roles overview"
 description: "How Aembit roles, permission levels, and Resource Set assignments control what users can do in your Tenant"
 resource: https://docs.aembit.io/user-guide/administration/roles/
 tags: ["role", "administration"]
-timestamp: 2026-09-22T13:47:38-07:00
+timestamp: 2026-12-15T23:06:28-08:00
 ---
 
 # Roles overview
@@ -19,11 +19,11 @@ Each resource type in a role takes one of three permission levels:
 
 | Level          | What the user can do                                               |
 | -------------- | ------------------------------------------------------------------ |
-| **No Access**  | Nothing. The user can’t view or change resources of this type.     |
+| **No Access**  | Nothing. The user cannot view or change resources of this type.    |
 | **Read Only**  | View resources of this type, but not create, edit, or delete them. |
 | **Read/Write** | View, create, edit, and delete resources of this type.             |
 
-Report resource types hold data that no user can change, so they offer only **No Access** and **Read Only**. These are Access Authorization Events, Global Policy Compliance Report, Audit Logs, and Workload Events.
+Report resource types hold data that no user can change, so they offer only **No Access** and **Read Only**. These are Access Authorization Events, Global Policy Compliance Report, Audit Logs, Workload Events, MCP Access Exceptions, and MCP Access Activities.
 
 ## Default roles
 

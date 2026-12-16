@@ -5,7 +5,7 @@ description: "How to create and use an MCP User-Based Access Token Credential Pr
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-user-based-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:34:22-08:00
 ---
 
 # Configure MCP User-Based Access Token Credential Provider
@@ -40,6 +40,8 @@ To create an MCP User-Based Access Token Credential Provider, follow these steps
      https://<tenant-id>.id.<stack>.aembit.io/mcp-auth/userauth/<cp-id>/callback
      ```
 
+   * **Callback URL (Custom Domain)** - Aembit uses this read-only callback URL when end users sign in through your custom domain. The form shows it only when your Aembit Tenant uses a custom domain for sign-in.
+
    * **Client Id** - The OAuth client identifier for the MCP server. Obtain this from the MCP server vendor’s configuration or by using a dynamic client registration endpoint.
 
    * **Client Secret** - The OAuth client secret, if required by the MCP server.
@@ -54,6 +56,8 @@ To create an MCP User-Based Access Token Credential Provider, follow these steps
 
    * **Introspection URL** - (Optional) The token introspection endpoint, if supported by the MCP server.
 
+   * **Revocation URL** - (Optional) Aembit calls this HTTPS endpoint to revoke an end user’s tokens when they [revoke their authorization](../mcp-identity-gateway/end-user-sign-in.md#revoke) for this MCP server. Clicking **Discover** fills this field.
+
    * **Issuer URL** - Read-only. The issuer identifier of the MCP server’s authorization server, which **Discover** fills.
 
    * **PKCE Required** - Enable this if the MCP server requires Proof Key for Code Exchange (PKCE). Recommended for security.
@@ -62,11 +66,13 @@ To create an MCP User-Based Access Token Credential Provider, follow these steps
 
    If **Discover** fails, enter the **Authorization URL** and **Token URL** from the MCP server vendor’s documentation.
 
+   The following screenshot shows a completed form: ![MCP User-Based Access Token Credential Provider form](https://docs.aembit.io/_astro/cp-mcp-user-based-access-token-form.Cn7Klqd__ObXN1.webp)
+
 7. Click **Save**.
 
    Aembit displays the new Credential Provider in the list of Credential Providers.
 
-8. If the MCP server’s OAuth authorization server requires callback URL registration, copy the **Callback URL** from the saved Credential Provider and register it there. Aembit assigns the final **Callback URL** when you click **Save**.
+8. If the MCP server’s OAuth authorization server requires callback URL registration, copy the **Callback URL** from the saved Credential Provider and register it there. Aembit assigns the final **Callback URL** when you click **Save**. If end users sign in through your custom domain, also register the **Callback URL (Custom Domain)**.
 
    > **Existing Credential Providers keep their original callback URL**
    >

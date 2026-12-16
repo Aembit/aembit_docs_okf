@@ -176,6 +176,7 @@
 * [ScenarioPolicyOverlapDTO](scenario-policy-overlap-dto.md) - Scenario Policy Overlap Detail
 * [ScenarioTargetServerDTO](scenario-target-server-dto.md) - Scenario Target Server Configuration
 * [ServerWorkloadExternalDTO](server-workload-external-dto.md) - Individual Server Workload
+* [ServerWorkloadHttpHeaderDTO](server-workload-http-header-dto.md)
 * [ServerWorkloadListDTO](server-workload-list-dto.md) - Page of Server Workloads
 * [SettingDTO](setting-dto.md)
 * [SSOIdentityProviderDTO](sso-identity-provider-dto.md) - Individual SSO Identity Provider
@@ -189,7 +190,6 @@
 * [StandaloneCertificateRequestDTO](standalone-certificate-request-dto.md) - Individual Standalone Certificate Authority
 * [StandaloneCertificateResponseDTO](standalone-certificate-response-dto.md) - Individual Standalone Certificate Authority
 * [StandaloneCertificateResponseDTOListDTO](standalone-certificate-response-dto-list-dto.md)
-* [StringStringKeyValuePair](string-string-key-value-pair.md)
 * [TagDTO](tag-dto.md) - Aembit Entity Tag Details
 * [TimeAccessConditionDTO](time-access-condition-dto.md)
 * [TimeAccessConditionScheduleDTO](time-access-condition-schedule-dto.md)

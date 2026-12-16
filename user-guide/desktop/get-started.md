@@ -5,14 +5,14 @@ description: "Configure Aembit Desktop from an empty Aembit Tenant setup through
 resource: https://docs.aembit.io/user-guide/desktop/get-started/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Get started with Aembit Desktop
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 Set up Aembit Desktop from an empty Aembit Tenant configuration to a working GitHub CLI request on a Windows 11 machine. You configure an Identity Provider and an Access Policy, install Aembit Desktop, sign in, and confirm that Aembit supplies the GitHub credential.
 

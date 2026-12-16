@@ -5,31 +5,31 @@ description: "The adt commands, options, settings, environment variables, defaul
 resource: https://docs.aembit.io/user-guide/desktop/reference/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Aembit Desktop reference
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 `adt` is the command you use to run Aembit Desktop on a Windows 11 machine. This page lists everything it accepts and the values it uses when you tell it nothing. [Install Aembit Desktop and sign in](install.md) walks through the commands in the order you first need them.
 
 ## Commands
 
-| Command              | What it does                                                                                      |
-| -------------------- | ------------------------------------------------------------------------------------------------- |
-| `login`              | Signs you in to your Aembit Tenant through your Identity Provider and stores the session.         |
-| `logout`             | Clears the stored session. The credential service must be running.                                |
-| `start`              | Starts the credential service and the proxy service, and prints the address the proxy listens on. |
-| `status`             | Reports whether each service is running and whether you hold a current session.                   |
-| `stop`               | Stops both services and leaves the stored session in place.                                       |
-| `get-tenant-ca-cert` | Writes your Aembit Tenant’s root certificate authority certificate to standard output or a file.  |
-| `pristine`           | Stops both services and removes your settings, logs, stored session, and its encryption key.      |
-| `beta shell`         | Opens a shell whose proxy variables point at the local proxy.                                     |
-| `beta env`           | Prints the commands that point a shell’s proxy variables at the local proxy.                      |
-| `beta tool aws`      | Runs the AWS CLI through the local proxy.                                                         |
+| Command              | What it does                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------ |
+| `login`              | Signs you in to your Aembit Tenant through your Identity Provider and stores the session         |
+| `logout`             | Clears the stored session. The credential service must be running.                               |
+| `start`              | Starts both background services. Prints the local proxy’s address                                |
+| `status`             | Reports service status and session state                                                         |
+| `stop`               | Stops both background services while keeping the stored session                                  |
+| `get-tenant-ca-cert` | Writes your Aembit Tenant’s root certificate authority certificate to standard output or a file. |
+| `pristine`           | Stops both services and removes your settings, logs, stored session, and its encryption key.     |
+| `beta shell`         | Opens a shell whose proxy variables point at the local proxy                                     |
+| `beta env`           | Prints the commands that point a shell’s proxy variables at the local proxy                      |
+| `beta tool aws`      | Runs the AWS CLI through the local proxy.                                                        |
 
 ### `adt login`
 
@@ -50,12 +50,12 @@ adt login --client-id <aembit-client-id>
 adt get-tenant-ca-cert --tenant-id <tenant-id> --file aembit-tenant-ca.crt
 ```
 
-| Option              | What it does                                                                                                                                                                                                                                                                                               |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--tenant-id <id>`  | Your Aembit Tenant’s ID, which is the first part of your Aembit Tenant UI address. Without it, `AEMBIT_TENANT_ID`, or the `tenant.id` setting, `adt` uses the Aembit Tenant of your current sign-in, and fails with `Missing tenant ID` when the credential service isn’t running or you aren’t signed in. |
-| `--file <path>`     | Writes the certificate to this file instead of standard output.                                                                                                                                                                                                                                            |
-| `--overwrite`       | Replaces the file named by `--file` when it already exists. Without it, `adt` leaves an existing file alone and fails.                                                                                                                                                                                     |
-| `--format <format>` | `pem` or `der`. Overrides the format the file extension implies.                                                                                                                                                                                                                                           |
+| Option              | What it does                                                                                                                                                                                                                                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--tenant-id <id>`  | Sets your Aembit Tenant’s ID. The ID is the first part of your Aembit Tenant UI address. Without this option, `AEMBIT_TENANT_ID`, or the `tenant.id` setting, `adt` uses the Aembit Tenant of your current sign-in. If you are not signed in, or the credential service is not running, `adt` then fails with `Missing tenant ID`. |
+| `--file <path>`     | Writes the certificate to this file instead of standard output                                                                                                                                                                                                                                                                     |
+| `--overwrite`       | Replaces the file named by `--file` when it already exists, instead of failing                                                                                                                                                                                                                                                     |
+| `--format <format>` | Sets the format to `pem` or `der`. It overrides the format the file extension implies.                                                                                                                                                                                                                                             |
 
 Without `--format`, a file ending in `.cer` or `.der` gets the Distinguished Encoding Rules (DER) format, and any other file gets Privacy-Enhanced Mail (PEM) format. `adt` refuses to write DER to a terminal; name a file or use PEM. On Windows, `adt` also prints a `certutil` command that adds the saved certificate to your Windows user’s trusted root store. It installs nothing itself.
 
@@ -134,24 +134,24 @@ The installer creates none of these files.
 
 ### Settings keys
 
-| Key                      | Type    | Default             | Environment variable                  | What it sets                                                                                            |
-| ------------------------ | ------- | ------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `log_level`              | string  | `info`              | `AEMBIT_LOG_LEVEL`                    | How much the background services log: `off`, `trace`, `debug`, `info`, `warn`, or `error`, in any case. |
-| `proxy.http_port`        | integer | `8000`              | `AEMBIT_PROXY_HTTP_PORT`              | The port the local proxy listens on, from 1 to 65535.                                                   |
-| `tenant.login_client_id` | string  | none                | `AEMBIT_DESKTOP_USER_LOGIN_CLIENT_ID` | The Aembit Client ID that `adt login` uses.                                                             |
-| `tenant.id`              | string  | none                | `AEMBIT_TENANT_ID`                    | The tenant ID that `adt get-tenant-ca-cert` uses.                                                       |
-| `tenant.stack_domain`    | string  | `useast2.aembit.io` | `AEMBIT_STACK_DOMAIN`                 | The domain of the Aembit stack your Aembit Tenant runs in.                                              |
+| Key                      | Type    | Default             | Environment variable                  | What it sets                                                                                         |
+| ------------------------ | ------- | ------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `log_level`              | string  | `info`              | `AEMBIT_LOG_LEVEL`                    | Amount the background services log: `off`, `trace`, `debug`, `info`, `warn`, or `error`, in any case |
+| `proxy.http_port`        | integer | `8000`              | `AEMBIT_PROXY_HTTP_PORT`              | Port the local proxy listens on, from 1 to 65535                                                     |
+| `tenant.login_client_id` | string  | none                | `AEMBIT_DESKTOP_USER_LOGIN_CLIENT_ID` | Aembit Client ID that `adt login` uses                                                               |
+| `tenant.id`              | string  | none                | `AEMBIT_TENANT_ID`                    | Aembit Tenant ID that `adt get-tenant-ca-cert` uses                                                  |
+| `tenant.stack_domain`    | string  | `useast2.aembit.io` | `AEMBIT_STACK_DOMAIN`                 | Domain of the Aembit stack your Aembit Tenant runs in                                                |
 
 A key name in a file is a path through nested JSON objects: `proxy.http_port` is `{"proxy": {"http_port": 8000}}`. Aembit Desktop ignores a key it doesn’t recognize.
 
 ## Environment variables
 
-Each variable in the [settings keys](#settings-keys) table sets its setting, and wins over the settings files except `ManagedSettings.json`. The proxy service also reads the proxy variables your other tools read. For a traffic type whose variable is unset, it uses the Windows manual proxy setting instead, and it reads that setting again for every request.
+Each variable in the [settings keys](#settings-keys) table sets its setting, and wins over the settings files except `ManagedSettings.json`. The proxy service also reads the proxy variables your other tools read. For a traffic type whose variable is unset, it uses the Windows manual proxy setting instead. It reads that setting again for every request.
 
 | Variable                    | What Aembit Desktop does with it                                                                                                                                                                                                                                                                 |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `HTTP_PROXY`, `HTTPS_PROXY` | Sends its own outbound traffic through the proxy named there, so Aembit Desktop works behind a secure web gateway. The proxy service refuses to start when either variable resolves to its own address. For an unset or empty variable, it checks the Windows manual proxy setting the same way. |
-| `NO_PROXY`                  | Excludes the hosts you list from the upstream proxy. When it’s unset, the bypass list of the Windows manual proxy setting applies instead.                                                                                                                                                       |
+| `NO_PROXY`                  | Excludes the hosts you list from the upstream proxy. When it is unset, the bypass list of the Windows manual proxy setting applies instead.                                                                                                                                                      |
 
 Start Aembit Desktop before you point `HTTP_PROXY` and `HTTPS_PROXY` at the local proxy for your tools, so the proxy service reads your organization’s upstream proxy rather than its own address.
 
@@ -171,7 +171,7 @@ Your administrator sets both lifetimes on the **Users** tab of the Identity Prov
 
 Aembit Desktop supports:
 
-* **Windows 11 on x64.** The public beta ships only a 64-bit Windows installer, and no other operating system has one.
+* **Windows 11 on x64.** The public beta ships only a 64-bit Windows installer. No other operating system has one.
 * **HTTP and HTTPS traffic**, through the local proxy at `127.0.0.1`, on port 8000 unless you change it.
 * **Sign-in through an OIDC 1.0 or SAML 2.0 Identity Provider you configure.** An Aembit Tenant that already uses an Identity Provider for Aembit Tenant UI Single Sign-On reuses that Identity Provider.
 * **The default Resource Set only.** Aembit Desktop doesn’t support any other Resource Set, so create every component of an Aembit Desktop Access Policy in the default Resource Set.
@@ -182,5 +182,5 @@ Aembit Desktop doesn’t support:
 * **Transparent traffic interception.** Every tool that uses Aembit Desktop points at the local proxy explicitly, either through its own proxy setting or through the `HTTP_PROXY` and `HTTPS_PROXY` environment variables.
 * **Applications that pin TLS certificates.** The local proxy terminates TLS with a certificate issued under your Aembit Tenant CA, or under the Client Workload’s standalone certificate authority, so a pinned application rejects the connection. Route these applications around the proxy.
 * **Signing in without single sign-on.** Every person who uses Aembit Desktop signs in through your Identity Provider.
-* **Starting after a restart.** Nothing starts Aembit Desktop when the machine restarts, so the person runs `adt start` again.
-* **Telling local processes apart.** The local proxy doesn’t identify which process or Windows account opened a connection. Any process on the machine that connects to it reaches every service the signed-in person’s Access Policies allow.
+* **Starting after a restart.** Nothing starts Aembit Desktop when the machine restarts. The person runs `adt start` again.
+* **Telling local processes apart.** The local proxy does not identify which process or Windows account opened a connection. Any process on the machine that connects to it reaches every service the signed-in person’s Access Policies allow.

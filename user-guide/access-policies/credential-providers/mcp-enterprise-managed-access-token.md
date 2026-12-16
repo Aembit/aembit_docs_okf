@@ -5,7 +5,7 @@ description: "Create an MCP Enterprise Managed Access Token Credential Provider 
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/mcp-enterprise-managed-access-token/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Configure MCP Enterprise Managed Access Token
@@ -77,11 +77,11 @@ This Credential Provider type has no **Verify** option. Aembit obtains each acce
 >
 > Enter the missing values manually using values from the MCP server vendor’s documentation.
 
-Each Gateway-to-Server Access Policy takes one Credential Provider of this type.
+Each Gateway-to-server Access Policy takes one Credential Provider of this type.
 
 ## Next step
 
-Attach the Credential Provider to the Gateway-to-Server Access Policy that fronts the MCP server. See [Create the gateway-to-server Access Policy](../mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
+Attach the Credential Provider to the Gateway-to-server Access Policy that fronts the MCP server. See [Create the Gateway-to-server Access Policy](../mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 ## Related topics
 

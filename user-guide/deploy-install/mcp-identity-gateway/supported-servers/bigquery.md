@@ -14,7 +14,7 @@ Aembit supports the official [BigQuery MCP server](https://docs.cloud.google.com
 
 This page describes how to configure BigQuery as an MCP server behind the Aembit MCP Identity Gateway. Each end user authenticates with their own Google identity, and MCP Identity Gateway injects their token into MCP requests.
 
-This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
+This guide builds the Gateway-to-server Access Policy—the second of the two Access Policies MCP Identity Gateway requires. You create the first, the client-to-Gateway Access Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
 > **Looking for direct BigQuery API access?**
 >

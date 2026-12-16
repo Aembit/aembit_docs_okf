@@ -5,7 +5,7 @@ description: "Configure your Aembit Tenant for the managed MCP Identity Gateway.
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/setup-mcp-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-10T14:41:12-08:00
+timestamp: 2026-12-15T22:33:02-08:00
 ---
 
 # Set up MCP Identity Gateway
@@ -62,6 +62,8 @@ Before you switch, add the custom-domain URLs to your Identity Provider (IdP). A
 
 An IdP that does not allow the custom-domain URL rejects the redirect, and sign-in fails.
 
+After Aembit sets up your custom domain, each MCP User-Based Access Token Credential Provider also shows a **Callback URL (Custom Domain)**. When end users sign in through your custom domain, Aembit sends that URL to the MCP server’s OAuth authorization server. If that authorization server requires callback URL registration, register the **Callback URL (Custom Domain)** there too. See [Configure MCP User-Based Access Token Credential Provider](../credential-providers/mcp-user-based-access-token.md).
+
 > **Not enabled by default**
 >
 > Contact [Aembit support](https://aembit.io/contact) to enable this feature.
@@ -85,7 +87,7 @@ In your Aembit Tenant, go to **Administration -> Identity Providers** and config
 >
 > Automate Workload, Trust Provider, Credential Provider, and Access Policy creation using the [Aembit Terraform provider](../advanced-options/terraform/terraform-configuration.md) or the [Aembit API](../../../dev-guide/api/overview.md).
 
-## Create the client-to-gateway Access Policy
+## Create the client-to-Gateway Access Policy
 
 MCP Identity Gateway requires **two Access Policies** to function: one for the client-to-Gateway connection and one for the Gateway-to-server connection. You must create both Access Policies for MCP Identity Gateway to work.
 
@@ -113,8 +115,13 @@ Create a Client Workload that represents the MCP client connecting to MCP Identi
    | Name                  | A name your end users recognize as their MCP client (for example, `Claude MCP Client`). The **AI Access Authorized** page shows it to end users after **Return to**. |
    | Client Identification | Select **Redirect URL**                                                                                                                                              |
    | Value                 | The MCP client’s OAuth callback URL (for example, `https://claude.ai/api/mcp/auth_callback`)                                                                         |
+   | Enforce SSO           | Under **MCP Authorization Configuration**, leave on (the default) with your Identity Provider selected                                                               |
 
 4. Click **Save**.
+
+> **Leave Enforce SSO on**
+>
+> With **Enforce SSO** off, end users do not sign in through your Identity Provider, so this Access Policy rejects every MCP client connection.
 
 The Redirect URL identifies which MCP client application is requesting access. Each MCP client (Claude, Gemini, etc.) has its own callback URL. See [Client Workloads](../client-workloads/overview.md) for additional configuration options.
 
@@ -223,7 +230,7 @@ The token contains the authenticated end user’s identity (for example, an emai
 1. In the **Access Policy** status card on the left, verify each required component shows a green **Configured** status.
 2. In the header, click **Save Policy & Activate**.
 
-## Create the gateway-to-server Access Policy
+## Create the Gateway-to-server Access Policy
 
 The second Access Policy governs MCP Identity Gateway’s access to each MCP server.
 
@@ -252,7 +259,7 @@ Create a Client Workload that represents MCP Identity Gateway as a client.
    | Client Identification | Select **OIDC ID Token Audience**                                                                          |
    | Value                 | The same value as the Credential Provider’s **Audience** (for example, `https://mcp-gateway.example.com/`) |
 
-   This value must match the **Audience** of the Client-to-Gateway Access Policy’s Credential Provider exactly, including whether it ends in a trailing slash. Aembit matches this value against the token’s audience to recognize MCP Identity Gateway as the authenticated caller.
+   This value must match the **Audience** of the client-to-Gateway Access Policy’s Credential Provider exactly, including whether it ends in a trailing slash. Aembit matches this value against the token’s audience to recognize MCP Identity Gateway as the authenticated caller.
 
 4. Click **Save**.
 
@@ -523,13 +530,13 @@ After configuration is complete, verify the end-to-end flow:
 
    Expected: TLS handshake succeeds (you get an HTTP response, possibly an error because this is not a valid MCP request). If this fails, check DNS resolution and confirm with your Aembit representative that the MCP Identity Gateway endpoint is active.
 
-2. Confirm the end user can authenticate via the IdP and that MCP Identity Gateway receives a valid token. Use your MCP client to initiate a connection. The end user signs in with your Identity Provider in their browser. When a Gateway-to-Server Access Policy uses MCP User-Based Access Token, Aembit then shows the **AI Access Authorized** page. There, the end user clicks **Authorize** for each MCP server they want and approves access. To finish signing in, the end user then clicks **Return to**. See [End-user sign-in and MCP server authorization](end-user-sign-in.md).
+2. Confirm the end user can authenticate via the IdP and that MCP Identity Gateway receives a valid token. Use your MCP client to initiate a connection. The end user signs in with your Identity Provider in their browser. When a Gateway-to-server Access Policy uses MCP User-Based Access Token, Aembit then shows the **AI Access Authorized** page. There, the end user clicks **Authorize** for each MCP server they want and approves access. To finish signing in, the end user then clicks **Return to**. See [End-user sign-in and MCP server authorization](end-user-sign-in.md).
 
    If this fails, check the Trust Provider configuration in Aembit and verify the IdP endpoints are correct.
 
 3. Verify MCP Identity Gateway can evaluate Access Policies and that permitted requests succeed. After authentication, the MCP client can list tools or resources.
 
-   If this fails, check the Access Policy configuration in Aembit. Ensure both Client-to-Gateway and Gateway-to-Server Access Policies are active.
+   If this fails, check the Access Policy configuration in Aembit. Ensure both Client-to-Gateway and Gateway-to-server Access Policies are active.
 
 4. Review MCP activity in Aembit Cloud:
 

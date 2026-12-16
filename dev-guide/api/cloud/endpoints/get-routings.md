@@ -5,7 +5,7 @@ description: "Get a page of Routings"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
 tags: ["routing"]
-timestamp: 2026-12-04T16:43:07-08:00
+timestamp: 2026-12-16T00:04:49-08:00
 ---
 
 # GET /api/v1/routings

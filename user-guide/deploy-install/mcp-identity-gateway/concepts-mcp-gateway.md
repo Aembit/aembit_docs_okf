@@ -4,7 +4,7 @@ title: "MCP Identity Gateway concepts"
 description: "Architecture, token handling, Access Policies, and deployment patterns for MCP Identity Gateway."
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway/
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # MCP Identity Gateway concepts
@@ -30,7 +30,7 @@ Unlike typical workload-to-workload scenarios, MCP traffic involves an end user 
 
 MCP Identity Gateway uses both identities for access control. The MCP client identity determines *which* AI agents can connect, while the end-user identity determines *who* can access which MCP servers. With an MCP User-Based or Enterprise Managed Access Token Credential Provider, the end-user identity also keeps each end user’s credentials separate.
 
-In the client-to-Gateway policy, the Credential Provider extracts the end user’s identity from their IdP token. You specify this using a dynamic claim expression like `${oidc.identityToken.decode.payload.<user-claim>}`. Replace `<user-claim>` with a claim from your IdP that uniquely identifies end users (such as `email`, `sub`, or `preferred_username`). This embeds the end user’s identity in the access token, enabling Aembit to:
+In the client-to-Gateway Access Policy, the Credential Provider extracts the end user’s identity from their IdP token. You specify this using a dynamic claim expression like `${oidc.identityToken.decode.payload.<user-claim>}`. Replace `<user-claim>` with a claim from your IdP that uniquely identifies end users (such as `email`, `sub`, or `preferred_username`). This embeds the end user’s identity in the access token, enabling Aembit to:
 
 * Enforce Access Policies for each end user
 * Store OAuth tokens for each end user in isolation, with an MCP User-Based Access Token Credential Provider
@@ -54,11 +54,11 @@ MCP Identity Gateway orchestrates two flows: initial authentication and per-requ
 
 ### Initial authentication
 
-The AI agent initiates an OAuth flow with Aembit’s Authorization Server, which redirects the end user to their Identity Provider for authentication. After validating the end user’s OIDC token against the Client-to-Gateway policy, Aembit issues a long-lived access token. This token embeds the end user’s identity and enables Access Policies for each end user. This happens once per AI agent.
+The AI agent initiates an OAuth flow with Aembit’s Authorization Server, which redirects the end user to their Identity Provider for authentication. After validating the end user’s OIDC token against the client-to-Gateway Access Policy, Aembit issues a long-lived access token. This token embeds the end user’s identity and enables Access Policies for each end user. This happens once per AI agent.
 
 ### Per-request authorization
 
-For each request, MCP Identity Gateway validates the access token locally, then requests an assessment from Aembit Cloud. The Policy Engine evaluates the Gateway-to-Server policy and returns credentials if allowed. MCP Identity Gateway proxies the request using those credentials. It is stateless: every request triggers fresh policy evaluation with per-request credentials.
+For each request, MCP Identity Gateway validates the access token locally, then requests an assessment from Aembit Cloud. The Policy Engine evaluates the Gateway-to-server Access Policy and returns credentials if allowed. MCP Identity Gateway proxies the request using those credentials. It is stateless: every request triggers fresh policy evaluation with per-request credentials.
 
 ## Identity-aware Access Policies
 
@@ -66,24 +66,24 @@ MCP Identity Gateway evaluates every MCP interaction against Aembit Access Polic
 
 ![Two Access Policies required by the MCP Identity Gateway: client-to-gateway and gateway-to-server](https://docs.aembit.io/d2/docs/user-guide/deploy-install/mcp-identity-gateway/concepts-mcp-gateway-2.svg)
 
-You configure one Client-to-Gateway policy per MCP Identity Gateway and one Gateway-to-Server policy per MCP server—not one policy per end user. This model supports many end users sharing the same policies, and an MCP User-Based or Enterprise Managed Access Token Credential Provider keeps each end user’s credentials isolated.
+You configure one client-to-Gateway Access Policy per MCP Identity Gateway and one Gateway-to-server Access Policy per MCP server—not one policy per end user. This model supports many end users sharing the same policies, and an MCP User-Based or Enterprise Managed Access Token Credential Provider keeps each end user’s credentials isolated.
 
-**Client-to-Gateway policy** - Validates which MCP client is connecting (by redirect URL) and authenticates the end user through your IdP via a Trust Provider.
+**Client-to-Gateway Access Policy** - Validates which MCP client is connecting (by redirect URL) and authenticates the end user through your IdP via a Trust Provider.
 
 This policy handles blended access: both the AI agent identity and the end-user identity.
 
-**Gateway-to-Server policy** - Authorizes MCP Identity Gateway to access MCP servers on behalf of authenticated end users. The Credential Provider manages access to the MCP server, with optional Access Conditions for time or GeoIP restrictions. Use [MCP User-Based Access Token](../../access-policies/credential-providers/about-mcp-user-based-access-token.md) when the MCP server requires OAuth credentials for each end user (most SaaS MCP servers). Use [OAuth 2.0 Authorization Code](../../access-policies/credential-providers/oauth-authorization-code.md) when the server accepts a shared, administrator-authorized token. Use [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md) when the MCP server and your OIDC Identity Provider both support Enterprise-Managed Authorization, so end users never see a consent prompt for the server. Use [API Key](../../access-policies/credential-providers/api-key.md) when the MCP server accepts only a static API key that every end user shares, such as the [CrowdStrike Falcon MCP server](supported-servers/crowdstrike.md).
+**Gateway-to-server Access Policy** - Authorizes MCP Identity Gateway to access MCP servers on behalf of authenticated end users. The Credential Provider manages access to the MCP server, with optional Access Conditions for time or GeoIP restrictions. Use [MCP User-Based Access Token](../../access-policies/credential-providers/about-mcp-user-based-access-token.md) when the MCP server requires OAuth credentials for each end user (most SaaS MCP servers). Use [OAuth 2.0 Authorization Code](../../access-policies/credential-providers/oauth-authorization-code.md) when the server accepts a shared, administrator-authorized token. Use [MCP Enterprise Managed Access Token](../../access-policies/credential-providers/about-mcp-enterprise-managed-access-token.md) when the MCP server and your OIDC Identity Provider both support Enterprise-Managed Authorization, so end users never see a consent prompt for the server. Use [API Key](../../access-policies/credential-providers/api-key.md) when the MCP server accepts only a static API key that every end user shares, such as the [CrowdStrike Falcon MCP server](supported-servers/crowdstrike.md).
 
 With MCP User-Based Access Token, each end user completes an OAuth flow once per MCP server. If unauthorized, MCP Identity Gateway denies the request and logs the event.
 
 ### Left-side and right-side auth
 
-The Client-to-Gateway and Gateway-to-Server policies are also called **left-side auth** and **right-side auth**. These terms appear in Aembit documentation and support conversations.
+The client-to-Gateway and Gateway-to-server Access Policies are also called **left-side auth** and **right-side auth**. These terms appear in Aembit documentation and support conversations.
 
 The naming is positional: MCP Identity Gateway sits in the middle of every MCP request. The left side is the inbound connection from MCP clients. The right side is the outbound connection to MCP servers.
 
-* **Left-side auth (Client-to-Gateway)** - Controls who can connect to MCP Identity Gateway: it validates MCP client identity and authenticates end users through your IdP. One left-side policy per MCP client and MCP Identity Gateway combination.
-* **Right-side auth (Gateway-to-Server)** - Controls where MCP Identity Gateway routes traffic and how it authenticates to each destination. One right-side policy per MCP server, so an MCP Identity Gateway that routes to multiple servers has multiple right-side policies.
+* **Left-side auth (client-to-Gateway Access Policy)** - Controls who can connect to MCP Identity Gateway: it validates MCP client identity and authenticates end users through your IdP. One client-to-Gateway Access Policy per MCP client and MCP Identity Gateway combination.
+* **Right-side auth (Gateway-to-server Access Policy)** - Controls where MCP Identity Gateway routes traffic and how it authenticates to each destination. One Gateway-to-server Access Policy per MCP server, so an MCP Identity Gateway that routes to multiple servers has multiple Gateway-to-server Access Policies.
 
 ## Token exchange
 
@@ -102,7 +102,7 @@ This separation allows you to:
 
 ## Content Security inspection
 
-MCP Identity Gateway applies a Content Security Provider when the Gateway-to-Server Access Policy includes one. It applies the provider’s decision to each MCP tool message the policy matches. Inspection runs after token validation and policy evaluation succeed, so it adds content evaluation to the request path without changing how MCP Identity Gateway authenticates and authorizes MCP traffic.
+MCP Identity Gateway applies a Content Security Provider when the Gateway-to-server Access Policy includes one. It applies the provider’s decision to each MCP tool message the policy matches. Inspection runs after token validation and policy evaluation succeed, so it adds content evaluation to the request path without changing how MCP Identity Gateway authenticates and authorizes MCP traffic.
 
 For the inspection sequence, checkpoints, and failure behavior, see [Content Security in MCP Identity Gateway](../../access-policies/mcp-identity-gateway/content-security-mcp-gateway.md).
 

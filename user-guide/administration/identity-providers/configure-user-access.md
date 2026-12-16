@@ -12,7 +12,7 @@ timestamp: 2026-11-10T23:08:08-08:00
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 User access lets people authenticate to Aembit Desktop through an existing Single Sign-On (SSO) Identity Provider. Enable user access for each Identity Provider that people use to sign in.
 

@@ -5,7 +5,7 @@ description: "How to identify MCP Identity Gateway end users by the groups they 
 resource: https://docs.aembit.io/user-guide/access-policies/client-workloads/identification/user-group/
 interface: web-ui
 tags: ["identification", "client-workload", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # User Group
@@ -20,7 +20,7 @@ This method is for [MCP Identity Gateway](../../../deploy-install/mcp-identity-g
 
 On a request, Aembit evaluates a User Group identifier only when the request carries an identity token from the Aembit MCP Authorization Server. Aembit issues that token after the end user signs in through an Identity Provider. A request with any other token, such as an OIDC ID token from a CI/CD pipeline, never matches a User Group identifier.
 
-When the Gateway-to-server Access Policy uses the [MCP User-Based Access Token](../../credential-providers/about-mcp-user-based-access-token.md) type of Credential Provider, Aembit also checks groups while the end user signs in. Aembit leaves that Access Policy’s MCP server out of the sign-in when the end user’s groups do not match its Client Workload. This check needs the Client-to-Gateway Access Policy to use the [OIDC ID Token](../../credential-providers/oidc-id-token.md) Credential Provider.
+When the Gateway-to-server Access Policy uses the [MCP User-Based Access Token](../../credential-providers/about-mcp-user-based-access-token.md) type of Credential Provider, Aembit also checks groups while the end user signs in. Aembit leaves that Access Policy’s MCP server out of the sign-in when the end user’s groups do not match its Client Workload. This check needs the client-to-Gateway Access Policy to use the [OIDC ID Token](../../credential-providers/oidc-id-token.md) Credential Provider.
 
 ## Prerequisites
 

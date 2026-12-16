@@ -5,14 +5,14 @@ description: "Fix Aembit Desktop start, sign-in, proxy loop, settings file, and 
 resource: https://docs.aembit.io/user-guide/desktop/troubleshooting/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Troubleshoot Aembit Desktop
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 Each section names what you see when Aembit Desktop fails on a Windows 11 machine, why it happens, and how to fix it. When none of them matches, [collect the log files](#collect-the-log-files) and send them to your Aembit Tenant administrator or to [Aembit support](https://aembit.io/contact).
 
@@ -20,7 +20,7 @@ Each section names what you see when Aembit Desktop fails on a Windows 11 machin
 
 `adt start` fails with `Unable to start the HTTP proxy`, and the error under it ends with `This would cause an infinite loop.`
 
-`HTTP_PROXY` or `HTTPS_PROXY` points at the local proxy in the shell where you ran `adt start`. The proxy service sends its own outbound traffic through the proxy those variables name, so it refuses to start when they name itself. A shell that `adt beta shell` opened, or one where you ran the output of `adt beta env`, has these variables set.
+`HTTP_PROXY` or `HTTPS_PROXY` points at the local proxy in the shell where you ran `adt start`. The proxy service refuses to start when those variables name itself. It sends its own outbound traffic through the proxy those variables name. A shell that `adt beta shell` opened, or one where you ran the output of `adt beta env`, has these variables set.
 
 To fix it, run `adt start` from a shell where the variables are unset or name your organization’s gateway:
 
@@ -33,7 +33,12 @@ To fix it, run `adt start` from a shell where the variables are unset or name yo
   adt start
   ```
 
-For a traffic type whose variable is unset, the check reads the Windows manual proxy setting instead. If **Settings** > **Network & internet** > **Proxy** sets a manual proxy at the local proxy’s address, turn that proxy off and leave it off, then run `adt start`. The proxy service reads the Windows manual proxy setting again for every request, so turning the manual proxy back on sends its traffic back to itself.
+For a traffic type whose variable is unset, the check reads the Windows manual proxy setting instead. If **Settings** > **Network & internet** > **Proxy** sets a manual proxy at the local proxy’s address:
+
+1. Turn that proxy off and leave it off.
+2. Run `adt start`.
+
+Turning the manual proxy back on sends the proxy service’s traffic back to itself. The proxy service reads the Windows manual proxy setting again for every request.
 
 ## A command reports `Unable to read` a settings file
 

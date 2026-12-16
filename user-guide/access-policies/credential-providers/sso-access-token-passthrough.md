@@ -5,12 +5,12 @@ description: "Create an SSO Access Token Passthrough Credential Provider so MCP 
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/sso-access-token-passthrough/
 interface: web-ui
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Configure SSO Access Token Passthrough
 
-The SSO Access Token Passthrough Credential Provider sends an MCP server the end user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-Server Access Policy of [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) when the MCP server accepts access tokens from the Identity Provider your end users sign in with.
+The SSO Access Token Passthrough Credential Provider sends an MCP server the end user’s own access token from your OIDC Identity Provider. Use it in a Gateway-to-server Access Policy of [MCP Identity Gateway](../../deploy-install/mcp-identity-gateway/overview.md) when the MCP server accepts access tokens from the Identity Provider your end users sign in with.
 
 Aembit stores the end user’s access token at sign-in, and replaces it each time it refreshes the token. MCP Identity Gateway sends the current token to the MCP server with each request, so the end user goes through no authorization flow with the MCP server. The Server Workload must use the **Bearer** or **Header** authentication scheme.
 
@@ -88,7 +88,7 @@ MCP Identity Gateway sends the token as a bearer token in the `Authorization` he
 
 ## Next step
 
-Attach the Credential Provider to the Gateway-to-Server Access Policy that fronts the MCP server. See [Create the gateway-to-server Access Policy](../mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
+Attach the Credential Provider to the Gateway-to-server Access Policy that fronts the MCP server. See [Create the Gateway-to-server Access Policy](../mcp-identity-gateway/setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 To test it, sign in through an MCP client that connects to MCP Identity Gateway, then invoke one of the MCP server’s tools.
 
@@ -118,5 +118,5 @@ Aembit refreshes an end user’s token by sending the stored refresh token with 
 
 * [About the SSO Access Token Passthrough Credential Provider](about-sso-access-token-passthrough.md) - How this Credential Provider works and when to use it
 * [Create an OIDC 1.0 Identity Provider](../../administration/identity-providers/create-idp-oidc.md) - Identity Provider settings, including **Identity Provider Audience** and **Token URL (Optional)**
-* [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure Gateway-to-Server Access Policies that use this Credential Provider
+* [MCP Identity Gateway setup](../mcp-identity-gateway/setup-mcp-gateway.md) - How to configure Gateway-to-server Access Policies that use this Credential Provider
 * [Credential Providers overview](overview.md) - All available Credential Provider types

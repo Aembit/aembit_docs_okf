@@ -5,14 +5,14 @@ description: "Configure your Aembit Tenant so your application can authorize end
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/setup-embedded-user-authorization/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Set up embedded user authorization
 
 Configure embedded user authorization in your Aembit Tenant when your application has its own UI, such as a portal or AI agent platform, so end users can connect MCP servers without leaving it.
 
-Copy an Aembit Client ID from an OIDC Identity Provider, create a Client-to-Gateway Policy for your application, and create a Gateway-to-Server Policy for each MCP server. For a full explanation of the flow, see [Embedded user authorization](embedded-user-authorization.md).
+Copy an Aembit Client ID from an OIDC Identity Provider, create a client-to-Gateway Access Policy for your application, and create a Gateway-to-server Access Policy for each MCP server. For a full explanation of the flow, see [Embedded user authorization](embedded-user-authorization.md).
 
 ## Prerequisites
 
@@ -36,9 +36,9 @@ Copy the **Aembit Client ID** from your OIDC 1.0 Identity Provider in your Aembi
 
    Aembit shows the **Aembit Client ID** only on a saved OIDC 1.0 Identity Provider, after **Aembit Redirect URL**.
 
-## Create the client-to-gateway Access Policy
+## Create the client-to-Gateway Access Policy
 
-Create the Client-to-Gateway Policy in the Access Policy builder, one card at a time, in the order of the following sections.
+Create the client-to-Gateway Access Policy in the Access Policy builder, one card at a time, in the order of the following sections.
 
 1. In your Aembit Tenant, go to **Access Policies** and click **+ New**.
 2. In the **Name** field, enter a name for the Access Policy.
@@ -97,12 +97,12 @@ With an Aembit Access Token Credential Provider, the flow also completes. MCP Id
 1. In the **Access Policy** status card, verify that each required component shows a green **Configured** status.
 2. In the header, click **Save Policy & Activate**.
 
-## Create a gateway-to-server Access Policy for each MCP server
+## Create a Gateway-to-server Access Policy for each MCP server
 
-Each MCP server your application authorizes end users for needs a Gateway-to-Server Policy that meets the following requirements. Use an existing Gateway-to-Server Policy that meets them, or create one by following [Create the gateway-to-server Access Policy](setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
+Each MCP server your application authorizes end users for needs a Gateway-to-server Access Policy that meets the following requirements. Use an existing Gateway-to-server Access Policy that meets them, or create one by following [Create the Gateway-to-server Access Policy](setup-mcp-gateway.md#create-the-gateway-to-server-access-policy).
 
 * The Server Workload must point to the same MCP server URL your application requests. For how Aembit compares the two, see [MCP server URL rules](reference-embedded-user-authorization.md#mcp_server_url-rules).
-* Only one Gateway-to-Server Policy available to the end user can match each MCP server. When more than one matches, Aembit stops the flow and returns the end user’s browser to your application with an error.
+* Only one Gateway-to-server Access Policy available to the end user can match each MCP server. When more than one matches, Aembit stops the flow and returns the end user’s browser to your application with an error.
 * The Access Policy must have exactly one active MCP User-Based Access Token Credential Provider and no active SSO Access Token Passthrough Credential Provider. MCP Enterprise Managed Access Token and OAuth 2.0 Authorization Code do not work with embedded user authorization.
 
 ## Values your application sends
@@ -113,8 +113,8 @@ Your application uses these values to build the authorize and token requests. Re
 | ------------------------ | ------------------------------------------------------------ | ----------------- |
 | Aembit Client ID         | The OIDC Identity Provider’s **Details** tab                 | `client_id`       |
 | Redirect URI             | The Client Workload’s **Redirect URI** identifier            | `redirect_uri`    |
-| MCP Identity Gateway URL | The Server Workload in the Client-to-Gateway Policy          | `resource`        |
-| MCP server URL           | The Server Workload in each Gateway-to-Server Policy         | `mcp_server_url`  |
+| MCP Identity Gateway URL | The Server Workload in the client-to-Gateway Access Policy   | `resource`        |
+| MCP server URL           | The Server Workload in each Gateway-to-server Access Policy  | `mcp_server_url`  |
 | Authorize endpoint       | `https://<tenant-id>.id.<stack>.aembit.io/connect/authorize` | None              |
 | Token endpoint           | `https://<tenant-id>.id.<stack>.aembit.io/connect/token`     | None              |
 

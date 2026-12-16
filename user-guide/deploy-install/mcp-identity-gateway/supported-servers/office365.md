@@ -14,7 +14,7 @@ Aembit supports the official [Office 365 MCP server](https://www.microsoft.com/m
 
 This page describes how to configure Office 365 as an MCP server behind the Aembit MCP Identity Gateway. Each end user authenticates with their own Office 365 identity, and MCP Identity Gateway injects their token into MCP requests.
 
-This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
+This guide builds the Gateway-to-server Access Policy—the second of the two Access Policies MCP Identity Gateway requires. You create the first, the client-to-Gateway Access Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
 ## Prerequisites
 

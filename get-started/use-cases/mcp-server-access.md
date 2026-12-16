@@ -4,7 +4,7 @@ title: "Securing MCP server access"
 description: "How Aembit's MCP Identity Gateway gives AI agents centralized, zero-credential access to your MCP servers."
 resource: https://docs.aembit.io/get-started/use-cases/mcp-server-access/
 tags: ["use-case"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Securing MCP server access
@@ -38,8 +38,8 @@ AI agents connect to MCP Identity Gateway instead of connecting directly to your
 
 MCP Identity Gateway evaluates every MCP request against two Access Policies:
 
-* The Client-to-Gateway policy validates which AI agent (MCP client) is connecting and authenticates the end user through your identity provider with a Trust Provider.
-* The Gateway-to-Server policy authorizes MCP Identity Gateway to reach a specific MCP server and uses a Credential Provider to obtain credentials for it. An MCP User-Based or Enterprise Managed Access Token Credential Provider obtains them for each end user.
+* The client-to-Gateway Access Policy validates which AI agent (MCP client) is connecting and authenticates the end user through your identity provider with a Trust Provider.
+* The Gateway-to-server Access Policy authorizes MCP Identity Gateway to reach a specific MCP server and uses a Credential Provider to obtain credentials for it. An MCP User-Based or Enterprise Managed Access Token Credential Provider obtains them for each end user.
 
 Because the end user’s identity rides in every request, MCP Identity Gateway extends blended identity across both Access Policies, combining the end user and the AI agent in a single access decision.
 

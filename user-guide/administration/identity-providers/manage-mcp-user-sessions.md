@@ -5,7 +5,7 @@ description: "View, filter, and revoke MCP user sessions on an Identity Provider
 resource: https://docs.aembit.io/user-guide/administration/identity-providers/manage-mcp-user-sessions/
 interface: web-ui
 tags: ["identity-provider", "administration"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Manage MCP user sessions
@@ -85,7 +85,7 @@ When you delete an Identity Provider that still has active sessions, the delete 
 
 3. In the dialog, keep **Revoke all active user sessions before deleting** checked, and click **Revoke Sessions & Delete**.
 
-If you clear **Revoke all active user sessions before deleting**, the button changes to **Delete**. The sessions then keep working until they expire, and you can’t revoke them later, because their Identity Provider no longer exists. To cut off those end users afterward, deactivate the Client-to-Gateway Access Policy that admits them, or its Credential Provider. Deactivating the Access Policy cuts off every end user it admits. Deactivating the Credential Provider cuts off every Access Policy that uses it. Either way, access ends once the current access tokens expire and the next refresh fails.
+If you clear **Revoke all active user sessions before deleting**, the button changes to **Delete**. The sessions then keep working until they expire, and you can’t revoke them later, because their Identity Provider no longer exists. To cut off those end users afterward, deactivate the client-to-Gateway Access Policy that admits them, or its Credential Provider. Deactivating the Access Policy cuts off every end user it admits. Deactivating the Credential Provider cuts off every Access Policy that uses it. Either way, access ends once the current access tokens expire and the next refresh fails.
 
 ## Related
 

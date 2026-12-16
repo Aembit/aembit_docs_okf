@@ -14,7 +14,7 @@ Aembit supports the official [Box MCP server](https://developer.box.com/guides/b
 
 This page describes how to configure Box as an MCP server behind the Aembit MCP Identity Gateway.
 
-This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
+This guide builds the Gateway-to-server Access Policy—the second of the two Access Policies MCP Identity Gateway requires. You create the first, the client-to-Gateway Access Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
 > **Looking for direct Box API access?**
 >

@@ -14,7 +14,7 @@ Aembit supports the open source [CrowdStrike Falcon MCP server](https://github.c
 
 You run the Falcon MCP server yourself as an MCP server. The Aembit MCP Identity Gateway authenticates to it with a static API key that all end users share.
 
-This guide builds the Gateway-to-Server Policy—the second of the two Access Policies the MCP Identity Gateway requires. You create the first, the Client-to-Gateway Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
+This guide builds the Gateway-to-server Access Policy—the second of the two Access Policies MCP Identity Gateway requires. You create the first, the client-to-Gateway Access Policy, during [Gateway setup](../../../access-policies/mcp-identity-gateway/setup-mcp-gateway.md).
 
 ## Prerequisites
 

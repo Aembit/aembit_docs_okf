@@ -4,7 +4,7 @@ title: "Understanding Blended Identities"
 description: "How Aembit combines user identity and AI agent workload identity into unified access decisions"
 resource: https://docs.aembit.io/user-guide/access-policies/blended-identity/
 tags: ["access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Understanding Blended Identities
@@ -49,8 +49,8 @@ The end user authenticates through your IdP, the Client Workload identifies the 
 
 [MCP Identity Gateway](../deploy-install/mcp-identity-gateway/overview.md) extends blended identity across two Access Policies:
 
-* **Client-to-Gateway policy** - Validates the AI agent’s identity *and* the end user’s identity (IdP claims) together. The Credential Provider embeds the end user’s identity into the access token using dynamic claim expressions like `${oidc.identityToken.decode.payload.email}`.
-* **Gateway-to-Server policy** - Uses MCP Identity Gateway’s workload identity plus the embedded end-user context to obtain credentials for each downstream MCP server.
+* **Client-to-Gateway Access Policy** - Validates the AI agent’s identity *and* the end user’s identity (IdP claims) together. The Credential Provider embeds the end user’s identity into the access token using dynamic claim expressions like `${oidc.identityToken.decode.payload.email}`.
+* **Gateway-to-server Access Policy** - Uses MCP Identity Gateway’s workload identity plus the embedded end-user context to obtain credentials for each downstream MCP server.
 
 With an MCP User-Based or Enterprise Managed Access Token Credential Provider, this architecture isolates each end user’s credentials. Each end user’s requests use their own downstream credentials based on their identity, even though all end users connect through the same MCP Identity Gateway.
 

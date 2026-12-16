@@ -5,7 +5,7 @@ description: "Update an Integration"
 resource: https://docs.aembit.io/dev-guide/api/cloud/api-reference-cloud/
 interface: api
 tags: ["discovery-integration"]
-timestamp: 2026-12-04T16:43:07-08:00
+timestamp: 2026-12-16T00:04:49-08:00
 ---
 
 # PUT /api/v1/discovery-integrations

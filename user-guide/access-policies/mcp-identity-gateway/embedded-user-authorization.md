@@ -4,7 +4,7 @@ title: "Embedded user authorization"
 description: "How your application signs an end user in and connects an MCP server for them without Aembit pages, then uses that access at runtime."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/embedded-user-authorization/
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # Embedded user authorization
@@ -48,14 +48,14 @@ For every parameter, rule, and error in this flow, see [Embedded user authorizat
 
 Each Access Policy in the flow requires a specific Credential Provider.
 
-* The Client-to-Gateway Policy needs an OIDC ID Token Credential Provider, with its **Audience** set to the MCP Identity Gateway URL.
-* The Gateway-to-Server Policy needs exactly one active MCP User-Based Access Token Credential Provider and no active SSO Access Token Passthrough Credential Provider. Exactly one Gateway-to-Server Policy must match the MCP server the end user is authorizing.
+* The client-to-Gateway Access Policy needs an OIDC ID Token Credential Provider, with its **Audience** set to the MCP Identity Gateway URL.
+* The Gateway-to-server Access Policy needs exactly one active MCP User-Based Access Token Credential Provider and no active SSO Access Token Passthrough Credential Provider. Exactly one Gateway-to-server Access Policy must match the MCP server the end user is authorizing.
 
 ### Token lifetimes
 
 When the MCP server issues a refresh token, Aembit refreshes the stored MCP server token on its own for as long as the MCP server honors that refresh token.
 
-The access token your application gets lasts for the lifetime the Client-to-Gateway Policy’s Credential Provider sets. When that Credential Provider has **Enable Refresh Token Support** turned on, your application also gets a refresh token. Your application exchanges the refresh token for a new access token until the Credential Provider’s **Absolute Token Lifetime** ends. Without a valid refresh token, your application must run the flow again when the access token expires. Aembit then sends the end user back to the MCP server.
+The access token your application gets lasts for the lifetime the client-to-Gateway Access Policy’s Credential Provider sets. When that Credential Provider has **Enable Refresh Token Support** turned on, your application also gets a refresh token. Your application exchanges the refresh token for a new access token until the Credential Provider’s **Absolute Token Lifetime** ends. Without a valid refresh token, your application must run the flow again when the access token expires. Aembit then sends the end user back to the MCP server.
 
 ## Limitations
 

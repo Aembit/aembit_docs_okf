@@ -4,7 +4,7 @@ title: "MCP user sessions"
 description: "What an MCP user session is, what revoking one does and doesn't do, and how a denial appears in events."
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/mcp-user-sessions/
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # MCP user sessions
@@ -21,7 +21,7 @@ Each session belongs to the Identity Provider the end user signed in with, and t
 
 ## What revoking a session does
 
-Revoking a session ends it for every MCP server the end user reaches through MCP Identity Gateway. To control access to one MCP server, change the Gateway-to-Server Access Policy for that server instead.
+Revoking a session ends it for every MCP server the end user reaches through MCP Identity Gateway. To control access to one MCP server, change the Gateway-to-server Access Policy for that server instead.
 
 ![Sequence showing an administrator revoking a session and the MCP client's next request being denied](https://docs.aembit.io/d2/docs/user-guide/access-policies/mcp-identity-gateway/mcp-user-sessions-0.svg)
 
@@ -40,7 +40,7 @@ The MCP client keeps its access token until the token expires, and the MCP Ident
 * **It does not block the end user.** The end user can sign in again from the same MCP client, which creates a new session.
 
   * To keep an end user out, remove their access in your Identity Provider so they cannot sign in again, then revoke all their sessions.
-  * Deactivating the Client-to-Gateway Access Policy also keeps them out, along with every other end user it admits, after their current access tokens expire and the next refresh fails.
+  * Deactivating the client-to-Gateway Access Policy also keeps them out, along with every other end user it admits, after their current access tokens expire and the next refresh fails.
 
 * **It does not revoke the end user’s authorizations for MCP servers.** The consent the end user gave each MCP server, and the tokens Aembit stores from it, stay in place.
 

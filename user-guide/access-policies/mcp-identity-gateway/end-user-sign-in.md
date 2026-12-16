@@ -5,7 +5,7 @@ description: "What an end user sees when their MCP client signs in to MCP Identi
 resource: https://docs.aembit.io/user-guide/access-policies/mcp-identity-gateway/end-user-sign-in/
 interface: mcp
 tags: ["mcp-identity-gateway", "access-policy"]
-timestamp: 2026-12-07T07:32:05-08:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # End-user sign-in and MCP server authorization
@@ -13,8 +13,8 @@ timestamp: 2026-12-07T07:32:05-08:00
 End users can authorize, reauthorize, and revoke each MCP server on the **AI Access Authorized** page when the MCP server’s Credential Provider type is [MCP User-Based Access Token](../credential-providers/about-mcp-user-based-access-token.md). Aembit shows the page in the end user’s browser during an interactive sign-in to the MCP Identity Gateway when all these conditions are true:
 
 * The Client Workload for the MCP Client has **Enforce SSO** on. See [Redirect URI](../client-workloads/identification/redirect-uri.md).
-* The Client-to-Gateway Policy uses an [OIDC ID Token](../credential-providers/about-oidc-id-token.md) Credential Provider.
-* At least one Gateway-to-Server Policy that applies to the end user uses an MCP User-Based Access Token Credential Provider.
+* The client-to-Gateway Access Policy uses an [OIDC ID Token](../credential-providers/about-oidc-id-token.md) Credential Provider.
+* At least one Gateway-to-server Access Policy that applies to the end user uses an MCP User-Based Access Token Credential Provider.
 * The MCP client does not use [embedded user authorization](embedded-user-authorization.md).
 
 ## Sign in
@@ -37,11 +37,11 @@ The end user completes the following steps during a sign-in:
 
 4. To finish signing in and go back to their MCP client, the end user clicks **Return to**.
 
-   After **Return to**, the label shows the **Name** you gave the Client Workload for the MCP client in your Client-to-Gateway Policy. When Aembit cannot find that name, the label reads **Return to your MCP client**.
+   After **Return to**, the label shows the **Name** you gave the Client Workload for the MCP client in your client-to-Gateway Access Policy. When Aembit cannot find that name, the label reads **Return to your MCP client**.
 
 Authorizing is optional at sign-in. An end user can return to their MCP client without authorizing every MCP server. Their tool calls to an MCP server they have not authorized fail. They can authorize it during their next interactive sign-in.
 
-The page lists each MCP server by the **Name** of its Server Workload. An MCP server appears only when the Client Workload in its Gateway-to-Server Policy identifies the end user with a [User Group](../client-workloads/identification/user-group.md) identifier or an [OIDC ID Token](../client-workloads/identification/oidc-id-token.md) identifier. The dedicated OIDC ID Token Audience, Issuer, and Subject identifiers also work.
+The page lists each MCP server by the **Name** of its Server Workload. An MCP server appears only when the Client Workload in its Gateway-to-server Access Policy identifies the end user with a [User Group](../client-workloads/identification/user-group.md) identifier or an [OIDC ID Token](../client-workloads/identification/oidc-id-token.md) identifier. The dedicated OIDC ID Token Audience, Issuer, and Subject identifiers also work.
 
 ## Statuses
 
@@ -92,6 +92,13 @@ Aembit deletes the end user’s tokens for that MCP server, and retrieves no cre
 * The revocation applies in every MCP client the end user signs in from, not only the one they used to revoke.
 * An application that connects the end user to that MCP server through embedded user authorization loses access.
 * Aembit records the revocation in the audit log. See [MCP server authorizations](../../audit-report/audit-logs.md#mcp-server-authorizations).
+
+Whether Aembit also asks the MCP server’s authorization server to revoke the tokens depends on whether the MCP server’s Credential Provider has a **Revocation URL**:
+
+* **If it has a Revocation URL**, Aembit asks the MCP server’s authorization server to revoke the end user’s refresh and access tokens. This request can make **Revoke** take longer to finish.
+* **If it does not**, Aembit sends nothing to the MCP server’s authorization server.
+
+Aembit deletes its own copy of the tokens even if the request to the authorization server fails.
 
 ## Limitations
 

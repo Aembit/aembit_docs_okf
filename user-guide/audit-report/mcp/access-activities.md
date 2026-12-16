@@ -5,7 +5,7 @@ description: "How to review MCP requests with no error or exception code in the 
 resource: https://docs.aembit.io/user-guide/audit-report/mcp/access-activities/
 interface: web-ui
 tags: ["mcp", "audit-report"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T23:06:28-08:00
 ---
 
 # How to review MCP Access Activities
@@ -16,19 +16,19 @@ MCP Access Activities also leaves out a request with an exception code of `Warni
 
 ## What MCP Access Activities displays
 
-MCP Access Activities shows times in Coordinated Universal Time (UTC). MCP Access Activities shows requests in the Resource Set you’re working in.
+MCP Access Activities shows times in your browser’s time zone. MCP Access Activities shows requests in the Resource Set you’re working in.
 
-| Column              | Description                                                                  |
-| ------------------- | ---------------------------------------------------------------------------- |
-| **Last seen (UTC)** | The time of the most recent request in the activity.                         |
-| **User**            | The end user Aembit recorded for the request.                                |
-| **MCP client**      | The Client Workload that represents the MCP client.                          |
-| **MCP server**      | The MCP server that the MCP Identity Gateway forwarded the request to.       |
-| **MCP method**      | The MCP method the request called, such as `tools/call` or `resources/read`. |
-| **Target**          | The tool name, resource URI, prompt name, or task ID the method acted on.    |
-| **Requests**        | The number of requests in the activity in the selected timespan.             |
+| Column         | Description                                                                  |
+| -------------- | ---------------------------------------------------------------------------- |
+| **Last seen**  | The time of the most recent request in the activity.                         |
+| **User**       | The end user Aembit recorded for the request.                                |
+| **MCP client** | The Client Workload that represents the MCP client.                          |
+| **MCP server** | The MCP server that MCP Identity Gateway forwarded the request to.           |
+| **MCP method** | The MCP method the request called, such as `tools/call` or `resources/read`. |
+| **Target**     | The tool name, resource URI, prompt name, or task ID the method acted on.    |
+| **Requests**   | The number of requests in the activity in the selected timespan.             |
 
-The table sorts by **Last seen (UTC)**, newest first.
+The table sorts by **Last seen**, newest first.
 
 When Aembit has no single value for a column, the cell shows one of these values:
 
@@ -78,13 +78,15 @@ Open an activity to see each request in it. For a request you select, Aembit sho
 
 3. In **Request history**, find the request to review.
 
-   Each row is one request, with its **Time (UTC)** and **HTTP response code**. The count beside the heading is the total number of requests, across all pages.
+   Each row is one request, with its **Time** and **HTTP response code**. The count beside the heading is the total number of requests, across all pages.
 
 4. Click **View events** on the request.
 
    Aembit displays the sections for that request, described in the following table.
 
 5. In **Relevant events**, click **Open event** to see an event’s raw JSON in the **Event details** panel.
+
+   When Aembit no longer has an event’s details, the row shows **Unavailable** in place of **Open event**.
 
 After you select a request, the **Activity Detail** page shows these sections:
 
@@ -94,7 +96,7 @@ After you select a request, the **Activity Detail** page shows these sections:
 | **Per-server outcomes** | Each MCP server’s **Status**, **HTTP response code**, and **Duration (ms)**, when the request reached more than one MCP server |
 | **Relevant events**     | The Workload Events and Access Authorization Events for the request                                                            |
 
-MCP Access Activities and the **Activity Detail** page open only when your role has **Read Only** permission on **Workload Events**. **Access decisions** and the Access Authorization Events in **Relevant events** appear only when your role also has **Read Only** permission on **Access Authorization Events**. See [Roles](../../administration/roles/overview.md).
+MCP Access Activities and the **Activity Detail** page open only when your role has **Read Only** permission on **MCP Access Activities**. **Access decisions** and the Access Authorization Events in **Relevant events** appear only when your role also has **Read Only** permission on **Access Authorization Events**. See [Roles](../../administration/roles/overview.md).
 
 In **Access decisions**, **Boundary** shows **MCP client → Gateway access** or **Gateway → MCP server access**. **Decision** shows **Authorized**, **Denied**, or **Unavailable**. The section appears only when the request has at least one Access Policy decision.
 

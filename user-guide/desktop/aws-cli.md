@@ -5,14 +5,14 @@ description: "Run AWS CLI commands through Aembit Desktop with Aembit-brokered A
 resource: https://docs.aembit.io/user-guide/desktop/aws-cli/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Use the AWS CLI with Aembit Desktop
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 Run AWS Command Line Interface (CLI) commands through Aembit Desktop without AWS access keys on your machine. `adt beta tool aws` runs `aws` with its requests routed through the local proxy, and Aembit Desktop signs each request with the AWS credential your Access Policy supplies.
 

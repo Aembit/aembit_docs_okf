@@ -5,14 +5,14 @@ description: "Install Aembit Desktop on Windows 11, sign in through your Identit
 resource: https://docs.aembit.io/user-guide/desktop/install/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-11-04T14:15:50-08:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Install Aembit Desktop and sign in
 
 > **Aembit Desktop public beta**
 >
-> Aembit Desktop is in public beta. Commands and configuration may change before general availability.
+> Aembit Desktop is in public beta. Commands and configuration might change before general availability.
 
 Install Aembit Desktop on your Windows 11 machine, trust your Aembit Tenant’s certificate authority, sign in through your Identity Provider, and point a tool at the local proxy. Everything here happens on your own machine. An Aembit Tenant administrator does the other half in the Aembit Tenant UI, following [Set up user access for Aembit Desktop](set-up-user-access.md).
 
@@ -36,7 +36,7 @@ You also need a Windows 11 machine and permission to install software on it. The
 
 2. Run the installer and accept the administrator prompt.
 
-   The installer puts `adt.exe` in `C:\Program Files\Aembit\Desktop\` for every account on the machine and adds that directory to the system `PATH`. Installing a newer version over an existing one stops Aembit Desktop first, so run `adt start` again after an upgrade.
+   The installer puts `adt.exe` in `C:\Program Files\Aembit\Desktop\` for every account on the machine and adds that directory to the system `PATH`. Installing a newer version over an existing one stops Aembit Desktop first. After an upgrade, run `adt start` again.
 
 3. Open a new terminal and confirm that `adt` is on your `PATH`:
 
@@ -74,7 +74,7 @@ Aembit Desktop terminates TLS on its way through the local proxy, using a certif
 adt start
 ```
 
-`adt start` launches two background services: one that holds your session credentials and one that runs the proxy on `127.0.0.1`, port 8000 unless your administrator changed it. It prints the address the proxy listens on. Both keep running after you close the terminal. Nothing starts them again after the machine restarts, so run `adt start` after each restart.
+`adt start` launches two background services: one that holds your session credentials and one that runs the proxy on `127.0.0.1`, port 8000 unless your administrator changed it. It prints the address the proxy listens on. Both keep running after you close the terminal. After each restart, run `adt start` again. Nothing starts them again after the machine restarts.
 
 Start Aembit Desktop before you set `HTTP_PROXY` or `HTTPS_PROXY` for your tools. The proxy service refuses to start when either variable already points at its own address, because that would send its own outbound traffic back to itself. For a traffic type whose variable is unset or empty, it checks the Windows manual proxy setting the same way.
 
@@ -98,24 +98,46 @@ The credential service also stops renewing after a renewal fails, for example be
 
 ## Route a tool through the proxy
 
-Aembit Desktop intercepts nothing on its own. After `adt start` has run, point each tool at the local proxy in one of these ways:
+Aembit Desktop intercepts nothing on its own. After `adt start` has run, point each tool at the local proxy in one of these ways.
 
-* **`adt beta shell`** opens a new shell with `HTTP_PROXY` and `HTTPS_PROXY` set to the local proxy. When the `SHELL` environment variable names a program other than PowerShell, as Git Bash and Cygwin set it, it opens that program; otherwise it opens PowerShell 7 or Windows PowerShell. Windows PowerShell 5.1 doesn’t send `Invoke-WebRequest` or `Invoke-RestMethod` requests through the proxy those variables name, because those commands read proxy environment variables only from PowerShell 7.0 on. Started from Command Prompt, `adt beta shell` opens Windows PowerShell 5.1, so start it from PowerShell 7 to use those commands.
+### Open a proxy shell
 
-* **`adt beta env`** prints the commands that set the same variables, choosing the syntax the same way. Pass `--pwsh` or `--sh` to choose PowerShell or Portable Operating System Interface (POSIX) shell syntax instead, for example `--pwsh` in a PowerShell session that inherited `SHELL` from Git Bash. It has no Command Prompt syntax, so run it from PowerShell, Git Bash, or Cygwin. To apply them to the current PowerShell session:
+`adt beta shell` opens a new shell that sends requests through the local proxy. It sets these variables in that shell:
 
-  ```powershell
-  adt beta env --pwsh | Invoke-Expression
-  ```
+| Variable      | Value                     |
+| ------------- | ------------------------- |
+| `HTTP_PROXY`  | The local proxy’s address |
+| `HTTPS_PROXY` | The local proxy’s address |
 
-* **The tool’s own proxy setting, or the variables set by hand**, with the port `adt start` printed in place of `8000` when your administrator changed it:
+It opens the program the `SHELL` environment variable names, as Git Bash and Cygwin set it, when that program is not PowerShell. Otherwise, it opens PowerShell 7 or Windows PowerShell. Windows PowerShell 5.1 does not send `Invoke-WebRequest` or `Invoke-RestMethod` requests through the proxy those variables name. Those commands read proxy environment variables only from PowerShell 7.0 on. To use those commands, start `adt beta shell` from PowerShell 7. From Command Prompt, it opens Windows PowerShell 5.1.
 
-  ```powershell
-  $env:HTTP_PROXY = "http://127.0.0.1:8000"
-  $env:HTTPS_PROXY = "http://127.0.0.1:8000"
-  ```
+### Print the proxy variables
 
-Both `adt beta` commands read the port from the running proxy and fail when `adt start` hasn’t run. They read it once, so after the port changes, open a new `adt beta shell` or run `adt beta env` again. Neither sets `NO_PROXY`, so set it yourself for any host that must bypass the proxy. Tools that pin TLS certificates reject the proxy’s certificate whatever you configure, so route those around the proxy with `NO_PROXY`.
+`adt beta env` prints the commands that set the same variables, choosing the syntax the same way. Pass `--pwsh` or `--sh` to choose PowerShell or Portable Operating System Interface (POSIX) shell syntax instead, for example `--pwsh` in a PowerShell session that inherited `SHELL` from Git Bash. Run it from PowerShell, Git Bash, or Cygwin. It has no Command Prompt syntax. To apply them to the current PowerShell session:
+
+```powershell
+adt beta env --pwsh | Invoke-Expression
+```
+
+### Set the proxy yourself
+
+If your administrator changed the proxy port, use the port `adt start` printed in place of `8000`. Point the tool’s own proxy setting at the local proxy. To set the variables by hand instead, give each one the local proxy’s address:
+
+| Variable      | Value                   |
+| ------------- | ----------------------- |
+| `HTTP_PROXY`  | `http://127.0.0.1:8000` |
+| `HTTPS_PROXY` | `http://127.0.0.1:8000` |
+
+In PowerShell, run these commands:
+
+```powershell
+$env:HTTP_PROXY = "http://127.0.0.1:8000"
+$env:HTTPS_PROXY = "http://127.0.0.1:8000"
+```
+
+### Proxy port and bypass list
+
+Both `adt beta` commands read the port from the running proxy. They fail when `adt start` has not run. Both commands read the port once. After the port changes, open a new `adt beta shell` or run `adt beta env` again. Neither command sets `NO_PROXY`. For any host that must bypass the proxy, set `NO_PROXY` yourself. Route tools that pin TLS certificates around the proxy with `NO_PROXY`. Those tools reject the proxy’s certificate whatever you configure.
 
 Don’t run `adt start` from a shell that already points at the local proxy, such as one `adt beta shell` opened. The proxy service refuses to start there, because its own outbound traffic would come back to itself.
 

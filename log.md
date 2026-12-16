@@ -1,5 +1,26 @@
 # Aembit Changelog
 
+## 2026-12-16
+
+### Access Scenarios now available
+
+An Access Scenario gives an AI agent access to MCP servers through MCP Identity Gateway from a guided wizard in the Aembit Tenant UI. Aembit creates and groups the client-to-Gateway Access Policy and the Gateway-to-server Access Policies, along with their Client Workloads, Server Workloads, Trust Providers, and Credential Providers. See [Access Scenarios](user-guide/access-policies/access-scenarios/overview.md).
+
+### Key capabilities
+
+* **Catalog and custom targets** - Choose from built-in MCP client and MCP server presets, or add custom and existing Client Workloads, Server Workloads, and Credential Providers.
+* **OIDC group access** - Authorize end users by group through an active OIDC 1.0 Identity Provider with **User Groups & MCP Policy Access** turned on.
+* **Matching resource reuse** - Reuse matching Client Workloads, Server Workloads, Trust Providers, and Credential Providers instead of creating duplicates.
+* **Grouped Access Policy management** - View and edit an Access Scenario’s Access Policies together in the wizard. Open any Access Policy individually in the Access Policy Builder ([Manage Access Scenarios](user-guide/access-policies/access-scenarios/manage-access-scenarios.md)).
+
+To set up an Access Scenario, see [Create an Access Scenario](user-guide/access-policies/access-scenarios/create-access-scenario.md).
+
+## 2026-12-15
+
+### Turn off background token refresh for OIDC Identity Providers
+
+OIDC Identity Providers have a new **Automatic Background Token Refresh** setting, on by default. To reduce the refresh requests your IdP receives, turn it off. Aembit then stops refreshing every end user’s stored tokens on a schedule. It refreshes a token only when a request needs it. See [Token refresh](user-guide/access-policies/credential-providers/about-sso-access-token-passthrough.md#token-refresh).
+
 ## 2026-12-11
 
 ### MCP Identity Gateway 1.36.6582 security updates
@@ -25,6 +46,18 @@ Key Updates:
 * **Task lookup metric** - The `aembit_mcp_gateway_task_tool_cache_lookups_total` metric counts lookups of the tool that created a task, made for `tasks/*` requests. A `miss` leaves the task’s result unchecked against the tool’s output schema.
 
 See [Prometheus metrics](user-guide/deploy-install/mcp-identity-gateway/reference-mcp-gateway.md#prometheus-metrics) for other metrics from MCP Identity Gateway.
+
+## 2026-12-09
+
+### Aembit now revokes end-user tokens at the MCP server
+
+Aembit can now revoke an end user’s tokens at the MCP server when they revoke their authorization for it. The MCP User-Based Access Token Credential Provider also shows a second callback URL when you use a custom domain.
+
+### Key updates
+
+* **Revocation URL** - Aembit sends token revocation requests to the endpoint in this new field ([Revoke](user-guide/access-policies/mcp-identity-gateway/end-user-sign-in.md#revoke)). **Discover** fills the field.
+* **Callback URL (Custom Domain)** - If end users sign in through your custom domain, register this URL with the MCP server’s authorization server ([Use a custom domain](user-guide/access-policies/mcp-identity-gateway/setup-mcp-gateway.md#use-a-custom-domain)).
+* **Audit log activity text** - The activity text for authorization and revocation events no longer starts with “successfully” ([MCP server authorizations](user-guide/audit-report/audit-logs.md#mcp-server-authorizations)).
 
 ## 2026-12-04
 
@@ -112,6 +145,35 @@ AI chat platforms and other MCP clients that act as OAuth confidential clients c
 * **Aembit-issued client ID** - The OAuth Private Client Trust Provider holds the OAuth client ID and up to four named client secrets.
 * **OAuth Client ID identifier** - A Client Workload identifies the MCP client by its OAuth client ID together with a Redirect URI identifier. See [OAuth Client ID](user-guide/access-policies/client-workloads/identification/oauth-client-id.md).
 * **Two checks** - Aembit authenticates the MCP client by its client secret and also matches its redirect URI.
+
+### Role permissions for MCP access reports and Aembit Tenant UI fixes
+
+Roles now control who can open MCP Access Activities and MCP Access Exceptions. Both reports show times in your time zone. This release also adds detail to Access Authorization Events and includes fixes across the Aembit Tenant UI.
+
+### MCP access reports
+
+* **Role permissions** - Roles now have **MCP Access Activities** and **MCP Access Exceptions** permissions. Opening either report requires **Read Only** on the matching [permission](user-guide/administration/roles/overview.md).
+* **Local time** - MCP Access Activities and MCP Access Exceptions show times in your browser’s time zone. See [MCP Access Activities](user-guide/audit-report/mcp/access-activities.md).
+* **Expired events** - In **Relevant events**, an event whose details Aembit no longer has shows **Unavailable** in place of **Open event**.
+* **Search** - Search in MCP Access Exceptions now matches the exception code names the table shows, such as **Server JSON-RPC Error**.
+
+### Access Authorization Events
+
+* **Matched workloads** - The Access Authorization Event now names the Client Workload and Server Workload Aembit chose when Access Policies narrow multiple matches.
+* **Dynamic claim failures** - The Access Authorization Event now records which claim failed when a Credential Provider cannot resolve a dynamic claim during MCP authorization. See [Access Authorization Events](user-guide/audit-report/access-authorization-events.md).
+
+### Aembit MCP Server
+
+* **Tool argument checks** - Aembit MCP Server tools that query events and audit logs now reject unsupported fixed-choice arguments with an error before running.
+
+### Fixes
+
+* **Access Policy builder** - Saving edits in the side panel updates the Access Policy details right away. It also enables **Save Policy** in the builder.
+* **Resource Sets** - Tables return to the first page when you switch to a Resource Set that has fewer pages than the page you are on.
+* **Aembit Access Token Credential Provider** - The roles list now shows the selected role.
+* **Access Condition integrations** - A new Access Condition that uses an integration now starts with a default **Last Seen** time span.
+* **Inactive integrations** - An integration created with the Terraform provider and `is_active = false` now shows as inactive on its detail page.
+* **Kubernetes Service Account Trust Provider** - The **Method** list no longer offers **Aembit Tenant OIDC ID Token**, which cannot attest a pod. See [Kubernetes Service Account Trust Provider](user-guide/access-policies/trust-providers/kubernetes-service-account-trust-provider.md).
 
 ## 2026-11-11
 

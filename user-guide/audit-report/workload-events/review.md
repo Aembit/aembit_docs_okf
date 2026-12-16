@@ -5,7 +5,7 @@ description: "How to view and filter Workload Events in the Aembit Reporting Das
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/review/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-16T00:04:23-08:00
 ---
 
 # Review Workload Events

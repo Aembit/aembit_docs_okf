@@ -5,7 +5,7 @@ description: "Identity federation for MCP clients connecting to MCP servers thro
 resource: https://docs.aembit.io/user-guide/deploy-install/mcp-identity-gateway/
 interface: mcp
 tags: ["mcp-identity-gateway", "deploy-install"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T20:48:43-08:00
 ---
 
 # MCP Identity Gateway
@@ -20,7 +20,7 @@ AI agents connect to MCP Identity Gateway as if it were an MCP server. MCP Ident
 
 ### Enforces identity-aware policies
 
-MCP Identity Gateway validates the AI agent’s access token on every MCP request. It then asks Aembit Cloud to evaluate the Gateway-to-Server Access Policy for the target MCP server. Aembit Cloud evaluates the Client-to-Gateway Access Policy when the AI agent initially connects and obtains an access token. A Trust Provider validates end-user identity, and Credential Providers manage MCP server credentials, for each end user under the MCP User-Based and Enterprise Managed Access Token types.
+MCP Identity Gateway validates the AI agent’s access token on every MCP request. It then asks Aembit Cloud to evaluate the Gateway-to-server Access Policy for the target MCP server. Aembit Cloud evaluates the client-to-Gateway Access Policy when the AI agent initially connects and obtains an access token. A Trust Provider validates end-user identity, and Credential Providers manage MCP server credentials, for each end user under the MCP User-Based and Enterprise Managed Access Token types.
 
 ### Performs secure token exchange
 
@@ -28,7 +28,7 @@ MCP Identity Gateway obtains and manages credentials for MCP servers so that AI 
 
 ### Governs MCP tool traffic
 
-When the Gateway-to-Server Access Policy includes a Content Security Provider, MCP Identity Gateway applies that provider’s decision to each MCP tool message the policy matches. See [Content Security in MCP Identity Gateway](../../access-policies/mcp-identity-gateway/content-security-mcp-gateway.md).
+When the Gateway-to-server Access Policy includes a Content Security Provider, MCP Identity Gateway applies that provider’s decision to each MCP tool message the policy matches. See [Content Security in MCP Identity Gateway](../../access-policies/mcp-identity-gateway/content-security-mcp-gateway.md).
 
 ### Centralizes MCP routing
 
@@ -107,8 +107,8 @@ If token validation fails, MCP Identity Gateway rejects the request immediately.
 
 After token validation succeeds, MCP Identity Gateway requests policy evaluation from Aembit Cloud:
 
-1. **Client-to-Gateway policy** - Validates which MCP client is connecting and which end user it represents.
-2. **Gateway-to-Server policy** - Authorizes access to the target MCP server. Optional Access Conditions can enforce time-based or geographic restrictions.
+1. **Client-to-Gateway Access Policy** - Validates which MCP client is connecting and which end user it represents.
+2. **Gateway-to-server Access Policy** - Authorizes access to the target MCP server. Optional Access Conditions can enforce time-based or geographic restrictions.
 3. **Credential retrieval** - The Credential Provider retrieves the end user’s OAuth tokens for the target MCP server, or the shared key for an API Key Credential Provider.
 
 If policy evaluation fails, MCP Identity Gateway rejects the request and logs the decision.

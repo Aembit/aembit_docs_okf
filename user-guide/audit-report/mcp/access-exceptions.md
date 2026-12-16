@@ -5,7 +5,7 @@ description: "How to review MCP requests that have an error or an exception code
 resource: https://docs.aembit.io/user-guide/audit-report/mcp/access-exceptions/
 interface: web-ui
 tags: ["mcp", "audit-report"]
-timestamp: 2026-12-08T14:26:39-05:00
+timestamp: 2026-12-15T23:06:28-08:00
 ---
 
 # How to review MCP Access Exceptions
@@ -22,11 +22,11 @@ MCP Access Exceptions includes only requests through MCP Identity Gateway 1.35.6
 
 ## What MCP Access Exceptions displays
 
-Each row holds the requests that share every value from **User** to **Exception Code**. MCP Access Exceptions shows requests in the Resource Set you’re working in.
+Each row holds the requests that share every value from **User** to **Exception Code**. MCP Access Exceptions shows times in your browser’s time zone. MCP Access Exceptions shows requests in the Resource Set you’re working in.
 
 | Column             | Description                                                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| **Time (UTC)**     | The time of the most recent request in the row.                                                                                          |
+| **Time**           | The time of the most recent request in the row.                                                                                          |
 | **User**           | The end user Aembit recorded for the request.                                                                                            |
 | **MCP Client**     | The name of the Client Workload that the MCP Identity Gateway identified as the MCP client. It’s not the name of the MCP client product. |
 | **MCP Server**     | The MCP server the MCP Identity Gateway forwarded the request to.                                                                        |
@@ -73,7 +73,7 @@ When a column has no value for a request, it shows one of these instead:
    | **Target**         | Matches part of a value                                                                         |
    | **Category**       | Accepts more than one value, and limits the **Exception Code** options to the codes it contains |
    | **Exception Code** | Accepts more than one value                                                                     |
-   | Search box         | Searches every column except **Time (UTC)** at once                                             |
+   | Search box         | Searches every column except **Time** at once                                                   |
 
    Hover over a value in **Exception Code** to see its message. For every code and its message, see [MCP exception codes](exception-codes.md).
 
@@ -89,13 +89,15 @@ Open a row to see each request in it. For a request you select, Aembit shows its
 
 3. In **Request history**, find the request to review.
 
-   Each row is one request, with its **Time (UTC)**, **Result**, **HTTP response code**, and **Server reached**. The count beside the heading is the total number of requests, across all pages.
+   Each row is one request, with its **Time**, **Result**, **HTTP response code**, and **Server reached**. The count beside the heading is the total number of requests, across all pages.
 
 4. Click **View events** on the request.
 
    Aembit updates **Exception summary** for that request and displays the sections described in the following tables.
 
 5. In **Relevant events**, click **Open event** to see an event’s raw JSON in the **Event details** panel.
+
+   When Aembit no longer has an event’s details, the row shows **Unavailable** in place of **Open event**.
 
 After you select a request, these **Exception summary** fields describe that request:
 
@@ -116,7 +118,7 @@ The **Exception Detail** page also shows these sections for the selected request
 | **Per-server outcomes** | Each MCP server’s **Status**, **HTTP code**, **Category**, **Exception code**, **Raw reason**, and **Duration (ms)**, when the MCP Identity Gateway forwarded the request |
 | **Relevant events**     | The Workload Events and Access Authorization Events for the request                                                                                                       |
 
-MCP Access Exceptions shows requests, and the **Exception Detail** page opens, only when your role has **Read Only** permission on **Workload Events**. **Access decisions**, **Client access decision**, and the Access Authorization Events in **Relevant events** appear only when your role also has **Read Only** permission on **Access Authorization Events**. See [Roles](../../administration/roles/overview.md).
+MCP Access Exceptions shows requests, and the **Exception Detail** page opens, only when your role has **Read Only** permission on **MCP Access Exceptions**. **Access decisions**, **Client access decision**, and the Access Authorization Events in **Relevant events** appear only when your role also has **Read Only** permission on **Access Authorization Events**. See [Roles](../../administration/roles/overview.md).
 
 In **Access decisions**, **Boundary** shows **MCP client → Gateway access** or **Gateway → MCP server access**.
 
