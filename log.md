@@ -1,5 +1,16 @@
 # Aembit Changelog
 
+## 2026-12-17
+
+### Aembit Desktop 1.36.6549 release
+
+Aembit has released version 1.36.6549 of [Aembit Desktop](user-guide/desktop/overview.md). This release is part of the Aembit Desktop public beta. Aembit Desktop can now start each time a person logs in to Windows. Download it from the [Aembit Desktop releases page](https://docs.aembit.io/releases/desktop/).
+
+Key Updates:
+
+* **Start at login** - `adt config autostart enable` starts Aembit Desktop at each Windows login. To set it up, see [Start Aembit Desktop when you log in](user-guide/desktop/install.md#start-aembit-desktop-when-you-log-in).
+* **Upstream proxy** - Traffic that Aembit Desktop passes through without a credential now goes to your upstream proxy too. See [Running alongside another proxy](user-guide/desktop/concepts.md#running-alongside-another-proxy).
+
 ## 2026-12-16
 
 ### Access Scenarios now available

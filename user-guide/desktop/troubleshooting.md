@@ -5,7 +5,7 @@ description: "Fix Aembit Desktop start, sign-in, proxy loop, settings file, and 
 resource: https://docs.aembit.io/user-guide/desktop/troubleshooting/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Troubleshoot Aembit Desktop
@@ -20,9 +20,14 @@ Each section names what you see when Aembit Desktop fails on a Windows 11 machin
 
 `adt start` fails with `Unable to start the HTTP proxy`, and the error under it ends with `This would cause an infinite loop.`
 
-`HTTP_PROXY` or `HTTPS_PROXY` points at the local proxy in the shell where you ran `adt start`. The proxy service refuses to start when those variables name itself. It sends its own outbound traffic through the proxy those variables name. A shell that `adt beta shell` opened, or one where you ran the output of `adt beta env`, has these variables set.
+Aembit Desktop uses your proxy settings for its own HTTP and HTTPS traffic. A shell that `adt beta shell` opened, or one where you ran the output of `adt beta env`, sets the proxy environment variables to Aembit Desktop’s local proxy. Aembit Desktop reads the same variables and cannot send its own traffic to itself.
 
-To fix it, run `adt start` from a shell where the variables are unset or name your organization’s gateway:
+First, check these environment variables in the shell where you ran `adt start`:
+
+* `HTTP_PROXY`
+* `HTTPS_PROXY`
+
+If either one points at the local proxy, clear them:
 
 * In a shell that `adt beta shell` opened, type `exit` and run `adt start` from the shell you started in.
 
@@ -33,12 +38,9 @@ To fix it, run `adt start` from a shell where the variables are unset or name yo
   adt start
   ```
 
-For a traffic type whose variable is unset, the check reads the Windows manual proxy setting instead. If **Settings** > **Network & internet** > **Proxy** sets a manual proxy at the local proxy’s address:
+If neither variable points at the local proxy, check your system proxy settings. Open **Settings** > **Network & internet** > **Proxy**. If a manual proxy points at the local proxy’s address, turn it off, then run `adt start`.
 
-1. Turn that proxy off and leave it off.
-2. Run `adt start`.
-
-Turning the manual proxy back on sends the proxy service’s traffic back to itself. The proxy service reads the Windows manual proxy setting again for every request.
+If you turn that setting back on, the next `adt start` fails the same way.
 
 ## A command reports `Unable to read` a settings file
 
@@ -61,14 +63,25 @@ Aembit Desktop keeps behaving as it did before you changed a settings file. Chec
 `adt login` fails with one of these messages:
 
 * `You need to specify a login client ID.` means no client ID reached `adt login`. Pass `--client-id`, or ask your administrator to deliver it in a settings file.
-* An error that starts with `Failed to parse client ID` means the value isn’t a well-formed Aembit client ID. Use the **Aembit Client ID** from the **Users** tab of your Identity Provider instead.
+* An error that starts with `Failed to parse client ID` means the value isn’t a well-formed Aembit client ID. When the `Caused by:` line reads `Invalid tenant ID in client ID: '<value>'`, the tenant ID inside the value is not valid. Use the **Aembit Client ID** from the **Users** tab of your Identity Provider instead.
 * `You specified a client workload that is unsuitable for login.` means the value is a well-formed client ID that isn’t for signing in a person, such as a Trust Provider‘s Edge SDK Client ID. Use the **Aembit Client ID** from the **Users** tab of your Identity Provider instead.
+
+## The browser shows an error after you sign in
+
+After you sign in, the browser tab that `adt login` opened shows an error with an explanation under it. For `Token request failed`, `adt login` also stops with an error that starts with `Error: The login failed:`. For every other error, `adt login` keeps waiting in the terminal, so press Ctrl+C to stop it before you run `adt login` again.
+
+* `access_denied` means you canceled the sign-in. Close the tab, and run `adt login` again.
+* `invalid_request`, `unauthorized_client`, `unsupported_response_type`, or `invalid_scope` means a technical error in the sign-in. Report the error to your Aembit Tenant administrator or to [Aembit support](https://aembit.io/contact).
+* `server_error` or `temporarily_unavailable` means your Aembit Tenant hit an error that is most likely temporary. Wait a few minutes, and run `adt login` again.
+* `unknown_error` means the sign-in returned an error code that Aembit Desktop does not recognize. Report the error to your Aembit Tenant administrator or to Aembit support.
+* `Missing authorization code` means the sign-in ended without the authorization code that Aembit Desktop needs, which points to a configuration error in your Aembit Tenant or an intermittent error. Wait a few minutes and run `adt login` again, and send the error to your Aembit Tenant administrator if it fails again.
+* `Token request failed` means Aembit Desktop could not complete the sign-in with your Aembit Tenant. It has the same causes and the same fix as `Missing authorization code`.
 
 ## Tools stop reaching services
 
 Tools that worked earlier now fail.
 
-* **The machine restarted.** Nothing starts Aembit Desktop after a restart. Run `adt start`.
+* **The machine restarted.** Unless `adt status` shows `Auto-start: enabled`, nothing starts Aembit Desktop after a restart. Run `adt start`.
 * **You upgraded Aembit Desktop.** The installer stops the background services and doesn’t start them again. Run `adt start`.
 * **Your session ended.** Run `adt login`. The credential service hands the new session to the proxy service, without a restart.
 * **A renewal failed.** The credential service stops renewing after a renewal fails, and waits for you to sign in. `credential-daemon.log` then contains `Failed to handle current credential refresh state, switching to the Unauthenticated state`. Run `adt stop` and then `adt start`, which retries the renewal with your stored session, or run `adt login` if that doesn’t restore access.

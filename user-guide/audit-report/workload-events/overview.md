@@ -5,12 +5,12 @@ description: "Understand what Workload Events are, how they're structured, and h
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Workload Events
 
-A workload event is a structured audit record that Aembit generates when application-level traffic flows through Agent Proxy. These events provide an audit trail for monitoring communication and interactions of workloads within your environment.
+A workload event is a structured audit record that Aembit generates when application-level traffic flows through Agent Proxy. The local proxy in Aembit Desktop generates the same HTTP and TCP Passthrough events. These events provide an audit trail for monitoring communication and interactions of workloads within your environment.
 
 * To review events in the Reporting Dashboard, see [Review Workload Events](review.md).
 * For the fields that every event shares, see the [Workload Event reference](reference.md).

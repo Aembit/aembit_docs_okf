@@ -5,12 +5,12 @@ description: "How to view and filter Workload Events in the Aembit Reporting Das
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/review/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Review Workload Events
 
-The Reporting Dashboard shows the Workload Events that Agent Proxy generates as traffic flows between your Client Workloads and Server Workloads. For background on what these events contain, see [Workload Events](overview.md).
+The Reporting Dashboard shows the Workload Events that Agent Proxy generates as traffic flows between your Client Workloads and Server Workloads. It also shows the Workload Events that Aembit Desktop generates for the traffic that people’s tools send through it. For background on what these events contain, see [Workload Events](overview.md).
 
 ## View workload events
 
@@ -34,6 +34,8 @@ The following filters are available:
 | **Server Workload Name**         | Filter by a specific Server Workload.                                                                                                                         |
 | **Client Workload Name**         | Filter by a specific Client Workload.                                                                                                                         |
 | **User (MCP App Protocol only)** | Filter MCP Workload Events to a specific end user. Available only when filtering by `Application Protocol = MCP`. Matches the `application.mcp.userId` field. |
+
+The **User** filter matches only MCP events, so it does not narrow Aembit Desktop events to a person.
 
 > **Event timing**
 >

@@ -38,18 +38,18 @@ An administrator who rolls Aembit Desktop out to many machines can also deliver 
 
 Aembit Desktop supports:
 
-* **Windows 11 on x64.** The public beta ships only a 64-bit Windows installer. No other operating system has one.
+* **Windows 11 on x64.** Aembit Desktop ships only a 64-bit Windows installer, and no other operating system has one.
 * **HTTP and HTTPS traffic**, through the local proxy at `127.0.0.1`, on port 8000 unless you change it.
 * **Sign-in through an OIDC 1.0 or SAML 2.0 Identity Provider you configure.** An Aembit Tenant that already uses an Identity Provider for Aembit Tenant UI Single Sign-On reuses that Identity Provider.
 * **The default Resource Set only.** Aembit Desktop doesn’t support any other Resource Set, so create every component of an Aembit Desktop Access Policy in the default Resource Set.
 
 Aembit Desktop doesn’t support:
 
+* **Linux, including Windows Subsystem for Linux (WSL).** On Windows, run each tool directly on Windows rather than inside WSL.
 * **Protocols other than HTTP and HTTPS.** Database, SSH, and other traffic doesn’t pass through the local proxy.
 * **Transparent traffic interception.** Every tool that uses Aembit Desktop points at the local proxy explicitly, either through its own proxy setting or through the `HTTP_PROXY` and `HTTPS_PROXY` environment variables.
 * **Applications that pin TLS certificates.** The local proxy terminates TLS with a certificate issued under your Aembit Tenant CA, or under the Client Workload’s standalone certificate authority, so a pinned application rejects the connection. Route these applications around the proxy.
 * **Signing in without single sign-on.** Every person who uses Aembit Desktop signs in through your Identity Provider.
-* **Starting after a restart.** Nothing starts Aembit Desktop when the machine restarts. The person runs `adt start` again.
 * **Telling local processes apart.** The local proxy does not identify which process or Windows account opened a connection. Any process on the machine that connects to it reaches every service the signed-in person’s Access Policies allow.
 
 > **Not enabled by default**

@@ -5,7 +5,7 @@ description: "The application fields that Workload Events record for each suppor
 resource: https://docs.aembit.io/user-guide/audit-report/workload-events/supported-protocols/
 interface: web-ui
 tags: ["workload-event", "audit-report"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Supported protocols and application fields
@@ -21,7 +21,7 @@ Agent Proxy generates workload events for the following protocols and technologi
 * Redis
 * TCP Passthrough
 
-MCP Identity Gateway generates workload events for MCP.
+MCP Identity Gateway generates workload events for MCP. The local proxy in Aembit Desktop generates workload events for HTTP and TCP Passthrough.
 
 This page lists the `application` fields that Workload Events record for each protocol, split by request and response event. For the common fields that every event shares, see the [Workload Event reference](reference.md). For a conceptual overview, see [Workload Events](overview.md).
 

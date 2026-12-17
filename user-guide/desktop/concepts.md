@@ -4,7 +4,7 @@ title: "Aembit Desktop concepts"
 description: "How browser sign-in, the background services, and the local proxy combine to inject credentials."
 resource: https://docs.aembit.io/user-guide/desktop/concepts/
 tags: ["desktop"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Aembit Desktop concepts
@@ -86,9 +86,11 @@ The background services read the settings when they start, so a change reaches t
 
 Aembit Cloud records an Access Authorization Event for every connection or request the proxy service asks it to authorize, whether it allows the request or not.
 
+Aembit Desktop also sends Workload Events to Aembit Cloud. HTTP traffic that the proxy service reads produces HTTP request and response events. An HTTPS connection that it passes through without reading produces TCP Passthrough events. An Aembit Tenant administrator finds both kinds of event under **Reporting** in the Aembit Tenant UI, on the **Access Authorization Events** and **Workload Events** pages.
+
 ## Running alongside another proxy
 
-Many organizations already route outbound traffic through a secure web gateway, and Aembit Desktop sits in front of one rather than replacing it. When `HTTP_PROXY` or `HTTPS_PROXY` names an upstream proxy at the moment `adt start` runs, the proxy service forwards traffic to it after injecting the credential. For a traffic type whose variable is unset, the proxy service uses the Windows manual proxy setting instead. It reads that setting again for every request. It does not read a proxy setup script. It also ignores automatic proxy detection. [Running Edge Components behind TLS-inspecting proxies](../deploy-install/advanced-options/running-behind-secure-web-gateways.md) explains how such a gateway alters TLS traffic. Its steps apply to Agent Proxy and Agent Controller, not to Aembit Desktop.
+Many organizations already route outbound traffic through a secure web gateway, and Aembit Desktop sits in front of one rather than replacing it. When `HTTP_PROXY` or `HTTPS_PROXY` names an upstream proxy at the moment `adt start` runs, the proxy service forwards traffic to it after injecting the credential. Traffic that the proxy service passes through without a credential goes to the upstream proxy too. For a traffic type whose variable is unset, the proxy service uses the Windows manual proxy setting instead. It reads that setting when it starts. It does not read a proxy setup script. It also ignores automatic proxy detection. [Running Edge Components behind TLS-inspecting proxies](../deploy-install/advanced-options/running-behind-secure-web-gateways.md) explains how such a gateway alters TLS traffic. Its steps apply to Agent Proxy and Agent Controller, not to Aembit Desktop.
 
 Two things follow from that:
 

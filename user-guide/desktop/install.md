@@ -5,7 +5,7 @@ description: "Install Aembit Desktop on Windows 11, sign in through your Identit
 resource: https://docs.aembit.io/user-guide/desktop/install/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Install Aembit Desktop and sign in
@@ -28,6 +28,10 @@ Get these from your Aembit Tenant administrator before you start:
 
 You also need a Windows 11 machine and permission to install software on it. The installer writes to `C:\Program Files\` and changes the system `PATH`, so it prompts for administrator approval.
 
+> **Windows Subsystem for Linux is not supported**
+>
+> Aembit does not support running tools inside Windows Subsystem for Linux (WSL) with Aembit Desktop. Run each tool that uses Aembit Desktop directly on Windows.
+
 ## Install Aembit Desktop
 
 1. Download the Windows installer from the [Aembit Desktop releases page](https://docs.aembit.io/releases/desktop/).
@@ -36,7 +40,7 @@ You also need a Windows 11 machine and permission to install software on it. The
 
 2. Run the installer and accept the administrator prompt.
 
-   The installer puts `adt.exe` in `C:\Program Files\Aembit\Desktop\` for every account on the machine and adds that directory to the system `PATH`. Installing a newer version over an existing one stops Aembit Desktop first. After an upgrade, run `adt start` again.
+   The installer puts `adt.exe` in `C:\Program Files\Aembit\Desktop\` for every account on the machine and adds that directory to the system `PATH`. When an earlier version is already installed, follow [Upgrade Aembit Desktop](#upgrade-aembit-desktop) instead.
 
 3. Open a new terminal and confirm that `adt` is on your `PATH`:
 
@@ -74,9 +78,19 @@ Aembit Desktop terminates TLS on its way through the local proxy, using a certif
 adt start
 ```
 
-`adt start` launches two background services: one that holds your session credentials and one that runs the proxy on `127.0.0.1`, port 8000 unless your administrator changed it. It prints the address the proxy listens on. Both keep running after you close the terminal. After each restart, run `adt start` again. Nothing starts them again after the machine restarts.
+`adt start` launches two background services: one that holds your session credentials and one that runs the proxy on `127.0.0.1`, port 8000 unless your administrator changed it. It prints the address the proxy listens on. Both keep running after you close the terminal.
 
-Start Aembit Desktop before you set `HTTP_PROXY` or `HTTPS_PROXY` for your tools. The proxy service refuses to start when either variable already points at its own address, because that would send its own outbound traffic back to itself. For a traffic type whose variable is unset or empty, it checks the Windows manual proxy setting the same way.
+Start Aembit Desktop before you set `HTTP_PROXY` or `HTTPS_PROXY` for your tools. The proxy service refuses to start when either variable already points at its own address, because that would send its own outbound traffic back to itself. It also refuses when a variable is unset and your system proxy settings point at that address.
+
+### Start Aembit Desktop when you log in
+
+To run `adt start` each time you log in to your Windows user account, run:
+
+```shell
+adt config autostart enable
+```
+
+It prints `Auto-start: enabled`, and `adt status` shows the same line from then on. A console window opens each time Aembit Desktop starts this way. Starting this way does not sign you in, so run `adt login` when your session ends. To turn it off, run `adt config autostart disable`.
 
 ## Sign in
 
@@ -98,46 +112,37 @@ The credential service also stops renewing after a renewal fails, for example be
 
 ## Route a tool through the proxy
 
-Aembit Desktop intercepts nothing on its own. After `adt start` has run, point each tool at the local proxy in one of these ways.
+A tool’s traffic goes through Aembit Desktop only when the tool uses the local proxy. After `adt start` has run, point your tools at the local proxy with `adt beta shell` or `adt beta env`. Both set the proxy environment variables, such as `HTTP_PROXY` and `HTTPS_PROXY`, to the running proxy’s address and port. They replace any values already set.
 
-### Open a proxy shell
+To open a new shell that uses the proxy:
 
-`adt beta shell` opens a new shell that sends requests through the local proxy. It sets these variables in that shell:
+```powershell
+adt beta shell
+```
 
-| Variable      | Value                     |
-| ------------- | ------------------------- |
-| `HTTP_PROXY`  | The local proxy’s address |
-| `HTTPS_PROXY` | The local proxy’s address |
-
-It opens the program the `SHELL` environment variable names, as Git Bash and Cygwin set it, when that program is not PowerShell. Otherwise, it opens PowerShell 7 or Windows PowerShell. Windows PowerShell 5.1 does not send `Invoke-WebRequest` or `Invoke-RestMethod` requests through the proxy those variables name. Those commands read proxy environment variables only from PowerShell 7.0 on. To use those commands, start `adt beta shell` from PowerShell 7. From Command Prompt, it opens Windows PowerShell 5.1.
-
-### Print the proxy variables
-
-`adt beta env` prints the commands that set the same variables, choosing the syntax the same way. Pass `--pwsh` or `--sh` to choose PowerShell or Portable Operating System Interface (POSIX) shell syntax instead, for example `--pwsh` in a PowerShell session that inherited `SHELL` from Git Bash. Run it from PowerShell, Git Bash, or Cygwin. It has no Command Prompt syntax. To apply them to the current PowerShell session:
+To use the proxy in the current PowerShell session:
 
 ```powershell
 adt beta env --pwsh | Invoke-Expression
 ```
 
-### Set the proxy yourself
-
-If your administrator changed the proxy port, use the port `adt start` printed in place of `8000`. Point the tool’s own proxy setting at the local proxy. To set the variables by hand instead, give each one the local proxy’s address:
-
-| Variable      | Value                   |
-| ------------- | ----------------------- |
-| `HTTP_PROXY`  | `http://127.0.0.1:8000` |
-| `HTTPS_PROXY` | `http://127.0.0.1:8000` |
-
-In PowerShell, run these commands:
+On its own, `adt beta env` prints the commands without running them. Here `HTTPS_PROXY` already points at another proxy, and the output points at the running proxy instead:
 
 ```powershell
-$env:HTTP_PROXY = "http://127.0.0.1:8000"
-$env:HTTPS_PROXY = "http://127.0.0.1:8000"
+$env:HTTPS_PROXY = "http://proxy.example.com:9000"
+adt beta env --pwsh
 ```
 
-### Proxy port and bypass list
+**Output**
 
-Both `adt beta` commands read the port from the running proxy. They fail when `adt start` has not run. Both commands read the port once. After the port changes, open a new `adt beta shell` or run `adt beta env` again. Neither command sets `NO_PROXY`. For any host that must bypass the proxy, set `NO_PROXY` yourself. Route tools that pin TLS certificates around the proxy with `NO_PROXY`. Those tools reject the proxy’s certificate whatever you configure.
+```text
+$env:HTTP_PROXY = 'http://127.0.0.1:8000';
+$env:HTTPS_PROXY = 'http://127.0.0.1:8000';
+```
+
+The output shows port 8000 because the proxy is running on that port.
+
+Both commands read the port once, so run them again if the port changes. Neither sets `NO_PROXY`, so set it for any host that must bypass the proxy. For a tool with its own proxy setting, use `http://127.0.0.1:8000`, or the port `adt start` printed if your administrator changed it. For details on both commands, see [`adt beta shell` and `adt beta env`](reference.md#adt-beta-shell-and-adt-beta-env).
 
 Don’t run `adt start` from a shell that already points at the local proxy, such as one `adt beta shell` opened. The proxy service refuses to start there, because its own outbound traffic would come back to itself.
 
@@ -168,6 +173,32 @@ adt stop
 ```
 
 `adt stop` stops both background services. It leaves your session in place, so `adt start` after a plain `adt stop` picks up where you left off.
+
+## Upgrade Aembit Desktop
+
+1. Download the newer installer from the [Aembit Desktop releases page](https://docs.aembit.io/releases/desktop/) and run it.
+
+   The installer runs `adt stop` for your account before it replaces `adt.exe`. It leaves your session, settings, and logs in place.
+
+2. Run `adt start`.
+
+When another account on the machine still runs Aembit Desktop, the installer reports that it is still running in the background. Run `adt stop` in that account, or restart the machine, and then run the installer again.
+
+The installer does not replace a newer version with an older one. It reports `A newer version of Aembit Desktop is already installed.` To go back to an older version, uninstall Aembit Desktop first and then install the older version.
+
+## Uninstall Aembit Desktop
+
+1. If you ran `adt config autostart enable`, run `adt config autostart disable`.
+
+   The uninstaller leaves that setting in place.
+
+2. To remove your settings, logs, stored session, and its encryption key as well, run `adt pristine` first.
+
+   The uninstaller leaves them in place, and `adt pristine` needs `adt.exe`, which the uninstaller removes.
+
+3. In Windows **Settings**, go to **Apps** > **Installed apps**, and uninstall **Aembit Desktop**.
+
+   The uninstaller runs `adt stop` for your account, removes `adt.exe`, and removes `C:\Program Files\Aembit\Desktop\` from the system `PATH`. It leaves the system settings files that your administrator placed.
 
 ## Troubleshooting
 

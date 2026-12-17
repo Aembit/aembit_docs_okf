@@ -4,7 +4,7 @@ title: "About the SSO Access Token Passthrough Credential Provider"
 description: "How the SSO Access Token Passthrough Credential Provider gives an MCP server the end user's current OIDC Identity Provider access token, and when Aembit can refresh it"
 resource: https://docs.aembit.io/user-guide/access-policies/credential-providers/about-sso-access-token-passthrough/
 tags: ["credential-provider", "access-policy"]
-timestamp: 2026-12-15T20:48:43-08:00
+timestamp: 2026-12-16T07:56:08-08:00
 ---
 
 # About the SSO Access Token Passthrough Credential Provider
@@ -54,12 +54,12 @@ Three settings on the [OIDC Identity Provider](../../administration/identity-pro
 
 ## Token refresh
 
-Aembit refreshes an end user’s stored token at two points:
+Aembit refreshes an end user’s stored tokens at two points:
 
 * **During credential retrieval.** When the stored access token expires within 60 seconds, Aembit refreshes it before it returns the token.
 * **In the background.** Every 5 minutes, Aembit refreshes the stored tokens that expire within the next 20 minutes. It does so even for end users who send no requests.
 
-Background refresh is on by default. It refreshes tokens before end users’ requests need them. To reduce the refresh requests your Identity Provider receives, turn background refresh off. To do so, turn off **Automatic Background Token Refresh** on the OIDC Identity Provider’s **Details** tab. The setting does not affect refresh during credential retrieval. Aembit then refreshes a token only when an end user’s request needs it: during credential retrieval or during [group lookup](../../administration/identity-providers/user-group-lookup.md). Your Identity Provider then receives refresh requests only for end users who send requests. Aembit keeps the stored refresh tokens.
+Background refresh is on by default. It refreshes tokens before end users’ requests need them. To reduce the refresh requests your Identity Provider receives, turn background refresh off. To do so, turn off **Automatic Background Token Refresh** on the OIDC Identity Provider’s **Details** tab. The setting does not affect refresh during credential retrieval. Aembit then refreshes a token only when an end user’s request needs it: during credential retrieval or during [group lookup](../../administration/identity-providers/user-group-lookup.md). Your Identity Provider then receives refresh requests only for end users who send requests.
 
 When the Identity Provider returns a new refresh token with the new access token, Aembit stores the new refresh token in place of the old one.
 

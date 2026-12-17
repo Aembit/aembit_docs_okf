@@ -5,7 +5,7 @@ description: "Configure Aembit Desktop from an empty Aembit Tenant setup through
 resource: https://docs.aembit.io/user-guide/desktop/get-started/
 interface: cli
 tags: ["desktop"]
-timestamp: 2026-12-16T00:04:23-08:00
+timestamp: 2026-12-17T14:04:41-08:00
 ---
 
 # Get started with Aembit Desktop
@@ -31,6 +31,10 @@ You need:
 * A Windows 11 machine where you can approve software installation and certificate trust changes.
 
 * The [GitHub CLI](https://cli.github.com/) installed on that machine. You don’t need to sign in to GitHub CLI.
+
+> **Windows Subsystem for Linux is not supported**
+>
+> Aembit does not support running tools inside Windows Subsystem for Linux (WSL) with Aembit Desktop. Run each tool that uses Aembit Desktop directly on Windows.
 
 > **Not enabled by default**
 >
